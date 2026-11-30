@@ -1,0 +1,964 @@
+number	label	kind	basis	release_declarations (lsernau/grh-lean @72fead1, module:line)	declaration_corrections
+B.1	bg:fl:heis	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Bruhat.FloorMeasures:70 Lib.DiscreteSeries.Bruhat.FloorMeasures:92 Lib.DiscreteSeries.Bruhat.FloorMeasures:112	
+A.1	n:per:flag	lemma	Lean restatement citing the release	Lib.DiscreteSeries.FlenstedJensen.FlagDensities:729	
+A.2	n:per:splitting	proposition	Lean restatement citing the release	Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction:528 Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction:557 Lib.DiscreteSeries.FlenstedJensen.PsiKTypes:177	
+B.2	bg:fl:groups	proposition	Lean restatement citing the release	Lib.DiscreteSeries.Bruhat.FloorGroups:321 Lib.DiscreteSeries.Bruhat.FloorGroups:332 Lib.DiscreteSeries.Bruhat.FloorGroups:337	
+A.3	n:per:coefficient-local	lemma	Lean restatement citing the release	New.Appendix.DiscreteSeries.GaussianShape:47 Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability:863 Lib.DiscreteSeries.FlenstedJensen.PsiKTypes:130	
+B.3	bg:fl:bigcell	proposition	Lean restatement citing the release	Lib.DiscreteSeries.Bruhat.BigCell:289 Lib.DiscreteSeries.Bruhat.BigCell:340 Lib.DiscreteSeries.Bruhat.BigCell:77	
+A.4	n:per:three-exponentials	lemma	Lean restatement citing the release	New.Appendix.DiscreteSeries.MinorSecondOrder:556	
+B.4	bg:fl:sroot	proposition	statement matches the release declaration		
+B.5	bg:flm:prop	proposition	Lean restatement citing the release	Lib.DiscreteSeries.Bruhat.FloorMeasures:784 Lib.DiscreteSeries.Bruhat.FloorMeasures:815 Lib.DiscreteSeries.Bruhat.FloorMeasures:996	
+A.5	n:per:minor	lemma	statement corrected to the release declaration	New.Appendix.DiscreteSeries.OneMinor:102 New.Appendix.DiscreteSeries.OneMinor:573 New.Appendix.DiscreteSeries.OneMinor:222	
+A.6	n:per:gauss	theorem	Lean restatement citing the release	New.Appendix.DiscreteSeries.GaussianShape:88 New.Appendix.DiscreteSeries.GaussianShape:129 New.Appendix.DiscreteSeries.GaussianShape:67	
+B.7	bg:sg:trans	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp:79 Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp:319	
+A.7	n:per:decay	lemma	Lean restatement citing the release	New.Appendix.DiscreteSeries.Localization:522 Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability:259 Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability:297	
+A.8	n:per:identification	proposition	statement corrected to the release declaration	Lib.DiscreteSeries.Rigidity.KernelFixes:517	
+B.8	bg:sg:square	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp:94	
+A.9	n:per:cyclic-realization	proposition	statement corrected to the release declaration		
+B.9	bg:sg:weight	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp:250	
+A.10	n:per:datum	definition	Lean restatement citing the release		
+B.10	bg:sg:schwarz	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp:347	
+A.11	n:per:rows	lemma	Lean restatement citing the release	New.Appendix.DiscreteSeries.Localization:65 New.Appendix.DiscreteSeries.Localization:94 New.Appendix.DiscreteSeries.Localization:149	
+B.11	bg:sg:analytic	proposition	Lean restatement citing the release	Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp:433	
+B.12	bg:sg:peak	theorem	Lean restatement citing the release	Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp:556	
+A.12	n:per:cone	proposition	Lean restatement citing the release	New.Appendix.DiscreteSeries.Localization:664 New.Appendix.DiscreteSeries.Periods:423 New.Appendix.DiscreteSeries.Periods:235	
+A.13	n:per:covering	lemma	statement matches the release declaration	Lib.DiscreteSeries.Haar.TotalMass:373 Lib.DiscreteSeries.Haar.TotalMass:427	
+B.13	bg:weil:prop:finite	proposition	Lean restatement citing the release	Lib.Weil.Construction.FiniteCocycle:467 Lib.Weil.Construction.AdelicRepresentation:257 Lib.Weil.Construction.AdelicRepresentation:356	
+A.14	n:per:laplace	theorem	Lean restatement citing the release	New.Appendix.DiscreteSeries.Periods:493	
+B.14	bg:weil:prop:real	proposition	Lean restatement citing the release	Lib.Weil.Fock.Basic:198 Lib.Weil.Fock.Basic:510 Lib.Weil.Construction.WeilOperators:269	
+B.15	bg:weil:lem:thetanorm	lemma	Lean restatement citing the release	Lib.Weil.Construction.AdelicRepresentation:682 Lib.Weil.Construction.AdelicRepresentation:767 Lib.Weil.Construction.AdelicRepresentation:623	
+A.15	n:per:position	definition	Lean restatement citing the release		
+A.16	n:per:traces	lemma	Lean restatement citing the release	New.Appendix.DiscreteSeries.Positions:476	
+B.16	bg:weil:lem:isofunc	lemma	statement corrected to the release declaration	Lib.Weil.DualPair.MixedModel:210 Lib.Weil.Construction.AdelicRepresentation:767	
+B.17	bg:weil:lem:isoline-coefficient	lemma	statement corrected to the release declaration		
+A.17	n:per:stationary	theorem	Lean restatement citing the release	New.Appendix.DiscreteSeries.StationaryPosition:699	
+A.18	n:per:period	theorem	Lean restatement citing the release	New.Appendix.DiscreteSeries.PositionGroup:93 New.Appendix.DiscreteSeries.PositionGroup:120 New.Appendix.DiscreteSeries.PositionGroup:127	
+B.19	bg:weil:prop:rational	proposition	Lean restatement citing the release	Lib.Weil.MixedModel.ThetaInvariance:612 Lib.Weil.Construction.CanonicalTheta:169	
+A.19	n:per:restriction	theorem	Lean restatement citing the release	New.Appendix.DiscreteSeries.PositionGroup:678	
+B.20	bg:weil:prop:vacproj	proposition	Lean restatement citing the release	Lib.Weil.Construction.VacuumProjections:516 Lib.Weil.Construction.VacuumProjections:278 Lib.Weil.Construction.VacuumProjections:393	
+B.21	bg:weil:lem:finitepart	lemma	Lean restatement citing the release	Lib.Weil.Construction.VacuumProjections:541 Lib.Weil.Construction.VacuumProjections:827 Lib.Weil.Construction.VacuumProjections:811	
+B.22	bg:weil:lem:realint	lemma	statement matches the release declaration	Lib.Weil.Construction.AdelicRepresentation:962 Lib.Weil.Construction.VacuumProjections:287 Lib.Weil.Construction.VacuumProjections:303	
+B.23	bg:weil:lem:splitfinite	lemma	Lean restatement citing the release	New.UpperBound.Objects.Columns:140 New.UpperBound.Objects.Columns:292 Lib.Weil.MixedModel.SchwartzBruhat:136	
+B.24	bg:weil:prop:zeroterm	proposition	Lean restatement citing the release	Lib.Weil.MixedModel.ZeroTerm:141 Lib.Weil.MixedModel.ZeroTerm:149 Lib.Weil.MixedModel.ZeroTerm:155	
+B.25	bg:weil:lem:finiteslice	lemma	Lean restatement citing the release	Lib.Weil.MixedModel.ZeroTerm:539 Lib.Weil.MixedModel.Slices:86	
+B.26	bg:weil:lem:pairzero	lemma	Lean restatement citing the release	Lib.Weil.DualPair.MixedModel:294 Lib.Weil.DualPair.MixedModel:337	
+B.27	bg:weil:lem:adjointflip	lemma	Lean restatement citing the release	New.Determinant.Exchange.TheoremForPartners:92 New.Determinant.Exchange.TheoremForPartners:153 Lib.Weil.DualPair.Flip:121	
+B.28	n:ol:lem:oppositekernel	lemma	Lean restatement citing the release	Lib.Weil.DualPair.KernelLaws:390	
+B.29	bg:weil:lem:realslice	lemma	statement corrected to the release declaration	New.Determinant.Exchange.RealVectors:330 Lib.Weil.MixedModel.FockSections:84	
+B.30	bg:weil:prop:slicefactor	proposition	Lean restatement citing the release	Lib.Weil.MixedModel.Slices:167 Lib.Weil.MixedModel.FockSections:84	
+B.31	bg:weil:lem:pureslicetests	lemma	statement corrected to the release declaration	Lib.Weil.MixedModel.FockSections:337 Lib.Weil.MixedModel.Slices:403	MS7: WRONG-MATCH. Stage 17 4442c07dc753. The release MixedModel.exists_isSchwartzVector_slice_eq and the installed COVER_MBP7B1442.realPureSlice_tests give the real realization with every moment. L. 53282  | MS5: WRONG-MATCH. New.Fock.MixedModel.exists_isSchwartzVector_slice_eq specializes to the real realization (a), checked by New.Correspondence.Chain.MBP7B1442.realPureSlice_tests. New.Exchange.slice_localDa
+B.32	bg:weil:lem:homwitt	lemma	Lean restatement citing the release	Lib.Weil.DualPair.MixedModel:79 Lib.Weil.DualPair.MixedModel:109 Lib.Weil.DualPair.MixedModel:193	
+B.33	bg:weil:prop:twolineterms	proposition	Lean restatement citing the release	Lib.Weil.MixedModel.ZeroTerm:221 Lib.Weil.MixedModel.ZeroTerm:254 New.Determinant.Exchange.RemovingPlanes:279	
+B.34	bg:weil:prop:linelevi	proposition	Lean restatement citing the release	Lib.Weil.DualPair.MixedModel:294 Lib.Weil.DualPair.MixedModel:337	
+B.35	bg:weil:lem:homradical	lemma	Lean restatement citing the release	Lib.Weil.DualPair.MixedModel:391	
+B.36	bg:weil:prop:gramfiber	proposition	Lean restatement citing the release	Lib.Weil.Periods.DescentVanishing:265 Lib.Weil.DualPair.MixedModel:391	
+B.37	bg:weil:lem:heightred	lemma	Lean restatement citing the release	Lib.Weil.DualPair.ThetaLiftConvergence:147	
+B.38	bg:weil:prop:moderate	proposition	Lean restatement citing the release	Lib.Weil.DualPair.ThetaLiftConvergence:348 Lib.Weil.DualPair.ThetaIntegrals:95	
+B.39	bg:weil:lem:framesum	lemma	Lean restatement citing the release	Lib.Weil.DualPair.ThetaIntegrals:123 Lib.Weil.DualPair.ThetaIntegrals:95	
+B.40	bg:weil:lem:integralframeorbit	lemma	Lean restatement citing the release	Lib.Adelic.Witt.WittTheorem:536	
+B.41	bg:weil:prop:rankdecay	proposition	Lean restatement citing the release	Lib.Weil.DualPair.KernelDecay:370 Lib.Weil.DualPair.KernelDecay:418	
+B.42	bg:weil:prop:planeremainder	proposition	Lean restatement citing the release		
+B.43	bg:weil:lem:onesigncoeff	lemma	Lean restatement citing the release	Lib.Weil.Fock.OscillatorPair:260	
+B.44	bg:weil:prop:carriercoeff	proposition	Lean restatement citing the release	Lib.SiegelWeil.Reproduction:64 Lib.SiegelWeil.Reproduction:115 New.OneLift.ComparisonOperator.ProductsSpan:284	
+B.45	bg:weil:prop:staircasecoeff	proposition	Lean restatement citing the release	Lib.Weil.Fock.OscillatorPair:260 Lib.Weil.Lift:148	
+B.46	bg:weil:cor:realcoeffenvelope	corollary	Lean restatement citing the release	New.OneLift.ComparisonOperator.ThetaKernelEstimates:761 New.OneLift.ComparisonOperator.ThetaKernelEstimates:884	MS5: WRONG-MATCH. Release New.Data.integrable_norm_holMinorsPi_mul_pow and integrable_holMinorsPi concern the restricted product of holomorphic coefficients with a large weight gap. The general two-sided c | MS5: WRONG-MATCH. The general compact-translate envelope at b>2(p+q−1) is New.Leanver.N06.exists_integrable_realCoeffEnvelope in Correspondence/Lane/COVER_MS15AppendixBEnvelope.lean@77ac559875d9f4f4. The r
+B.47	bg:weil:prop:mixedcoeff	proposition	statement corrected to the release declaration	Lib.Weil.Fock.PolynomialVectors:147 Lib.Weil.Fock.OscillatorPair:260 Lib.Weil.Fock.OscillatorPair:431	
+B.48	bg:weil:cor:termwisepos	corollary	statement matches the release declaration	Lib.Weil.Fock.OscillatorPair:260 Lib.Weil.Fock.OscillatorPair:431	
+B.49	bg:weil:cor:realderived	corollary	statement corrected to the release declaration	Lib.Weil.Fock.PolynomialVectors:378 Lib.Weil.Fock.Basic:119	
+2.1	lem:no-real	lemma	Part I package (Comparator)		
+2.3	lem:mellin	lemma	Part I package (Comparator)		
+3.1	lem:pole	lemma	Part I package (Comparator)		
+3.2	lem:local	lemma	Part I package (Comparator)		
+3.3	thm:excursion	theorem	Part I package (Comparator)		
+5.1	tw:lem:series	lemma	Part I package (Comparator)	New.Reduction.Zeros.PrimeError:414	
+5.2	tw:lem:mellin	lemma	Part I package (Comparator)	New.Reduction.Zeros.PrimeError:414	
+5.3	tw:lem:pole	lemma	Part I package (Comparator)		
+5.4	tw:thm:excursion	theorem	Part I package (Comparator)		
+5.5	tw:lem:choiced	lemma	Part I package (Comparator)	Lib.Analytic.QuadraticTwist:796	
+5.6	tw:cd:three	lemma	Part I package (Comparator)		
+5.7	tw:cd:mean	lemma	Part I package (Comparator)		
+5.8	tw:cd:count	proposition	Part I package (Comparator)		
+5.9	tw:thm:criterion	theorem	Part I package (Comparator)	New.Reduction.Zeros.Criterion:37	
+5.10	tw:cor:grh	corollary	Part I package (Comparator)	New.Main:28 New.Reduction.OneSidedBound:239	
+6.1	n:thm:onesided	theorem	Part I package (Comparator)	New.Reduction.OneSidedBound:200	
+6.2	n:thm:main	theorem	Part I package (Comparator)	New.Reduction.OneSidedBound:239 New.Main:28 New.Main:47	
+8.1	n:lem:parameters	lemma	Lean restatement citing the release	New.Reduction.OneSidedBound:185 New.Reduction.Data.FieldsAndPlaces:136 New.Reduction.Data.FieldsAndPlaces:144	
+8.2	n:def:field	definition	Lean restatement citing the release		
+8.3	n:lem:field	lemma	Lean restatement citing the release	New.Reduction.Data.FieldsAndPlaces:353 New.Reduction.Data.FieldsAndPlaces:362 New.Reduction.Data.AdmissibleData:284	
+8.4	n:lem:unramified	lemma	Lean restatement citing the release	Lib.Adelic.Adeles.Basic:414 Lib.Adelic.Adeles.Basic:475	
+8.5	n:def:sparse	definition	Lean restatement citing the release		
+8.6	n:lem:behrend	lemma	Lean restatement citing the release	New.Reduction.Data.Existence:80	
+8.7	n:lem:orders	lemma	Lean restatement citing the release	New.Reduction.Data.Existence:119 New.Reduction.Data.Existence:167 Lib.General.NumberTheory.ImaginaryQuadraticField:468	
+8.8	n:prop:sparse	proposition	Lean restatement citing the release	New.Reduction.Data.Existence:167	
+8.9	n:def:data	definition	Lean restatement citing the release		
+8.10	n:def:derived	definition	Lean restatement citing the release		
+8.12	n:lem:windows	lemma	Lean restatement citing the release	Lib.Analytic.Primes:389	
+8.13	n:lem:levelmin	lemma	Lean restatement citing the release	New.Reduction.Data.AdmissibleData:338	
+8.14	n:thm:dataexist	theorem	Lean restatement citing the release	New.Reduction.Data.Existence:898	
+8.16	n:prop:sizes	proposition	Lean restatement citing the release	New.Reduction.Data.Sizes:46 New.Reduction.Data.Sizes:125 New.Reduction.Data.Sizes:146	
+9.1	n:lem:steinitz	lemma	Lean restatement citing the release	Lib.General.Geometry.GaloisCovers:65 Lib.General.NumberTheory.PadicLimitsValuation:50	
+9.2	n:def:height	definition	Lean restatement citing the release		
+9.3	n:lem:heightcalc	lemma	Lean restatement citing the release	New.Reduction.Lattices.Heights:107 New.Reduction.Lattices.Heights:125 New.Reduction.Lattices.Heights:77	
+9.4	n:lem:productformula	lemma	Lean restatement citing the release	New.Reduction.Lattices.Heights:191 New.Reduction.Lattices.Heights:175	
+9.5	n:cor:productformula	corollary	Lean restatement citing the release	New.Reduction.Lattices.Heights:225	
+9.6	n:def:twlattice	definition	Lean restatement citing the release		
+9.7	n:def:indexcovolume	definition	Lean restatement citing the release		
+9.8	n:lem:fischer	lemma	Lean restatement citing the release	Lib.General.LinearAlgebra.MinorProducts:246 Lib.General.LinearAlgebra.MinorProducts:278	
+9.9	n:lem:cauchybinet	lemma	Lean restatement citing the release	Lib.General.LinearAlgebra.GramDeterminant:129 Lib.General.LinearAlgebra.MinorProducts:341	
+9.10	n:lem:covolume	lemma	Lean restatement citing the release	New.Reduction.Lattices.TwistedLattice:317 New.Reduction.Lattices.TwistedLattice:330 New.Reduction.Lattices.TwistedLattice:294	
+9.11	n:lem:gramval	lemma	Lean restatement citing the release	New.Reduction.Lattices.TwistedLattice:375	
+9.12	n:lem:heightgram	lemma	Lean restatement citing the release	New.Reduction.Lattices.TwistedLattice:450	
+9.13	n:thm:twistprime	theorem	Lean restatement citing the release	New.Reduction.Lattices.TwistedLattice:477	
+9.14	n:lem:sumremainder	lemma	Lean restatement citing the release	New.Reduction.Zeros.PrimeError:215	
+9.15	n:def:primesums	definition	Lean restatement citing the release		
+9.16	n:lem:remainder	lemma	Lean restatement citing the release	New.Reduction.PrimeSums:177	
+9.17	n:lem:mainpos	lemma	Lean restatement citing the release	New.Reduction.PrimeSums:223 New.Reduction.PrimeSums:235 New.Reduction.PrimeSums:253	
+9.18	n:rem:indexmono	remark	Lean restatement citing the release		
+9.19	n:thm:A	theorem	Lean restatement citing the release	New.Reduction.ShortAndEnough:254 New.Reduction.ShortAndEnough:373	
+9.20	n:thm:B	theorem	Lean restatement citing the release	New.Reduction.ShortAndEnough:448	
+9.21	n:thm:C	theorem	Lean restatement citing the release	New.Determinant.Twist.LongForms:214	
+9.22	n:thm:maininequality	theorem	Lean restatement citing the release	New.Reduction.MainInequality:87	
+9.23	n:lem:pnt	lemma	Lean restatement citing the release	New.Reduction.Zeros.PrimeNumberTheorem:80 New.Reduction.Zeros.PrimeNumberTheorem:116 New.Reduction.Zeros.PrimeNumberTheorem:217	
+9.24	n:prop:Rbound	proposition	Lean restatement citing the release	New.Reduction.OneSidedBound:33	
+10.1	n:jets:lem:integers	lemma	Lean restatement citing the release	New.Derivatives.Field.PrimeDecomposition:232 New.Derivatives.Field.PrimeDecomposition:258 New.Derivatives.Field.PrimeDecomposition:261	
+10.2	n:jets:def:chosen	definition	Lean restatement citing the release		
+10.3	n:jets:lem:chosen	lemma	Lean restatement citing the release	New.Derivatives.Field.ChosenPlaces:107 New.Derivatives.Field.ChosenPlaces:124 New.Derivatives.Field.ChosenPlaces:164	
+10.4	n:jets:lem:upsilon	lemma	Lean restatement citing the release	New.Derivatives.Field.WeilData:420 Lib.ClassField.Global.CMSplittingCharacters:583 Lib.ClassField.Global.CMSplittingCharacters:593	
+10.5	n:jets:lem:weil	lemma	Lean restatement citing the release	New.Derivatives.Field.PrimeDecomposition:353 New.Derivatives.Field.PrimeDecomposition:361 New.Derivatives.Field.PrimeDecomposition:366	
+10.6	n:jets:def:root	definition	statement corrected to the release declaration		
+10.7	n:jets:lem:root	lemma	statement corrected to the release declaration	New.Derivatives.Field.WeilData:488 New.Derivatives.Field.WeilData:518 New.Derivatives.Vacuum.TightFrames:265	
+10.8	n:jets:lem:unitdisc	lemma	Lean restatement citing the release	Lib.CM.GoodReduction:792 Lib.CM.Integrality.TorsionValues:65	
+10.9	n:jets:lem:sections	lemma	statement corrected to the release declaration	Lib.CM.Integrality.TorsionValues:388 Lib.CM.Integrality.TorsionValues:392 Lib.CM.Integrality.TorsionValues:407	
+10.10	n:jets:lem:transport	lemma	statement corrected to the release declaration	Lib.CM.ChowlaSelberg:364 New.Derivatives.Vacuum.IntegralVacuum:61	MS5: WRONG-MATCH. The release New.CMLattice.complex_multiplication_theta gives ordinary finite-adele transport and New.Parameters.exists_norm_gal_torsion_value_le bounds constant terms. They match the weak
+10.11	n:jets:cor:transport-finadele	corollary	Lean restatement citing the release		
+10.12	n:jets:lem:periodunit	lemma	Lean restatement citing the release	Lib.CM.ChowlaSelberg:696 New.Derivatives.Vacuum.TightFrames:109	
+10.13	n:jets:lem:onedim	lemma	Lean restatement citing the release	Lib.Weil.Construction.ThetaDictionary:582 Lib.Weil.Construction.ThetaDictionary:602	
+10.14	n:jets:lem:fourier	lemma	Lean restatement citing the release	Lib.Weil.Construction.FourierInversion:301 Lib.Weil.Construction.FourierInversion:346 Lib.Weil.Construction.FourierInversion:407	
+10.15	n:jets:lem:dictionary	lemma	Lean restatement citing the release	Lib.Weil.Construction.ThetaDictionary:464 Lib.Weil.Construction.ThetaDictionary:471 Lib.Weil.Construction.VacuumProjections:523	
+10.16	n:jets:def:weilop	definition	statement matches the release declaration		
+10.17	n:jets:lem:vacmodel	lemma	Lean restatement citing the release	Lib.Weil.Construction.AdelicRepresentation:159 Lib.Weil.Construction.AdelicRepresentation:166 Lib.Weil.Construction.HeisenbergModel:290	
+10.18	n:jets:lem:entiremodel	lemma	statement matches the release declaration	Lib.Weil.Construction.ThetaDictionary:443 Lib.Weil.Construction.ThetaDictionary:602 Lib.Weil.Construction.ThetaDictionary:499	
+10.19	n:jets:lem:frames	lemma	Lean restatement citing the release	New.Derivatives.Vacuum.ShortVectors:508 New.Derivatives.Vacuum.ShortVectors:754 New.Derivatives.Vacuum.StandardDataProducts:217	
+10.20	n:jets:lem:frameproduct	lemma	Lean restatement citing the release	New.Derivatives.Vacuum.TightFrames:860 New.Derivatives.Vacuum.TightFrames:713 New.Derivatives.Vacuum.TightFrames:728	
+10.21	n:jets:def:vacuum	definition	statement matches the release declaration		
+10.22	n:jets:lem:vacscale	lemma	Lean restatement citing the release	New.Derivatives.Vacuum.IntegralVacuum:228 New.Derivatives.Vacuum.IntegralVacuum:314	
+10.23	n:jets:cor:vacscale-algebraic	corollary	Lean restatement citing the release		
+10.24	n:jets:prop:vacuum	proposition	Lean restatement citing the release	New.Derivatives.Vacuum.IntegralVacuum:370 New.Derivatives.Vacuum.IntegralVacuum:377 New.Derivatives.Vacuum.IntegralVacuum:428	
+10.25	n:jets:lem:expansion	lemma	statement corrected to the release declaration	New.Derivatives.Vacuum.StandardDataProducts:292 New.Derivatives.Vacuum.StandardDataProducts:322 New.Derivatives.Vacuum.StandardDataProducts:367	
+10.26	n:jets:lem:product	lemma	statement corrected to the release declaration	New.Derivatives.Vacuum.StandardDataProducts:485 New.Derivatives.FormalGroup.Resolution:60	
+10.27	n:jets:prop:conjugation	proposition	Lean restatement citing the release	New.Derivatives.Vacuum.IntegralVacuum:595	
+10.28	n:jets:thm:integrality	theorem	Lean restatement citing the release	New.Derivatives.Vacuum.Divisibility:100	
+10.29	n:jets:lem:rescale	lemma	statement matches the release declaration	Lib.CM.FormalGroup.FormalParameter:185 Lib.CM.FormalGroup.FormalParameter:224 Lib.CM.FormalGroup.FormalParameter:276	
+10.30	n:jets:lem:frob	lemma	Lean restatement citing the release	New.Derivatives.FormalGroup.FrobeniusCongruence:224 New.Derivatives.FormalGroup.FrobeniusCongruence:199 Lib.CM.Integrality.LogTheta:353	
+10.31	n:jets:lem:localexp	lemma	statement corrected to the release declaration	New.Derivatives.FormalGroup.Exponent:702	
+10.32	n:jets:lem:partner	lemma	Lean restatement citing the release	New.Derivatives.FormalGroup.ThetaProducts:182	
+10.33	n:jets:lem:normalform	lemma	Lean restatement citing the release	New.Derivatives.FormalGroup.ThetaProducts:443 New.Derivatives.Divisibility.NormalForm:189	
+10.34	n:jets:lem:subst	lemma	statement corrected to the release declaration	New.Derivatives.Divisibility.NormalForm:262	
+10.35	n:jets:def:predicted	definition	statement matches the release declaration		
+10.36	n:jets:lem:directions	lemma	statement matches the release declaration	New.Derivatives.Divisibility.NullFrames:361 New.Derivatives.Divisibility.NullFrames:125 New.Derivatives.Divisibility.Count:458	
+10.37	n:jets:thm:divisibility	theorem	statement matches the release declaration	New.Derivatives.Vacuum.Divisibility:215 New.Derivatives.Vacuum.Divisibility:246 New.Derivatives.Divisibility.Count:662	
+10.38	n:jets:lem:dclass	lemma	Lean restatement citing the release	New.Reduction.Data.FieldsAndPlaces:436 New.Derivatives.Sharpness.NearPairs:61 New.Derivatives.Sharpness.NearPairs:77	
+10.39	n:jets:lem:split	lemma	statement matches the release declaration		
+10.41	n:jets:lem:onecurve	lemma	Lean restatement citing the release	New.Derivatives.Sharpness.OneCurve:330	
+10.42	n:jets:lem:six	lemma	statement corrected to the release declaration	New.Derivatives.Sharpness.LeastValuation:488 New.Derivatives.Sharpness.LeastValuation:509 New.Derivatives.Sharpness.LeastValuation:548	
+10.43	n:jets:lem:couplings	lemma	Lean restatement citing the release	New.Derivatives.Sharpness.Couplings:52 New.Derivatives.Sharpness.Couplings:506 New.Derivatives.Sharpness.Couplings:581	
+10.44	n:jets:lem:nearpairs	lemma	Lean restatement citing the release	New.Derivatives.Sharpness.NearPairs:113 New.Derivatives.Sharpness.NearPairs:125 New.Derivatives.Sharpness.NearPairs:132	
+10.45	n:jets:lem:twelve	lemma	statement matches the release declaration	New.Derivatives.Sharpness.Cases:300 New.Derivatives.Sharpness.Cases:526 New.Derivatives.Sharpness.Cases:544	
+10.46	n:jets:lem:indicator	lemma	Lean restatement citing the release	Lib.General.Algebra.LevelModulus:258 New.Derivatives.Sharpness.BoundAttained:224	
+10.47	n:jets:thm:sharpness	theorem	statement corrected to the release declaration	New.Derivatives.Sharpness.BoundAttained:332 New.Derivatives.Sharpness.BoundAttained:381	
+11.1	n:obj:def:colength	definition	statement corrected to the release declaration		
+11.2	n:obj:lem:colength	lemma	Lean restatement citing the release	New.Reduction.Lattices.Colength:39 New.Reduction.Lattices.Colength:42 New.Reduction.Lattices.Colength:49	
+11.3	n:obj:lem:weyl	lemma	statement corrected to the release declaration	Lib.GLn.SchurModule.SchurMatrix:532 Lib.GLn.SchurModule.SchurMatrix:542 Lib.GLn.SchurModule.SchurNorm:207	
+11.4	n:obj:def:rows	definition	Lean restatement citing the release		
+11.5	n:obj:lem:rowlattice	lemma	Lean restatement citing the release	New.UpperBound.Objects.Rows:182 New.UpperBound.Objects.Rows:261	
+11.6	n:obj:def:spaces	definition	Lean restatement citing the release		
+11.7	n:obj:lem:weights	lemma	Lean restatement citing the release	New.UpperBound.Objects.Columns:828 New.UpperBound.Objects.Weights:497 New.UpperBound.Objects.Weights:504	
+11.8	n:obj:def:forms	definition	statement corrected to the release declaration		
+11.9	n:obj:lem:gauge	lemma	statement corrected to the release declaration	Lib.Adelic.AutomorphicForms.PAdicGauge:110 Lib.Adelic.AutomorphicForms.PAdicGauge:130 Lib.Adelic.AutomorphicForms.PAdicGauge:144	
+11.10	n:obj:lem:free	lemma	Lean restatement citing the release	New.UpperBound.Objects.LiftChains:518 New.UpperBound.Objects.LiftChains:535 New.UpperBound.Objects.LiftChains:548	
+11.11	n:obj:lem:levelindex	lemma	Lean restatement citing the release	New.UpperBound.Size.ShortColumns:517 Lib.Adelic.AutomorphicForms.HeckeEigenforms:256 Lib.Adelic.AutomorphicForms.HeckeEigenforms:265	
+11.12	n:obj:lem:different	lemma	Lean restatement citing the release	New.Derivatives.Field.PrimeDecomposition:258 New.Derivatives.Field.PrimeDecomposition:261 New.Derivatives.Field.PrimeDecomposition:271	
+11.13	n:obj:lem:shortbasis	lemma	Lean restatement citing the release	Lib.Adelic.Reduction.FirstMinimumShortBases:857 Lib.Adelic.Reduction.FirstMinimumShortBases:892	
+11.14	n:obj:lem:class	lemma	Lean restatement citing the release	New.UpperBound.Size.ClassCount:122 New.UpperBound.Size.Estimates:248 New.UpperBound.Size.Estimates:303	
+11.15	n:obj:def:source	definition	Lean restatement citing the release		
+11.16	n:obj:lem:scaling	lemma	Lean restatement citing the release	New.UpperBound.Objects.Columns:640 New.UpperBound.Objects.Columns:752 New.UpperBound.Objects.LiftChains:518	
+11.17	n:obj:prop:ramdim	proposition	Lean restatement citing the release	New.UpperBound.Size.ShortColumns:820 New.UpperBound.Size.ShortColumns:857 New.UpperBound.Size.ShortColumns:900	
+11.18	n:obj:prop:shortspan	proposition	statement corrected to the release declaration	New.UpperBound.Size.ShortColumns:339 New.UpperBound.Size.ShortColumns:369 New.UpperBound.Size.ShortColumns:965	
+11.19	n:obj:def:target	definition	Lean restatement citing the release		
+11.20	n:obj:lem:idem	lemma	Lean restatement citing the release	New.UpperBound.Objects.LabelsAndIndexTypes:399 New.UpperBound.Size.ArchimedeanSize:497 New.UpperBound.Size.ArchimedeanSize:526	
+11.21	n:obj:def:lowerchain	definition	Lean restatement citing the release		
+11.22	n:obj:lem:chainlaw	lemma	statement corrected to the release declaration	New.UpperBound.Objects.RowChain:208 New.UpperBound.Objects.RowChain:242 New.UpperBound.Objects.RowChain:323	
+11.23	n:obj:lem:targetint	lemma	Lean restatement citing the release	New.Reduction.IntegralTargetForms:64 New.Reduction.IntegralTargetForms:90 New.Reduction.IntegralTargetForms:102	
+11.24	n:obj:lem:goodpart	lemma	statement corrected to the release declaration	New.UpperBound.Size.ArchimedeanSize:480 New.UpperBound.Size.ArchimedeanSize:497 New.UpperBound.Size.ArchimedeanSize:526	
+11.25	n:obj:def:poincare	definition	statement matches the release declaration		
+11.26	n:obj:def:chain	definition	Lean restatement citing the release		
+11.27	n:obj:lem:branch	lemma	Lean restatement citing the release	New.UpperBound.Objects.Columns:675 New.UpperBound.Objects.Columns:701 New.UpperBound.Objects.Columns:721	
+11.28	n:obj:lem:res	lemma	statement corrected to the release declaration	New.UpperBound.Objects.Columns:779 New.UpperBound.Divisibility.ChainValuation:296 New.UpperBound.Divisibility.ChainValuation:349	
+11.29	n:obj:lem:classsum	lemma	Lean restatement citing the release	New.UpperBound.Objects.LiftChains:170 New.UpperBound.Objects.LiftChains:225	
+11.30	n:obj:lem:expansion	lemma	Lean restatement citing the release	New.UpperBound.Divisibility.ChainDatumExpansion:338 New.UpperBound.Divisibility.ChainDatumExpansion:357 New.UpperBound.Divisibility.ChainDatumExpansion:390	
+11.31	n:obj:def:primes	definition	Lean restatement citing the release		
+11.32	n:obj:lem:gainloss	lemma	statement matches the release declaration	New.UpperBound.Size.Estimates:92 New.UpperBound.Size.Estimates:107 New.UpperBound.Size.Estimates:342	
+11.33	n:obj:lem:approx	lemma	Lean restatement citing the release	Lib.Adelic.AutomorphicForms.PAdicGauge:88 Lib.Adelic.Unitary.WeakApproximation:366	
+11.34	n:obj:lem:charunit	lemma	statement corrected to the release declaration	Lib.ClassField.HeckeCharacter.AlgebraicValues:369 Lib.ClassField.HeckeCharacter.AlgebraicValues:386	
+11.35	n:obj:lem:onelift	lemma	statement corrected to the release declaration	New.UpperBound.Kernels.ThetaLiftGauge:298 New.UpperBound.Kernels.ThetaLiftGauge:335 New.UpperBound.Kernels.ThetaLiftGauge:464	
+11.36	n:obj:lem:vacbound	lemma	Lean restatement citing the release	New.UpperBound.Kernels.JetConjugatesAndBounds:78 New.UpperBound.Kernels.JetConjugatesAndBounds:149 New.UpperBound.Kernels.JetConjugatesAndBounds:386	
+11.37	n:obj:lem:modkernel	lemma	statement corrected to the release declaration	New.UpperBound.Kernels.DefiniteKernelSize:161 New.UpperBound.Kernels.DefiniteKernelSize:282	MS7: WRONG-MATCH. Stage 17 4442c07dc753. L. 7243 legitimately uses sizes(e) for Ω⁻¹ ≤ b³ in the Gaussian prefactor. Keep the two release norm_modKernelScale_mul_modKernelStdSpace bounds, whose complex esti
+11.38	n:obj:lem:onekernel	lemma	statement corrected to the release declaration	New.UpperBound.Size.ArchimedeanSize:226 New.UpperBound.Kernels.JetConjugatesAndBounds:876	
+11.39	n:obj:lem:period	lemma	Lean restatement citing the release	New.UpperBound.Size.ArchimedeanSize:74 New.UpperBound.Size.ArchimedeanSize:105	
+11.40	n:obj:thm:compsize	theorem	Lean restatement citing the release	New.UpperBound.Size.ArchimedeanSize:359 New.UpperBound.Size.ArchimedeanSize:436	
+12.1	n:ss:thm:seesaw	theorem	Lean restatement citing the release	New.UpperBound.Seesaw.SeesawIdentity:624	
+12.2	n:ss:thm:div	theorem	statement matches the release declaration	New.UpperBound.Divisibility.LocalDivisibility:407	
+12.3	n:ss:def:grading	definition	Lean restatement citing the release		
+12.4	n:ss:lem:grading	lemma	Lean restatement citing the release	New.UpperBound.Seesaw.LevelIdeles:125	
+12.5	n:ss:rem:grading	remark	Lean restatement citing the release		
+12.6	n:ss:lem:finitecut	lemma	Lean restatement citing the release	New.UpperBound.Seesaw.IntegralAsCosetSum:156 New.UpperBound.Seesaw.IntegralAsCosetSum:210	
+12.7	n:ss:lem:cutint	lemma	Lean restatement citing the release	New.UpperBound.Seesaw.IntegralAsCosetSum:367	
+12.8	n:ss:lem:intext	lemma	Lean restatement citing the release		
+12.9	n:ss:lem:boundedorbits	lemma	Lean restatement citing the release	New.UpperBound.Seesaw.Sandwich:253 New.UpperBound.Seesaw.Sandwich:238 Lib.Weil.Periods.LatticeBounds:195	
+12.10	n:ss:lem:gradedorbits	lemma	Lean restatement citing the release		
+12.11	n:ss:lem:gluedlevel	lemma	Lean restatement citing the release	New.UpperBound.Seesaw.GluedLevel:99 New.UpperBound.Seesaw.GluedLevel:138	
+12.12	n:ss:lem:power	lemma	statement matches the release declaration	New.UpperBound.Seesaw.Cut:44	MS7: WRONG-MATCH. Stage 17 4442c07dc753. Use the installed Lane/REWRITE_MS2_q1421.lean@4477fe7855bffd7d (power_condition_stage13_paper), with j≥1, finite T and orbit coverage. The release exists_conj_pow_m | MS7: WRONG-MATCH. Stage 17 4442c07dc753. Use Lane/REWRITE_MS2_q1421.lean@4477fe7855bffd7d, which binds the finite supported set T meeting each bounded orbit. L. 7719 obtains T from bounded orbits. The powe
+12.13	n:ss:prop:singlearrow	proposition	Lean restatement citing the release	New.UpperBound.Seesaw.UnfoldingStages:97	
+12.14	n:ss:lem:frequency	lemma	statement corrected to the release declaration	New.UpperBound.Seesaw.Frequency:229	
+12.15	n:ss:prop:pairedperiod	proposition	Lean restatement citing the release		
+12.16	n:ss:lem:defcoeff	lemma	statement corrected to the release declaration	New.UpperBound.Seesaw.UnfoldingStages:74	MS7: WRONG-MATCH. Stage 17 4442c07dc753. Use the arithmetic specialization of New.isThetaLift_thetaKernel at the actual D.liftKernel family, local fact lift in New.UpperBound.Seesaw.UnfoldingStages.lean ll
+12.17	n:ss:prop:evenstage	proposition	Lean restatement citing the release	New.UpperBound.Seesaw.UnfoldingStages:807	
+12.18	n:ss:cor:terminal	corollary	Lean restatement citing the release		
+12.19	n:ss:lem:stdlines	lemma	statement matches the release declaration	New.UpperBound.Seesaw.StandardLines:301	
+12.20	n:ss:prop:support	proposition	Lean restatement citing the release	New.UpperBound.Divisibility.ChainValuation:174	MS7: WRONG-MATCH. Stage 17 4442c07dc753. The release for the support bounds is New.Data.hasLatticeBounds_of_unfoldStage_ne_zero in UnfoldingStages.lean, with Grading.exists_finite_representatives for the o | MS7: WRONG-MATCH. Stage 17 4442c07dc753. The printed existence conclusion at ll. 8113 and 8148 is supplied directly by Grading.exists_finite_representatives in the MBP11 wrapper. The supporting lattice bou | MS7: WRONG-MATCH. Stage 17 4442c07dc753. New.Data.hasLatticeBounds_of_unfoldStage_ne_zero calls the same smul_map_stringMapFin_latticePlus_le used by MBP9.frequency_inclusion. The fixed-vector input is est | MS7: WRONG-MATCH. Stage 17 4442c07dc753. New.Data.hasLatticeBounds_of_unfoldStage_ne_zero calls unfoldStage_eq_zero_of_latticeSplitsAt, which invokes unfoldStage_eq_zero_of_scalingGenerator and exists_unfo | MS7: WRONG-MATCH. Stage 17 4442c07dc753. New.Data.hasLatticeBounds_of_unfoldStage_ne_zero invokes map_stringMapFin_latticePlus_gradingY, smul_latticeMinus_le_of_map_latticePlus and SpansLattice.hasLatticeB
+12.21	n:ss:cor:cuts	corollary	Lean restatement citing the release	New.UpperBound.Seesaw.Cut:100 New.UpperBound.Seesaw.Cut:166 New.UpperBound.Seesaw.Cut:212	
+12.22	n:ss:lem:pairlattice	lemma	statement corrected to the release declaration	New.UpperBound.Seesaw.AdmissibleEvaluation:329	
+12.23	n:ss:lem:pairvacuum	lemma	Lean restatement citing the release	New.UpperBound.Seesaw.GoodDatum:267	
+12.24	n:ss:prop:pairexpansion	proposition	Lean restatement citing the release	New.UpperBound.Seesaw.AdmissibleEvaluation:596	
+12.25	n:ss:prop:uncleared	proposition	Lean restatement citing the release	New.UpperBound.Seesaw.SeesawIdentity:503	
+12.26	n:ss:lem:weighted	lemma	statement corrected to the release declaration	New.UpperBound.Seesaw.NeighbourLattice:52	
+12.27	n:ss:lem:chaingauge	lemma	statement matches the release declaration	New.UpperBound.Divisibility.ChainValuation:248	MS8: WRONG-MATCH. Select installed Lane/REWRITE_MS2_q1559.lean@eb06141226c6e66c, source cd558b157c31, chain_gauge_at_isomorphism, for the same chosen PrimePadicIso throughout. The printed proof at ll. 8421 | MS8: WRONG-MATCH. Select installed Lane/REWRITE_MS2_q1559.lean@eb06141226c6e66c, chain_gauge_at_isomorphism. The branch N citation legitimately supplies the terminal shift and gauge contraction at N, exact
+12.28	n:ss:lem:stagecomparison	lemma	Lean restatement citing the release	New.UpperBound.Divisibility.JetExponent:504	
+12.29	n:ss:prop:offlevel	proposition	Lean restatement citing the release	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:66	MS8: WRONG-MATCH. Select installed Lane/REWRITE_MBP16.lean@c4e977f6e3a683ce, source 3b1487bebfe3, off_level_divisibility with explicit chosen field isomorphism. The older b62ed408df6c71c9 remains in COVER_
+12.30	n:ss:lem:fullmarks	lemma	statement matches the release declaration	New.UpperBound.Divisibility.MarkedPrimes:230	
+12.31	n:ss:lem:markcost	lemma	statement matches the release declaration	New.UpperBound.Divisibility.MarkedPrimes:69	MS5: WRONG-MATCH. New.Data.IsFullMark defines the input. The release cost and cycle ingredients are New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le, New.Data.isLargeDegree_of_le_card and 
+12.32	n:ss:lem:markedneighbor	lemma	Lean restatement citing the release	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:256	
+12.33	n:ss:lem:markedpoly	lemma	statement matches the release declaration	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:770 New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:634 New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:679	MS11: WRONG-MATCH The live declaration is New.Correspondence.Chain.MS5.marked_polynomial_full_paper at bf85657371c83567, superseding the older alignment pin. It binds the comparison isomorphism and passes t
+12.34	n:ss:prop:markedtransfer	proposition	Lean restatement citing the release	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:888 New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:984	
+12.35	n:ss:prop:edges	proposition	statement matches the release declaration	New.UpperBound.Divisibility.MarkOperator:345	
+12.36	n:ss:prop:fullmark	proposition	Lean restatement citing the release	New.UpperBound.Divisibility.LocalDivisibility:382	MS10: WRONG-MATCH. The DAG links only the valuation arm. For both arms use Chain/CMS.lean@6bb5c9e0d337b50f, which combines New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow and New.Data.IsCh
+12.37	n:ss:lem:branchN	lemma	Lean restatement citing the release	New.UpperBound.Objects.Columns:721	
+12.38	n:ss:lem:liftmodN	lemma	statement matches the release declaration	New.UpperBound.Objects.LiftLawsModuloN:623	
+12.39	n:ss:lem:opening	lemma	statement corrected to the release declaration	New.UpperBound.Divisibility.ChainDatumExpansion:233	MS10: WRONG-MATCH. The local pair identity uses New.IsSplitLevel.sum_translate_eq_gluedDatum with gluedDatum_eq_sum, and New.IsSplitLevel.doubleLiftGluing_eq_sum_schrodingerOpAt for tensors (Columns.lean:45
+12.40	n:ss:prop:levelcolength	proposition	Lean restatement citing the release	New.UpperBound.Divisibility.ColengthAtLevel:159	
+12.41	n:ss:prop:levelgauge	proposition	Lean restatement citing the release	New.UpperBound.Divisibility.ChainValuation:248	MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. Stage 17 l. 8907 uses §11.32(a) for gain_N=0. The pinned | MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. Stage 17 l. 8888 uses the rational-power character estim | MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. Stage 17 ll. 8875–8878 clear the poles of the Fourier in | MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. The current release link, IsWeakChainDatum.gaugeLe_chain | MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. Stage 17 ll. 8906–8907 transfers the shifted terminal ga | MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. Stage 17 ll. 8893–8901 uses the ramified-source conditio | MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. Stage 17 ll. 8885–8887 opens the glued pair in complemen | MS10: WRONG-MATCH. Map to New.Data.gaugeLe_compositeLift_at_N (ValuationAtLevel.lean:516) with the gain identity in Chain/MS20.lean@4a55ed4058f431f0. Stage 17 ll. 8864,8879 cites the definition of U and the
+13.1	n:ed:def:cycle	definition	statement corrected to the release declaration		
+13.2	n:ed:thm:eldiv	theorem	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:1166 New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:1230	
+13.3	n:ed:stepanov	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.RootLemma:61	
+13.4	n:ed:rootlemma	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.RootLemma:942	
+13.5	n:ed:schur	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.InvariantAverage:628	
+13.6	n:ed:adjweights	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.InvariantAverage:125	
+13.7	n:ed:avg	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.InvariantAverage:946	
+13.8	n:ed:frame	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.FrobeniusFactors:233	
+13.9	n:ed:frobdeg	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.FrobeniusFactors:579	
+13.10	n:ed:factor	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.FrobeniusFactors:538	
+13.11	n:ed:weightdefect	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.FrobeniusFactors:736	
+13.12	n:ed:third	corollary	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.RootLemma:991	
+13.13	n:ed:largedefect	lemma	statement matches the release declaration	New.UpperBound.ElementaryDivisors.Edges:750 New.UpperBound.ElementaryDivisors.Edges:793	
+13.14	n:ed:onecopy	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.AveragingMap:381	
+13.15	n:ed:avmap	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.AveragingMap:579	
+13.16	n:ed:interlace	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.PieriCone:82	
+13.17	n:ed:stepdet	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.PieriCone:166 New.UpperBound.ElementaryDivisors.PieriCone:144	
+13.18	n:ed:pierivol	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.PieriCone:499	
+13.19	n:ed:defstep	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.DefectCount:499 New.UpperBound.ElementaryDivisors.DefectCount:902	
+13.20	n:ed:flags	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.DefectCount:455	
+13.21	n:ed:shift	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.DefectCount:529	
+13.22	n:ed:flagcount	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.DefectCount:752	
+13.23	n:ed:fewforms	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.DefectCount:939	
+13.24	n:ed:cn	lemma	Lean restatement citing the release	Lib.General.Algebra.MultivariatePolynomials:186	
+13.25	n:ed:zeros	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Depth:595 New.UpperBound.ElementaryDivisors.Depth:179	
+13.26	n:ed:lowpowers	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Depth:360	
+13.27	n:ed:weightlemma	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Depth:612	
+13.28	n:ed:deepsum	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Depth:755	
+13.29	n:ed:smith	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Edges:74	
+13.30	n:ed:stable	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Edges:323	
+13.31	n:ed:pairingexists	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Edges:458	
+13.32	n:ed:originfns	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Edges:612	
+13.33	n:ed:lem:originvalues	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.Edges:578	
+13.34	n:ed:lem:colform	lemma	Lean restatement citing the release	New.Reduction.Lattices.Colength:131	
+13.35	n:ed:lem:coldet	lemma	Lean restatement citing the release	New.Reduction.Lattices.Colength:160 New.Reduction.Lattices.Colength:189	
+13.36	n:ed:lem:colspan	lemma	Lean restatement citing the release	New.Reduction.Lattices.Colength:199	
+13.37	n:ed:lem:colchain	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:232	
+13.38	n:ed:lem:collength	lemma	Lean restatement citing the release	New.Reduction.Lattices.Colength:216	
+13.39	n:ed:lem:sizes	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:449 New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:495 New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:520	
+13.40	n:ed:lem:edgecond	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:688	
+13.41	n:ed:lem:nakayama	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:162	
+13.42	n:ed:prop:nearinverse	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:1011	
+13.43	n:ed:prop:edgefactor	proposition	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:1080	
+13.44	n:ed:lem:factor	lemma	Lean restatement citing the release	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:807 New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem:1148	
+13.45	n:A:lem:indexcolength	lemma	Lean restatement citing the release	New.Reduction.Lattices.TwistedLattice:188	
+13.46	n:A:lem:indexunion	lemma	Lean restatement citing the release	New.Reduction.Lattices.TwistedLattice:220	
+13.47	n:A:def:frakp	definition	statement corrected to the release declaration		
+13.48	n:A:lem:range	lemma	Lean restatement citing the release	New.Reduction.ShortAndEnough:386	
+14.1	n:def:hs	definition	Lean restatement citing the release		
+14.2	n:lem:onetranslate	lemma	Lean restatement citing the release	New.Spanning.SecondMoment.FewTranslates:320	
+14.3	n:lem:greedystep	lemma	Lean restatement citing the release	New.Spanning.SecondMoment.FewTranslates:407	
+14.4	n:lem:fewspan	lemma	Lean restatement citing the release	New.Spanning.SecondMoment.FewTranslates:479	
+14.5	n:lem:singularminors	lemma	Lean restatement citing the release	New.Spanning.SecondMoment.PositiveType:153	
+14.6	n:def:spacesW	definition	Lean restatement citing the release		
+14.7	n:lem:smalltrivial	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.KernelBound:206	
+14.8	n:lem:majorant	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.KernelBound:249 Lib.Adelic.TraceFormula.KernelBound:284 Lib.Adelic.TraceFormula.KernelBound:308	
+14.9	n:lem:levelkernel	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.OrbitalUnfolding:52 Lib.Adelic.TraceFormula.OrbitalUnfolding:242 Lib.Adelic.TraceFormula.OrbitalUnfolding:278	
+14.10	n:prop:geomside	proposition	Lean restatement citing the release	Lib.Adelic.TraceFormula.ReduciblePolynomials:134 Lib.Adelic.TraceFormula.ReduciblePolynomials:142 Lib.Adelic.TraceFormula.ReduciblePolynomials:159	
+14.11	n:lem:Eminima	lemma	statement corrected to the release declaration		
+14.12	n:lem:cuspframe	lemma	Lean restatement citing the release	Lib.Adelic.AutomorphicForms.Cuspidality:799 Lib.Adelic.AutomorphicForms.Cuspidality:543 Lib.Adelic.AutomorphicForms.Cuspidality:499	
+14.13	n:lem:cuspdecay	lemma	statement matches the release declaration	Lib.Adelic.AutomorphicForms.Cuspidality:750 Lib.Adelic.AutomorphicForms.Cuspidality:565	
+14.14	n:lem:stretch	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.Stretch:68 Lib.Adelic.TraceFormula.Stretch:48	
+14.15	n:lem:cuspsplit	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.Convergence:301 Lib.Adelic.TraceFormula.Convergence:385 Lib.Adelic.TraceFormula.Convergence:173	
+14.16	n:prop:geomsidebc	proposition	statement corrected to the release declaration	Lib.Adelic.TraceFormula.Convergence:346 Lib.Adelic.TraceFormula.Convergence:220	
+14.17	n:lem:orbunfold	lemma	statement corrected to the release declaration	Lib.Adelic.TraceFormula.OrbitalUnfolding:403 Lib.Adelic.TraceFormula.OrbitalUnfolding:384 Lib.Adelic.TraceFormula.OrbitalUnfolding:363	
+14.18	n:lem:triple	lemma	statement matches the release declaration	Lib.Adelic.TraceFormula.OrbitalUnfolding:483 Lib.Adelic.TraceFormula.OrbitalUnfolding:494 Lib.Adelic.TraceFormula.OrbitalUnfolding:507	MS11: WRONG-MATCH (provider). New.Space.integrable_mul_tripleKernel directly calls New.Space.orbitalIntegral_unfold at OrbitalUnfolding.lean:582. That is the release provider for the integrability and unfol
+14.19	n:lem:selberg	theorem	Lean restatement citing the release	Lib.Adelic.TraceFormula.TraceComparison:179 Lib.Adelic.TraceFormula.TraceComparison:227	
+14.21	n:lem:ellsigns	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.ChangingSigns:97 Lib.Adelic.TraceFormula.TraceComparison:499	
+14.22	n:lem:ellfactor	lemma	statement corrected to the release declaration	Lib.Adelic.TraceFormula.TraceComparison:259	
+14.23	n:lem:hcorbital	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Character.FormalDegree:583 Lib.Adelic.TraceFormula.TraceComparison:581	
+14.24	n:lem:signchange	lemma	statement corrected to the release declaration	Lib.Adelic.TraceFormula.ChangingSigns:377 Lib.Adelic.TraceFormula.ChangingSigns:334 Lib.Adelic.TraceFormula.ChangingSigns:254	MS11: WRONG-MATCH. In TraceComparison.lean, New.Space.exists_perm_signedClasses supplies class transport and equality of the finite centralizer embeddings. The real factor of Stage 17 lines 11358 and 11394 
+14.25	n:prop:elliptic	proposition	Lean restatement citing the release	Lib.Adelic.TraceFormula.TraceComparison:610 Lib.Adelic.TraceFormula.TraceComparison:472 Lib.Adelic.TraceFormula.TraceComparison:426	
+14.26	n:lem:redfactor	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.ReduciblePolynomials:38 Lib.Adelic.TraceFormula.ReduciblePolynomials:63	
+14.27	n:lem:coprimeloc	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.CoprimeFactors:761	
+14.28	n:lem:reducibleR	proposition	Lean restatement citing the release	Lib.Adelic.TraceFormula.CoprimeFactors:761	MS11: WRONG-MATCH (consumer module and declaration). New.Space.geometricSide_singleton_eq_zero in ReduciblePolynomials.lean:228 directly calls New.exists_isCoprime_mul_of_not_irreducible at line 245 after d | MS12: WRONG-MATCH. The release consumer is New.Space.geometricSide_singleton_eq_zero in ReduciblePolynomials.lean:228–255, as called by MS7.reducibleTraceTermsStage14. It directly invokes New.eq_zero_of_cop
+14.29	n:thm:tracecomp	theorem	statement corrected to the release declaration	Lib.Adelic.TraceFormula.TraceComparison:665	
+14.30	n:lem:linehecke	lemma	statement matches the release declaration	Lib.Adelic.TraceFormula.LineStabiliser:412 Lib.Adelic.TraceFormula.LineStabiliser:827	
+14.31	n:lem:linetrace	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.LineDeterminant:346 Lib.Adelic.TraceFormula.LineDeterminant:161	
+14.32	n:prop:tracereduction	proposition	Lean restatement citing the release	Lib.Adelic.TraceFormula.CuspidalComparison:70	MS12: WRONG-MATCH. The release consumer is New.Data.trace_mul_tupleIdem_eq in EqualMultiplicities.lean:237–270, as called by MS7.traceReductionStage13. It proves the needed cuspidality by New.isCuspidalAt_c
+14.33	n:lem:greencusp	lemma	Lean restatement citing the release	Lib.Adelic.TraceFormula.CuspidalType:240 Lib.Adelic.TraceFormula.CuspidalType:120 Lib.Adelic.TraceFormula.CuspidalType:96	
+14.34	n:thm:equaltraces	theorem	statement matches the release declaration	New.Spanning.Multiplicities.EqualMultiplicities:211 New.Spanning.Multiplicities.EqualMultiplicities:280	MBP3: WRONG-MATCH. Stage 17 ll. 11644–11662 restrict the two spaces to Y₀,W₁,…,Wₘ and the spherical algebra to split places prime to MN. CMS2@a7add7a934b105da instead binds arbitrary row-index spaces with g
+14.35	n:cor:equalmult	corollary	Lean restatement citing the release	New.Spanning.Multiplicities.EqualMultiplicities:372 New.Spanning.Multiplicities.EqualMultiplicities:406	
+14.36	n:lem:minkowski	lemma	Lean restatement citing the release		
+14.37	n:lem:hcweight	lemma	Lean restatement citing the release	Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms:300 Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms:437	
+14.38	n:prop:targetdim	proposition	Lean restatement citing the release	New.Spanning.SecondMoment.SpanningTheorem:93 New.Spanning.SecondMoment.SpanningTheorem:307	
+14.39	n:def:frame	definition	statement matches the release declaration		
+14.40	n:lem:frames	lemma	Lean restatement citing the release	New.Spanning.Bessel.Basic:91 New.Spanning.Bessel.Basic:281	
+14.41	n:def:besselfn	definition	Lean restatement citing the release		
+14.42	n:lem:besselortho	lemma	Lean restatement citing the release	New.Spanning.Bessel.Orthonormality:74 New.Spanning.Bessel.Orthonormality:44 New.Spanning.Bessel.Orthonormality:119	
+14.43	n:def:sieve	definition	statement corrected to the release declaration		
+14.44	n:def:besselsystem	definition	statement corrected to the release declaration		
+14.45	n:def:dstype	definition	Lean restatement citing the release		
+14.46	n:def:filling	definition	Lean restatement citing the release		
+14.47	n:def:fillingobjects	definition	statement matches the release declaration		
+14.48	n:def:adm	definition	statement matches the release declaration		
+14.49	n:lem:besselchar	lemma	Lean restatement citing the release	New.Spanning.Unfolding.BesselFormula:259 New.Spanning.Unfolding.SeriesPeriod:82	
+14.50	n:lem:strongapprox	lemma	Lean restatement citing the release	New.Spanning.Unfolding.BesselLevelStructure:702 New.Spanning.Unfolding.BesselLevelStructure:745	
+14.51	n:lem:nearint	lemma	Lean restatement citing the release		
+14.52	n:lem:rowboxcong	lemma	statement corrected to the release declaration		
+14.53	n:lem:box	lemma	Lean restatement citing the release	New.Spanning.Unfolding.CutoffIntegral:541 New.Spanning.Unfolding.CutoffIntegral:282	
+14.54	n:lem:rowbox	lemma	Lean restatement citing the release	New.Spanning.Unfolding.CutoffIntegral:541 New.Spanning.Unfolding.CutoffIntegral:282 New.Spanning.Unfolding.CutoffIntegral:123	
+14.55	n:lem:eichler	lemma	Lean restatement citing the release	New.Spanning.Unfolding.BesselLevelStructure:411	
+14.56	n:lem:climbing	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Climbing:793 New.Spanning.Unfolding.Climbing:782	
+14.57	n:prop:terms	proposition	Lean restatement citing the release	New.Spanning.Unfolding.Terms:338 New.Spanning.Unfolding.Terms:599	
+14.58	n:prop:reducedgroups	proposition	Lean restatement citing the release	New.Spanning.Unfolding.ReducedGroups:342 New.Spanning.Unfolding.ReducedGroups:474 New.Spanning.Unfolding.ReducedGroups:587	
+14.59	n:lem:rigidity	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Packing:286	
+14.60	n:lem:packing	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Packing:359 New.Spanning.Unfolding.Packing:448	
+14.61	n:prop:amplitudes	proposition	Lean restatement citing the release	New.Spanning.Unfolding.AmplitudeSums:631 New.Spanning.Unfolding.AmplitudeSums:869 New.Spanning.Unfolding.Setup:680	
+14.62	n:def:fits	definition	statement corrected to the release declaration		
+14.63	n:thm:unfolding	theorem	Lean restatement citing the release	New.Spanning.Unfolding.PoincareSeries:461 New.Spanning.Unfolding.SeriesPeriod:620 New.Spanning.Unfolding.PoincareSeries:619	
+15.1	n:thm:besselsystems	theorem	Lean restatement citing the release	New.Spanning.Bessel.FillingData:339 New.Spanning.Bessel.FillingData:529	
+15.2	n:thm:opencell	theorem	Lean restatement citing the release	New.Spanning.Bessel.OpenCellBound:695 New.Spanning.Bessel.OpenCellBound:547	
+15.3	n:lem:steepsizes	lemma	Lean restatement citing the release	New.Spanning.Bessel.FillingData:222 New.Spanning.Bessel.FillingData:260 New.Spanning.Bessel.FillingData:291	
+15.4	n:lem:bessel-coordinate-norm	lemma	Lean restatement citing the release	New.Spanning.Bessel.Orthonormality:74	
+15.5	n:lem:bessel-frame-gram-section	lemma	Lean restatement citing the release	New.Spanning.Bessel.GramSection:582 New.Spanning.Bessel.GramSection:627 New.Spanning.Bessel.GramSection:605	
+15.6	n:lem:bessel-gram-mean	lemma	Lean restatement citing the release	New.Spanning.Bessel.MeanValue:588 New.Spanning.Bessel.MeanValue:175	
+15.7	n:lem:bessel-reproducing-schur	lemma	Lean restatement citing the release	New.Spanning.Bessel.SchurBound:140 New.Spanning.Bessel.SchurBound:237	
+15.8	n:lem:bessel-period-norm	lemma	Lean restatement citing the release	New.Spanning.Bessel.LargeFunction:685	
+15.9	n:lem:bessel-derivative-kernels	lemma	Lean restatement citing the release	New.Spanning.Bessel.SchurBound:160	
+15.10	n:lem:bessel-real-sobolev	lemma	statement matches the release declaration	New.Spanning.Bessel.SobolevBound:342 New.Spanning.Bessel.SobolevBound:161 New.Spanning.Bessel.SobolevBound:187	
+15.11	n:lem:bessel-real-tube	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure:896 Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure:861	
+15.12	n:lem:bessel-real-twoframe-containment	lemma	Lean restatement citing the release	New.Spanning.Bessel.OpenCellBound:230	
+15.13	n:lem:bessel-real-open-cell	lemma	Lean restatement citing the release	New.Spanning.Bessel.OpenCellBound:695 New.Spanning.Bessel.OpenCellBound:610 New.Spanning.Bessel.OpenCellBound:441	
+15.14	n:lem:bessel-length-frame	lemma	Lean restatement citing the release	New.Spanning.Bessel.Basic:158 New.Spanning.Bessel.Basic:145	
+15.15	n:lem:bessel-stationary-transport	lemma	Lean restatement citing the release	New.Spanning.Bessel.LargeFunction:388 New.Spanning.Bessel.LargeFunction:736	
+15.16	n:lem:bessel-degree-volume	lemma	statement matches the release declaration	New.Spanning.Bessel.FillingData:211	
+15.17	n:lem:bessel-real-cover	lemma	Lean restatement citing the release	New.Spanning.Bessel.LargeFunction:498 New.Spanning.Bessel.CutTailBound:87 New.Spanning.Bessel.CutTailBound:108	
+15.18	n:lem:bessel-real-decay-majorant	lemma	statement corrected to the release declaration	New.Spanning.Bessel.CutTailBound:348	
+15.19	n:lem:bessel-real-floor-haar	lemma	statement corrected to the release declaration	New.Spanning.Frames.RealPlaceGauge:494 New.Spanning.Frames.RealPlaceGauge:522	MBP9: WRONG-MATCH. The built Stage 17 equality at ll. 14736–14746 fixes lambda at v_r/v_k. The release counterparts are New.Floors.RealPlaceSizes.haarRatio_ne_zero_and_groupMeasure_eq_smul and New.Floors.Re | MBP7: WRONG-MATCH. The stage 17 equality with the compact-dual volume ratio exceeds the release. New.Floors.RealPlaceSizes.groupMeasure_eq_haarRatio_smul, haarRatio_ne_zero_and_groupMeasure_eq_smul, haarRat
+15.20	n:cor:bessel-real-floor-haar-upper	corollary	statement corrected to the release declaration		
+15.21	n:lem:bessel-real-bottom-ball	lemma	Lean restatement citing the release	New.Spanning.Frames.RealBandLimits:477	
+15.22	n:lem:bessel-real-depth-position	lemma	Lean restatement citing the release		
+15.23	n:lem:bessel-real-floor-moment	lemma	Lean restatement citing the release	New.Spanning.Frames.Depth:267 New.Spanning.Frames.Depth:597 New.Spanning.Frames.Depth:643	
+15.24	n:lem:bessel-real-operator-ball	lemma	statement corrected to the release declaration		
+15.25	n:lem:bessel-real-weighted-ball	lemma	Lean restatement citing the release	New.Spanning.Frames.OneFrame:227 New.Spanning.Frames.OneFrame:665	MS14: WRONG-MATCH. Stage 17 4442c07dc753 ll. 15117–15126, 15209–15223. The real floor-orbit law is used in the written diagonal step. The nearest release statement is New.Floors.Gauge.lintegral_weightedSqua
+15.27	n:lem:bessel-real-bottom-mass	lemma	statement corrected to the release declaration	New.Spanning.Frames.RealBandLimits:477 New.Spanning.Frames.RealBandLimits:532 New.Spanning.Frames.RealBandLimits:586	
+15.28	n:lem:bessel-real-top-gram	lemma	Lean restatement citing the release	New.Spanning.Frames.RealBandLimits:78 New.Spanning.Frames.RealBandLimits:130	
+15.29	n:lem:bessel-real-descent	lemma	Lean restatement citing the release	New.Spanning.Frames.RealBandLimits:179 New.Spanning.Frames.Densities:648	
+15.30	n:lem:bessel-real-head-support	lemma	Lean restatement citing the release	New.Spanning.Frames.QuadricPlancherel:170 New.Spanning.Frames.Densities:318	
+15.31	n:lem:bessel-real-fixed-frequency	lemma	statement corrected to the release declaration		
+15.32	n:lem:bessel-real-head-phase	lemma	statement corrected to the release declaration	New.Spanning.Frames.QuadricPlancherel:291 New.Spanning.Frames.QuadricPlancherel:312	
+15.33	n:lem:bessel-real-unused-depth	lemma	Lean restatement citing the release		
+15.34	n:lem:bessel-real-radial-refinement	lemma	Lean restatement citing the release		
+15.35	n:lem:bessel-real-inverse-head	lemma	Lean restatement citing the release	New.Spanning.Frames.RealShells:143 New.Spanning.Frames.Depth:464	
+15.36	n:lem:bessel-real-unequal-section	lemma	Lean restatement citing the release	New.Spanning.Frames.Gains:926 New.Spanning.Frames.RealBandLimits:662	
+15.37	n:lem:bessel-real-weighted-heads	lemma	Lean restatement citing the release	New.Spanning.Frames.OneFrame:214 New.Spanning.Frames.OneFrame:227 New.Spanning.Frames.Gains:129	
+15.38	n:lem:bessel-real-unequal-integrated	lemma	statement corrected to the release declaration	New.Spanning.Frames.Gains:955 New.Spanning.Frames.RealBandLimits:662	
+15.39	n:lem:bessel-real-head-shell	lemma	Lean restatement citing the release	New.Spanning.Frames.RealShells:422 New.Spanning.Frames.RealShells:184 New.Spanning.Frames.Shells:92	MS11: WRONG-MATCH The exact three-clause adapter on the released range is New.Correspondence.Chain.MS6.realHeadShell_of_cutBessel. It uses New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads and IsCutBessel
+15.40	n:lem:bessel-real-band-limit	lemma	statement corrected to the release declaration	New.Spanning.Frames.RealShells:576 New.Spanning.Frames.RealBandLimits:648 New.Spanning.Frames.RealBandLimits:662	
+15.41	n:def:localT	definition	Lean restatement citing the release		
+15.42	n:prop:latticedatum	proposition	Lean restatement citing the release	New.Spanning.Frames.StandardLevel:442 New.Spanning.Frames.StandardLevel:523 New.Spanning.MainTerm.FillingLevel:532	
+15.43	n:lem:bessel-finite-coset	lemma	Lean restatement citing the release	New.Spanning.Frames.BesselVector:423 New.Spanning.Frames.BesselVector:562 New.Spanning.Frames.BesselVector:362	
+15.44	n:lem:intvolume	lemma	Lean restatement citing the release	New.Spanning.Frames.BesselVector:335 New.Spanning.Frames.StandardLevel:960 New.Spanning.Frames.FiniteDepth:63	
+15.45	n:lem:bessel-finite-correlation-norm	lemma	Lean restatement citing the release	New.Spanning.Frames.BesselVector:632 New.Spanning.Frames.BesselVector:562	
+15.46	n:lem:bessel-finite-mass-reduction	lemma	statement corrected to the release declaration	New.Spanning.Frames.FiniteShells:693	
+15.47	n:lem:bessel-finite-offlevel-depth	lemma	Lean restatement citing the release	New.Spanning.Frames.FiniteDepth:83 New.Spanning.Frames.FiniteShells:596	
+15.48	n:lem:bessel-finite-denominator-cover	lemma	Lean restatement citing the release	New.Spanning.Frames.FiniteShells:75 New.Spanning.Frames.FiniteShells:112	
+15.49	n:lem:bessel-finite-bottom-shell	lemma	statement corrected to the release declaration	New.Spanning.Frames.FiniteShells:271 New.Spanning.Frames.FiniteShells:666	
+15.50	n:lem:bessel-finite-quadric-projection	lemma	Lean restatement citing the release	New.Spanning.Frames.QuadricVolumes:169	
+15.51	n:lem:bessel-one-floor-moment	lemma	statement matches the release declaration	New.Spanning.Frames.Depth:267	
+15.52	n:lem:bessel-finite-floor-integrability	lemma	statement corrected to the release declaration	New.Spanning.Frames.Correlations:264 New.Spanning.Frames.Correlations:457	MBP7: WRONG-MATCH. As printed in stage 17, the named filling and fixed exponent match MS6.finite_floor_integrability_with_context_paper at dff09d2dcda3d665. It specializes MS9.finite_floor_integrability_exa | MBP14: WRONG-MATCH for frozen Stage 17 scope. Chain/MS6.lean@dff09d2dcda3d665 (74e7589b5a82), finite_floor_integrability_with_context_paper, supplies the prescribed LocProd T lattice, zeta exponent and both 
+15.53	n:lem:bessel-first-deep-moment	lemma	statement matches the release declaration	New.Spanning.Frames.Gains:174 New.Spanning.Frames.Gains:296	
+15.54	n:lem:bessel-finite-prefix	lemma	statement matches the release declaration	New.Spanning.Frames.Depth:698	
+15.55	n:lem:bessel-finite-diagonal-step	lemma	Lean restatement citing the release	New.Spanning.Frames.OneFrame:468 New.Spanning.Frames.QuadricPlancherel:340	
+15.56	n:lem:bessel-finite-one-frame	lemma	Lean restatement citing the release	New.Spanning.Frames.OneFrame:618 New.Spanning.Frames.OneFrame:665	
+15.57	n:prop:finitemass	proposition	statement corrected to the release declaration	New.Spanning.Frames.FiniteShells:693	
+15.58	n:lem:bessel-finite-norm-fibre	lemma	statement matches the release declaration	New.Spanning.Frames.FiberMeasures:82 New.Spanning.Frames.FiberMeasures:229 New.Spanning.Frames.FiberMeasures:254	
+15.59	n:lem:bessel-finite-orbital-support	lemma	Lean restatement citing the release	New.Spanning.Frames.TopCorrelation:440	
+15.60	n:lem:topdensity	lemma	Lean restatement citing the release	New.Spanning.Frames.TopFloor:104 New.Spanning.Frames.TopFloor:207	
+15.61	n:lem:bessel-finite-top-descent	lemma	Lean restatement citing the release	New.Spanning.Frames.Levels:124	MS15: WRONG-MATCH. Levels is floor-measure setup. The release proof is in TopFloor, using IsLargeLatticeData.floorForm_top_eq_integral_floorQuadric and integral_lastEntryDensity for the character specializa | MS15: WRONG-MATCH. Levels is floor-measure setup. The release proof is in TopFloor, using IsLargeLatticeData.floorForm_top_eq_integral_floorQuadric and integral_lastEntryDensity for the character specializa | MS15: WRONG-MATCH. Levels is floor-measure setup. The release proof is in TopFloor, using IsLargeLatticeData.floorForm_top_eq_integral_floorQuadric and integral_lastEntryDensity for the character specializa | MS15: WRONG-MATCH. Levels is floor-measure setup. The release proof is in TopFloor, using IsLargeLatticeData.floorForm_top_eq_integral_floorQuadric and integral_lastEntryDensity for the character specializa
+15.62	n:lem:bessel-finite-box-upper	lemma	Lean restatement citing the release	New.Spanning.Frames.BesselVector:335	MS15: WRONG-MATCH. The release is New.Floors.IntegralPlace.IsLargeLatticeData.groupMeasure_boxSet_le (StandardLevel.lean:889), directly used by Chain/MS17.lean@e263a04b6d2a9256. Stage 17 ll. 18703–18713 sup | MS15: WRONG-MATCH. The release is New.Floors.IntegralPlace.IsLargeLatticeData.groupMeasure_boxSet_le (StandardLevel.lean:889), directly used by Chain/MS17.lean@e263a04b6d2a9256. Stage 17 ll. 18749–18762 reu
+15.63	n:lem:fixedvector	lemma	Lean restatement citing the release	New.Spanning.MainTerm.FiniteSieveSystem:215	
+15.64	n:lem:bessel-finite-head-support	lemma	Lean restatement citing the release	New.Spanning.Frames.FiniteDepth:221 New.Spanning.Frames.FiniteDepth:336 New.Spanning.Frames.Depth:759	
+15.65	n:lem:bessel-finite-fixed-frequency	lemma	Lean restatement citing the release	New.Spanning.Frames.Lengths:112 New.Spanning.Frames.Densities:71	MS19: WRONG-MATCH. The consumer’s estimate is New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_char (New/Spanning/Frames/Gains.lean:476). The wrapper proves Gram support and free rank separately. The written p
+15.66	n:lem:bessel-finite-earlier-descent	lemma	Lean restatement citing the release	New.Spanning.Frames.Densities:648	
+15.67	n:lem:bessel-finite-inverse-head	lemma	statement matches the release declaration	New.Spanning.Frames.Depth:464	MBP14: WRONG-MATCH. Select the installed Chain/MS8Section15.lean@e58d91b34748f95e (2b4b8f2cacae), finiteInverseHead, for the prescribed lattice, common scale and two Weyl orientations. Stage 17 ll. 19239–192
+15.68	n:lem:bessel-finite-unequal-section	lemma	Lean restatement citing the release	New.Spanning.Bessel.GramSection:476	MS3: WRONG-MATCH. The native release statement is New.Floors.Gauge.lintegral_heisenbergMeasure_le_of_heads (New/Spanning/Frames/Gains.lean:618), specialized at C=1, finite kernelBound=1, and card FreeIndex
+15.69	n:lem:bessel-finite-weighted-heads	lemma	Lean restatement citing the release	New.Spanning.Frames.OneFrame:214	MBP10: WRONG-MATCH for the provider mapping. Select New.Correspondence.MS8.Section15.finiteInverseHead at Chain/MS8Section15.lean@e58d91b34748f95e for 15.66, as in FIX-REWRITE-MS20-b1905-v1.md#1. Stage 17 l.
+15.70	n:lem:bessel-finite-unequal-integrated	lemma	statement matches the release declaration		
+15.71	n:lem:bessel-finite-unused-depth	lemma	Lean restatement citing the release	New.Spanning.Frames.Depth:140	MS5: WRONG-MATCH. PlaceData.depth_ne_top only supplies finiteness. The release ingredients for §15.70 are New.Floors.Gauge.formMajorant_sq_le_of_floorMassLe and formMajorant_sq_le_of_hasDeepVector (Gains.l | MBP18: WRONG-MATCH for the provider. The release dependency to record is New.Floors.Gauge.floorMassLe_depth_pow (New/Spanning/Frames/Depth.lean:267), the gauged moment with cost Λ^(10^4 n) per floor used at 
+15.72	n:lem:bessel-finite-frequency-truncation	lemma	Lean restatement citing the release		
+15.73	n:lem:bessel-finite-band-limit	lemma	Lean restatement citing the release	New.Spanning.Frames.RealBandLimits:297	MS8: WRONG-MATCH. The current ALIGNMENT.tsv release link points to RealBandLimits, and the older correspondence names isBesselFunction_sub. Use New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_formMaj | MS10: WRONG-MATCH. Replace isBesselFunction_sub with New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_formMajorant_ne_top and enorm_floorForm_le (FiniteShells.lean:324,477), specialized by Chain/MBP9.l | MS11: WRONG-MATCH §15.72 is MBP9.finite_band_limit (5b703d6abe481b44) over New.Floors.IntegralPlace.IsLargeLatticeData.enorm_floorForm_le and lintegral_formMajorant_ne_top in FiniteShells.lean. Both call ex | MS18: WRONG-MATCH. Use New.Floors.IntegralPlace.IsLargeLatticeData.enorm_floorForm_le and lintegral_formMajorant_ne_top, both in FiniteShells.lean, as the finite release pair called by MBP9.finite_band_limi | MS18: WRONG-MATCH. The finite release bound is New.Floors.IntegralPlace.IsLargeLatticeData.enorm_floorForm_le, not the RealBandLimits module recorded in ALIGNMENT. It calls lintegral_shells_le on the weight | MS18: WRONG-MATCH. The finite release bound is New.Floors.IntegralPlace.IsLargeLatticeData.enorm_floorForm_le in FiniteShells.lean. Its shell proof constructs the depth condition and calls the gauge shell e
+15.74	n:prop:finitesieve	proposition	Lean restatement citing the release	New.Spanning.MainTerm.FiniteSieveSystem:280 New.Spanning.MainTerm.FiniteSieveSystem:244	MS18: WRONG-MATCH. Use New.Filling.IsFillingData.exists_intermediateGroup_sieveSystem and the finite band-limit pair in FiniteShells. Its step uses lintegral_formMajorant_ne_top for integration, and norm_fl
+15.75	n:lem:steep	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:112	
+15.76	n:lem:massratio	lemma	Lean restatement citing the release		
+15.77	n:thm:fillingdata	theorem	statement matches the release declaration	New.Spanning.Bessel.FillingData:461 New.Spanning.Unfolding.FillingAdmissible:58 New.Spanning.Unfolding.FillingAdmissible:591	
+15.78	n:prop:besselpoint	proposition	Lean restatement citing the release	New.Spanning.Unfolding.SeriesPeriod:733 New.Spanning.Unfolding.SeriesPeriod:737 New.Spanning.Unfolding.SeriesPeriod:743	
+16.1	n:lem:notallowed	lemma	Lean restatement citing the release	New.Spanning.MainTerm.BadTypes:46	
+16.2	n:lem:nonprim	lemma	Lean restatement citing the release	New.Spanning.MainTerm.BadTypes:162 New.Spanning.MainTerm.BadTypes:137	
+16.3	n:lem:badshareabstract	lemma	Lean restatement citing the release	New.Spanning.SecondMoment.SpanningTheorem:221	
+16.4	n:prop:badshare	proposition	Lean restatement citing the release	New.Spanning.SecondMoment.SpanningTheorem:244 New.Spanning.SecondMoment.SpanningTheorem:191	
+16.5	n:lem:layers	lemma	Lean restatement citing the release	New.Spanning.Unfolding.AmplitudeSums:178	
+16.6	n:lem:packingB	lemma	statement corrected to the release declaration	New.Spanning.Unfolding.Packing:448 New.Spanning.Unfolding.Packing:359	
+16.7	n:lem:lengthsum	lemma	Lean restatement citing the release	New.Spanning.Unfolding.AmplitudeSums:227	
+16.8	n:prop:cuterror	proposition	statement corrected to the release declaration	New.Spanning.RemainingTerms.Size:184 New.Spanning.RemainingTerms.Size:104	
+16.9	n:lem:besselblocks	lemma	Lean restatement citing the release	New.Spanning.Unfolding.BesselLevelStructure:895 New.Spanning.Unfolding.SquareExpansion:434 New.Spanning.Unfolding.AmplitudeSums:806	MS18: WRONG-MATCH. Use MBP6.blocks_of_bessel_subgroup for the combined head and New.Filling.exists_besselS_mem_termsOver for the existence clause. The MBP6 proof calls it through bessel_blocks_of_representa
+16.10	n:lem:scalar	lemma	Lean restatement citing the release	New.Spanning.Unfolding.MomentBounds:89 New.Spanning.Unfolding.MomentBounds:151	
+16.11	n:prop:sieveprod	proposition	statement matches the release declaration	New.Spanning.MainTerm.SieveSystem:147 New.Spanning.MainTerm.SieveSystem:263	
+16.12	n:lem:poissonabstract	lemma	Lean restatement citing the release	New.Spanning.MainTerm.GlobalSieve:531 New.Spanning.MainTerm.GlobalSieve:620	
+16.13	n:def:globalsieve	definition	Lean restatement citing the release		
+16.14	n:prop:poisson	proposition	statement corrected to the release declaration	New.Spanning.MainTerm.GlobalSieve:416	MS18: WRONG-MATCH. The abstract release provider is New.IsDualFamily.sum_le_of_fourier, the entire proof of MS11's 16.12 adapter. New.Filling.sum_ratPoint_le_mul_add_integral_of_fourier_le invokes it at Glo
+16.15	n:prop:freq	proposition	Lean restatement citing the release	New.Spanning.MainTerm.GlobalSieve:177 New.Spanning.MainTerm.Frequencies:253	
+16.16	n:lem:freqT	lemma	statement corrected to the release declaration	New.Spanning.MainTerm.GlobalSieve:140 New.Spanning.MainTerm.GlobalSieve:177	
+16.17	n:prop:densitysum	proposition	Lean restatement citing the release	New.Spanning.MainTerm.GlobalSieve:620	
+16.18	n:lem:decayprod	lemma	statement corrected to the release declaration	New.Spanning.MainTerm.GlobalSieve:818 New.Spanning.MainTerm.GlobalSieve:800	
+16.19	n:def:globalweights	definition	Lean restatement citing the release		
+16.20	n:lem:headweights	lemma	Lean restatement citing the release	New.Spanning.MainTerm.GlobalSieve:1043 New.Spanning.MainTerm.GlobalSieve:1076 New.Spanning.MainTerm.GlobalSieve:1103	
+16.21	n:thm:sieve	theorem	Lean restatement citing the release	New.Spanning.MainTerm.GlobalSieve:1145	
+16.22	n:def:floor	definition	statement corrected to the release declaration		
+16.23	n:lem:weylcell	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Bruhat.BigCell:289 Lib.DiscreteSeries.Bruhat.BigCell:310 Lib.DiscreteSeries.Bruhat.BigCell:340	MS18: WRONG-MATCH. The exact factorization and uniqueness provider is Filling.exists_big_cell_decomp together with Filling.big_cell_factors_unique. The MBP13 adapter calls both at lines 594 and 607 and comp
+16.24	n:lem:nearminors	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.SchurTest:71 New.Spanning.Unfolding.Terms:618 New.Spanning.Unfolding.Terms:541	
+16.25	n:prop:linkblocks	proposition	Lean restatement citing the release	New.Spanning.MainTerm.EnergyEstimate:631	
+16.26	n:def:mainconst	definition	statement corrected to the release declaration		
+16.27	n:lem:kloost	lemma	Lean restatement citing the release	New.Spanning.MainTerm.KloostermanSum:89 New.Spanning.MainTerm.KloostermanSum:216	
+16.28	n:lem:cosetkloost	lemma	Lean restatement citing the release	New.Spanning.Bessel.Basic:887 New.Spanning.MainTerm.GlobalToLocal:638 New.Spanning.MainTerm.GlobalToLocal:845	
+16.29	n:lem:siegelbound	lemma	Lean restatement citing the release	New.Spanning.MainTerm.SiegelTopBound:738 New.Spanning.MainTerm.SiegelTopBound:318	
+16.30	n:lem:fibresep	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Bruhat.FourierKernels:68	
+16.31	n:prop:siegelstep	proposition	Lean restatement citing the release	New.Spanning.MainTerm.EnergyEstimate:479 New.Spanning.MainTerm.SiegelTopBound:846	MS19: WRONG-MATCH on the provider locator. CMS6.lem_fibresep uses New.Filling.IsFillingData.classes_eq_and_eq_of_inv_mul_mem_congruenceSubgroup, SiegelTopBound.lean:476. The release proof of Siegel step use
+16.32	n:lem:mainconstants	lemma	statement corrected to the release declaration	New.Spanning.Unfolding.Setup:269 New.Spanning.Unfolding.FrameMass:311	
+16.33	n:thm:linkmain	theorem	Lean restatement citing the release	New.Spanning.MainTerm.EnergyEstimate:561 New.Spanning.MainTerm.EnergyEstimate:631	MS19: WRONG-MATCH on the provider locator. New.Filling.exists_amplitudeSum_eq_sum_cosetAmplitude, GlobalToLocal.lean:383, is the part of 16.25 used at Stage 17 line 21340. linkSecondMoment_isOpenElement_le 
+16.34	n:def:near	definition	Lean restatement citing the release		
+16.35	n:lem:disc	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.Discriminants:531	
+16.36	n:lem:liouville	lemma	statement corrected to the release declaration	New.Spanning.RemainingTerms.BorderedDeterminant:77	
+16.37	n:lem:jacobi	lemma	statement matches the release declaration	Lib.General.NumberTheory.LatticeCovolumes:320 New.Spanning.RemainingTerms.LinkLattice:242	
+16.38	n:lem:linkiso	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Link:663 New.Spanning.Unfolding.Link:669	
+16.39	n:lem:linklattice	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.LinkLattice:795	
+16.40	n:lem:zpart	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.Data:55 New.Spanning.RemainingTerms.Gain:629 New.Spanning.RemainingTerms.Cut:255	MS19: WRONG-MATCH on the release locator. The corresponding z-part result is New.Filling.nonempty_linkSplitting, Cut.lean:543, with the extra explicit splitting witnesses in Chain/MS8.lean. Its proof direct
+16.41	n:lem:congruence	lemma	statement matches the release declaration	New.Spanning.RemainingTerms.Gain:316	
+16.42	n:lem:commonindex	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.Gain:712 New.Spanning.RemainingTerms.Gain:373	
+16.43	n:lem:orbitfree	lemma	Lean restatement citing the release	New.Spanning.Unfolding.CutoffIntegral:482 New.Spanning.Unfolding.CutoffIntegral:541	
+16.44	n:lem:rankstable	lemma	statement matches the release declaration	New.Spanning.RemainingTerms.Size:730 New.Spanning.Unfolding.TermStructure:843	
+16.45	n:lem:sizeconst	lemma	statement matches the release declaration		
+16.46	n:lem:schurorbit	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.OneRealPlace:363 New.Spanning.RemainingTerms.OneRealPlace:529	MS19: WRONG-MATCH. The orbit estimate is New.Filling.sq_tsum_amplitudeMajorant_doubleCoset_le (New/Spanning/RemainingTerms/SchurOrbit.lean:876). Hua’s integral is New.lintegral_norm_det_add_inv_pow_le (Lib/ | MBP2: WRONG-MATCH. Use New.Filling.sq_tsum_amplitudeMajorant_doubleCoset_le, New/Spanning/RemainingTerms/SchurOrbit.lean:876, for 16.46. The canonical MBP8@da31bf30ed216cb9 already calls it and adds positiv
+16.47	n:def:volratio	definition	Lean restatement citing the release		
+16.48	n:lem:volratio	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.OneRealPlace:119 New.Spanning.RemainingTerms.OneRealPlace:124 New.Spanning.RemainingTerms.OneRealPlace:644	
+16.49	n:lem:hua	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.OrbitSize:368 New.Spanning.RemainingTerms.OrbitSize:149	
+16.50	n:lem:packsub	lemma	statement matches the release declaration	New.Spanning.Unfolding.Packing:359 New.Spanning.Unfolding.Packing:126	
+16.51	n:lem:stages	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.SchurTest:251	
+16.52	n:prop:orbitsize	proposition	Lean restatement citing the release	New.Spanning.RemainingTerms.Size:746 New.Spanning.RemainingTerms.Size:322	
+16.53	n:prop:gain	proposition	statement matches the release declaration	New.Spanning.RemainingTerms.Gain:826	
+16.54	n:lem:classavg	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.LatticesOfCorank:40	
+16.55	n:lem:fewforms	lemma	statement corrected to the release declaration	New.Spanning.RemainingTerms.LatticesOfCorank:319	
+16.56	n:lem:minkowski2	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.SiegelLemma:495	
+16.57	n:lem:heightzeta	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.SiegelLemma:630 New.Spanning.RemainingTerms.Discriminants:124	
+16.58	n:lem:sublattices	lemma	statement corrected to the release declaration	New.Spanning.RemainingTerms.Discriminants:725 New.Spanning.RemainingTerms.LatticesOfCorank:570	
+16.59	n:thm:corank	theorem	statement corrected to the release declaration	New.Spanning.RemainingTerms.LatticesOfCorank:774	
+16.60	n:lem:framesover	lemma	statement matches the release declaration	New.Spanning.RemainingTerms.FrameParts:229 New.Spanning.RemainingTerms.FramesOverLattice:201 New.Spanning.RemainingTerms.FramesOverLattice:528	
+16.61	n:lem:frameparts	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.BorderedDeterminant:516 New.Spanning.RemainingTerms.FrameCount:60 New.Spanning.Unfolding.Terms:245	
+16.62	n:lem:framemoves	lemma	statement matches the release declaration	New.Spanning.RemainingTerms.FrameParts:261 New.Spanning.RemainingTerms.FrameCount:679 New.Spanning.RemainingTerms.FrameParts:604	
+16.63	n:lem:uniform	lemma	statement corrected to the release declaration	New.Spanning.RemainingTerms.Box:206	
+16.64	n:prop:count	proposition	statement matches the release declaration	New.Spanning.RemainingTerms.Count:187 New.Spanning.RemainingTerms.Count:52	
+16.65	n:lem:pairsum	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.Sum:141	
+16.66	n:prop:pairsdiff	proposition	statement matches the release declaration	New.Spanning.RemainingTerms.Sum:384	
+16.67	n:prop:pairssame	proposition	statement matches the release declaration	New.Spanning.RemainingTerms.Sum:454	
+16.68	n:lem:blocksq	lemma	Lean restatement citing the release	New.Spanning.RemainingTerms.Sum:606	
+16.69	n:thm:linkmeet	theorem	statement corrected to the release declaration	New.Spanning.RemainingTerms.Sum:759	
+16.70	n:prop:remainingsum	proposition	Lean restatement citing the release	New.Spanning.RemainingTerms.Sum:682	
+16.71	n:lem:hsblocks	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Moments:137 New.Spanning.Unfolding.Moments:404 New.Spanning.Unfolding.Moments:169	
+16.72	n:lem:expansion	lemma	Lean restatement citing the release	New.Spanning.Unfolding.SquareExpansion:559	
+16.73	n:lem:nearbessel	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Moments:446 New.Spanning.Unfolding.Moments:480 New.Spanning.Unfolding.SquareExpansion:612	
+16.74	n:lem:tracer	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Moments:751	
+16.75	n:lem:inducedchar	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Moments:991	
+16.76	n:lem:goodforms	lemma	Lean restatement citing the release	New.Spanning.Unfolding.Moments:1230 New.Spanning.Unfolding.Moments:1107 New.Spanning.Unfolding.Moments:1187	
+16.77	n:prop:secondmoment	proposition	Lean restatement citing the release	New.Spanning.Unfolding.Moments:567 New.Spanning.RemainingTerms.Sum:317	
+17.1	n:def:twist	definition	statement matches the release declaration		
+17.2	n:def:criticalpair	definition	Lean restatement citing the release		
+17.3	n:def:heckeratio	definition	statement matches the release declaration		
+17.4	n:lem:ex:nonvanishing	lemma	Lean restatement citing the release	Lib.ClassField.Avatar.HeckeBaseChange:120 Lib.ClassField.HeckeL.ContinuationAtOne:841 Lib.ClassField.HeckeL.ContinuationAtOne:923	
+17.5	n:lem:heckevalues	lemma	statement matches the release declaration	New.Determinant.Chain.Moduli:256 New.Determinant.Chain.Moduli:261	
+17.6	n:def:singlelift	definition	Lean restatement citing the release		
+17.7	n:ol:prop:compat	proposition	Lean restatement citing the release	New.Determinant.Norms.AdjointThetaLift:1066	
+17.8	n:def:denominator	definition	Lean restatement citing the release		
+17.9	n:def:mainpair	definition	Lean restatement citing the release		
+17.10	n:def:regularfamily	definition	Lean restatement citing the release		
+17.11	n:lem:smallratioheight	lemma	Lean restatement citing the release	New.Determinant.Chain.Moduli:227	
+17.12	n:lem:ex:absnorm	lemma	Lean restatement citing the release	New.Determinant.Chain.Moduli:182	
+17.13	n:lem:ex:pairs	lemma	Lean restatement citing the release	New.Determinant.Chain.Moduli:292 New.Determinant.Chain.Moduli:313 New.Determinant.AuxiliaryForms.Turns:632	
+17.14	n:lem:ex:moduli	lemma	Lean restatement citing the release	New.Determinant.Chain.Moduli:202	
+17.15	n:def:ex:matched	definition	statement matches the release declaration		
+17.16	n:ex:def:se	definition	Lean restatement citing the release		
+17.17	n:ex:def:modulus	definition	Lean restatement citing the release		
+17.18	n:thm:exchange	theorem	Lean restatement citing the release	New.Determinant.Exchange.TheoremForPartners:1051	
+17.19	n:ex:E1	proposition	Lean restatement citing the release	New.Determinant.Exchange.LargeTriple:387 Lib.SiegelWeil.Formula.StrongApproximation:158	
+17.19#uniform	n:ex:E1#uniform	proposition	Lean restatement citing the release		
+17.19#constancy	n:ex:E1#constancy	proposition	Lean restatement citing the release		
+17.20	n:ex:E2	proposition	statement matches the release declaration	New.Determinant.Exchange.RealVectors:748	
+17.21	n:ex:E2p	lemma	Lean restatement citing the release	New.Determinant.Exchange.RealVectors:120	
+17.22	n:ex:E3	proposition	Lean restatement citing the release	New.Determinant.Exchange.RemovingPlanes:646	
+17.23	n:ex:E4	proposition	Lean restatement citing the release	Lib.Weil.DualPair.Flip:176 Lib.Weil.DualPair.Flip:258 New.Determinant.Exchange.TheoremForPartners:103	
+17.24	n:ex:E5	proposition	Lean restatement citing the release	New.Determinant.Exchange.EquivariantDifference:281 New.Determinant.Exchange.StableSpacesStandardData:150	
+17.25	n:ex:E6	lemma	Lean restatement citing the release	Lib.SiegelWeil.Tower.LineGaussSums:153 New.Determinant.Exchange.MatchingPartners:602 New.Determinant.Exchange.TheoremForPartners:884	
+17.26	n:ex:X4:sw	lemma	Lean restatement citing the release	Lib.SiegelWeil.Formula.StrongApproximation:158	
+17.27	n:ex:X4:implicit	lemma	Lean restatement citing the release	New.Determinant.Exchange.TheoremForPartners:686	
+17.28	n:ex:X4:cone	lemma	statement corrected to the release declaration	New.Determinant.Exchange.ConeImage:404	
+17.29	n:ex:X4:zero	lemma	Lean restatement citing the release	New.Determinant.Exchange.VanishingDescends:83	
+17.30	n:ex:X4:signs	lemma	Lean restatement citing the release	New.Determinant.Exchange.RemovingPlanes:202	
+17.31	n:ex:X2:reps	lemma	Lean restatement citing the release	New.Determinant.Exchange.MatchingPartners:201	
+17.32	n:ex:X2:sections	definition	Lean restatement citing the release		
+17.33	n:ex:X2:primsec	lemma	Lean restatement citing the release	New.Determinant.Exchange.MatchingPartners:330 New.Determinant.Exchange.MatchingPartners:379 New.Determinant.Exchange.MatchingPartners:303	
+17.34	n:ex:X2:factor	lemma	statement corrected to the release declaration	New.Determinant.Exchange.MatchingPartners:428	
+17.35	n:ex:X2:partners	lemma	Lean restatement citing the release	New.Determinant.Exchange.MatchingPartners:602	
+17.36	n:ex:E3:small	lemma	Lean restatement citing the release	New.Determinant.Exchange.RemovingPlanes:413	
+17.37	n:ex:E3:large	lemma	Lean restatement citing the release	Lib.SiegelWeil.Tower.LargeSideConstantTerm:861 Lib.SiegelWeil.Tower.LargeSideConstantTerm:882 Lib.SiegelWeil.Tower.LargeSideConstantTerm:745	
+17.38	n:ex:E3:transport	lemma	Lean restatement citing the release	New.Determinant.Exchange.RemovingPlanes:202	
+17.39	n:ex:X5b:V	lemma	Lean restatement citing the release	New.Determinant.Exchange.NegativeIndices:451	
+17.40	n:ex:X5:witt	lemma	Lean restatement citing the release	New.Determinant.Exchange.RealVectors:137	
+17.41	n:ex:X5:slices	lemma	Lean restatement citing the release	New.Determinant.Exchange.RealVectors:54	
+17.42	n:ex:X5:box	lemma	Lean restatement citing the release	New.Determinant.Exchange.LargeTriple:337	
+17.43	n:ex:X5:periods	proposition	Lean restatement citing the release	New.Determinant.Exchange.LargeTriple:774 New.Determinant.Exchange.LargeTriple:1164	
+17.44	n:ex:X5b:C	lemma	Lean restatement citing the release	New.Determinant.Exchange.StableSpacesStandardData:533 New.Determinant.Exchange.StableSpacesStandardData:763	
+17.45	n:ex:X5b:T	lemma	Lean restatement citing the release	New.Determinant.Exchange.LargeTriple:149 New.Determinant.Exchange.LargeTriple:194 Lib.Weil.Periods.DescentVanishing:313	
+17.46	n:ex:X5c:unimod	lemma	Lean restatement citing the release	New.Determinant.Exchange.StableSpacesStandardData:302	
+17.47	n:ex:X5c:flag	lemma	Lean restatement citing the release	Lib.SiegelWeil.SingularForms.UnimodularCoefficients:473	
+17.48	n:ex:X5c:freitag	proposition	Lean restatement citing the release	Lib.SiegelWeil.SingularForms.UnimodularCoefficients:812	
+17.49	n:ex:X5c:shear	lemma	statement corrected to the release declaration	New.Determinant.Exchange.StableSpacesStandardData:686	
+17.50	n:ex:X5c:offclass	corollary	Lean restatement citing the release	New.Determinant.Exchange.LargeTriple:232	
+17.51	n:ex:lem:prescribed-determinants	lemma	Lean restatement citing the release	New.Determinant.Exchange.ExplicitMatching:180 New.Determinant.Exchange.ExplicitMatching:788	
+17.52	n:ex:sq:law	definition	Lean restatement citing the release		
+17.53	n:ex:sq:thm	theorem	statement matches the release declaration	New.Determinant.Exchange.OneSquare:965	
+17.54	n:ex:sq:block	lemma	Lean restatement citing the release	New.Determinant.Exchange.MatchingPartners:74	
+17.55	n:ex:sq:point	lemma	Lean restatement citing the release	New.Determinant.Chain.SquareLaw:152	
+17.56	n:ex:sq:transport	lemma	Lean restatement citing the release	New.Determinant.Chain.SquareLaw:185	
+17.57	n:ex:sq:gauss	lemma	Lean restatement citing the release	Lib.General.Analysis.FiniteFourier:236	
+17.58	n:ex:sq:hatplus	lemma	Lean restatement citing the release	New.Determinant.Chain.SquareLaw:394 New.Determinant.Chain.SquareLaw:128	
+17.59	n:ex:sq:fourier	proposition	Lean restatement citing the release	New.Determinant.Chain.SquareLaw:477	
+17.60	n:ex:sq:reverse	lemma	Lean restatement citing the release	Lib.Weil.DualPair.Flip:539	
+17.61	n:ex:sq:adjdesc	proposition	Lean restatement citing the release	Lib.Weil.DualPair.Flip:539 Lib.Weil.Seesaw:392	
+17.62	n:ex:sq:revsquare	lemma	Lean restatement citing the release	New.Determinant.Chain.ChainNorms:321	
+17.63	n:ex:sq:revadj	lemma	Lean restatement citing the release	New.Determinant.Chain.TriangleLifts:168 New.Determinant.Chain.ChainNorms:463	
+17.64	n:ex:sq:adjoint	proposition	Lean restatement citing the release	New.Determinant.Chain.ChainNorms:543	
+17.65	n:def:ex:triangle	definition	Lean restatement citing the release		
+17.66	n:ex:lem:realedge	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Theta.LocalCorrespondence:662 Lib.DiscreteSeries.Rigidity.KernelFixes:351 Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability:554	
+17.67	n:ex:lem:stepweight	lemma	statement matches the release declaration		
+17.68	n:prop:ex:singleinj	proposition	statement matches the release declaration	New.Determinant.Norms.AdjointThetaLift:297 New.Determinant.Norms.AdjointThetaLift:837 New.Determinant.Norms.AdjointThetaLift:912	
+17.69	n:ex:lem:firstadjoint	lemma	statement corrected to the release declaration	New.Determinant.Chain.TriangleLifts:168	
+17.70	n:ex:lem:vacuumtail	lemma	Lean restatement citing the release		
+17.71	n:ex:lem:realrows	lemma	Lean restatement citing the release	New.Determinant.Chain.TriangleLifts:631 New.Determinant.Chain.TriangleLifts:638 New.Determinant.Chain.TriangleLifts:645	
+17.72	n:ex:lem:firstgram	lemma	Lean restatement citing the release	New.Determinant.Chain.TriangleLifts:497 New.Determinant.Norms.AdjointThetaLift:599 New.Determinant.Norms.AdjointThetaLift:617	
+17.73	n:ex:sq:triangle	lemma	Lean restatement citing the release	New.Determinant.Chain.TriangleLifts:631 New.Determinant.Chain.TriangleLifts:638 New.Determinant.Chain.TriangleLifts:645	
+17.74	n:ex:sq:forward	proposition	statement matches the release declaration	New.Determinant.Chain.ChainNorms:204 New.Determinant.Chain.TriangleNorms:218	
+17.75	n:prop:ex:chaintriangle	proposition	statement corrected to the release declaration	New.Determinant.Chain.ChainNorms:590 New.Determinant.Chain.ChainNorms:771 New.Determinant.Chain.ChainNorms:794	
+17.76	n:thm:chainfactor	theorem	Lean restatement citing the release	New.Determinant.Chain.NormOfChain:419	
+17.77	n:def:auxform	definition	statement matches the release declaration		
+17.78	n:sl:lem:turns	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.GridPaths:341	
+17.79	n:sl:prop:turn	proposition	Lean restatement citing the release	New.Determinant.AuxiliaryForms.Turns:522 New.Determinant.AuxiliaryForms.Turns:554 New.Determinant.AuxiliaryForms.DiagonalTurns:627	
+17.80	n:sl:prop:first	proposition	Lean restatement citing the release	New.Determinant.AuxiliaryForms.FirstPath:446 New.Determinant.AuxiliaryForms.GridFirstColumns:795	
+17.81	n:sl:prop:last	proposition	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:656 New.Determinant.AuxiliaryForms.LastPath:664	MBP4: WRONG-MATCH — retain the paper dependency at Stage 17 l.27610. The denominator conclusion of 17.81 and the existence bound of 17.103 correspond to New.Data.exists_mul_lastPathPeriod_mem_embValRing, Sp | MBP4: WRONG-MATCH — retain the paper dependency at Stage 17 l.27615. The conjugate bound of 17.81 corresponds to New.Data.norm_lastPathPeriod_le, SpanningForms.lean:325, with root budget lastPathBound. The 
+17.82	n:sl:prop:deep	proposition	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelVanishing:694	
+17.83	n:sl:lem:realedges	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.PathData:229 New.Determinant.AuxiliaryForms.PathData:248 New.Determinant.AuxiliaryForms.PathData:259	
+17.84	n:sl:lem:square	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.Turns:719	
+17.85	n:sl:lem:turned	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.Turns:522	
+17.86	n:sl:prop:offdiag	proposition	Lean restatement citing the release	New.Determinant.AuxiliaryForms.Turns:944	
+17.87	n:sl:lem:seesaw	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DiagonalTurns:345 New.Determinant.AuxiliaryForms.DiagonalTurns:378	
+17.88	n:sl:lem:reverse	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DiagonalTurns:410 New.Determinant.Chain.TriangleLifts:148	
+17.89	n:sl:prop:diag	proposition	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DiagonalTurns:533 New.Determinant.AuxiliaryForms.DiagonalTurns:592	
+17.90	n:sl:cor:firstlast	corollary	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DiagonalTurns:650	
+17.91	n:sl:lem:transpose	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.FirstPath:111 New.Determinant.AuxiliaryForms.FirstPath:171 New.Determinant.AuxiliaryForms.GridFirstColumns:456	
+17.92	n:sl:lem:flatonto	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.FirstPath:231	
+17.93	n:sl:lem:diaginv	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.GridFirstColumns:120	
+17.94	n:sl:lem:resflat	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.GridFirstColumns:192 New.Determinant.AuxiliaryForms.FirstPath:231 New.Determinant.AuxiliaryForms.DeepLevelVanishing:694	MBP4: WRONG-MATCH — retain the paper dependency at Stage 17 ll.27165,27184–27191. The declarations are New.Data.exists_isFlatRestriction and New.Data.exists_isFlatRestriction_range_eq_top, FirstPath.lean:33
+17.95	n:sl:lem:pairlift	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.GridFirstColumns:180 New.Determinant.AuxiliaryForms.GridFirstColumns:768	
+17.96	n:sl:lem:translate	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.GridFirstColumns:311	
+17.97	n:sl:lem:lastdef	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:538	
+17.98	n:sl:lem:lastsizes	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:557 New.Determinant.AuxiliaryForms.LastPath:563 New.Determinant.AuxiliaryForms.LastPath:570	
+17.99	n:sl:lem:interlace	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:417 New.Determinant.AuxiliaryForms.LastPath:432	
+17.100	n:sl:lem:branchpair	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:487 New.Determinant.AuxiliaryForms.LastPath:508 New.Determinant.AuxiliaryForms.LastPath:521	
+17.101	n:sl:lem:algread	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:1017	
+17.102	n:sl:prop:lastprop	proposition	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:649 New.Determinant.AuxiliaryForms.LastPath:1017	
+17.103	n:sl:lem:lastint	lemma	statement corrected to the release declaration	New.Determinant.AuxiliaryForms.LastPath:891	MBP5: WRONG-MATCH. Blueprint/Tags.lean selects New.Data.exists_lastPathPeriod_mem_smul_norm_le, the abstract sum-of-pairings reduction. The direct clearing theorem is New.Data.exists_mul_lastPathPeriod_mem_ | MBP7: WRONG-MATCH. New.Data.exists_mul_lastPathPeriod_mem_embValRing in SpanningForms is the direct uniform denominator theorem. The LastPath sum-of-pairings reduction leaves the reached-vector bound as inp | MBP7: WRONG-MATCH. New.Data.exists_mul_lastPathPeriod_mem_embValRing is the direct release match to the uniform-denominator formulation in FIX-REWRITE-MS10-v1.md#4. The stage 17 normalization at ll. 27513–2
+17.104	n:sl:lem:lastconj	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.LastPath:891	MBP7: WRONG-MATCH. New.Data.norm_lastPathPeriod_le in SpanningForms is the released fixed-root-count estimate for level-fixed outer inputs with the x^200 exponent. The stage 17 arbitrary-count x^99 estimate | MBP7: WRONG-MATCH. New.Data.norm_lastPathPeriod_le in SpanningForms matches the fixed-count, outer-level-invariant scope proposed in FIX-REWRITE-MS10-v1.md#5–#8. The printed sharper statement uses the §11.3
+17.105	n:sl:lem:coeff	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelVanishing:82 New.Determinant.AuxiliaryForms.DeepLevelVanishing:231 Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability:945	
+17.106	n:sl:lem:slow	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelVanishing:258 New.Determinant.AuxiliaryForms.DeepLevelVanishing:231	
+17.107	n:sl:lem:cuspframe	lemma	statement corrected to the release declaration	Lib.Adelic.AutomorphicForms.Cuspidality:543 Lib.Adelic.AutomorphicForms.Cuspidality:499	
+17.108	n:sl:lem:cusphalf	lemma	statement corrected to the release declaration	New.Determinant.AuxiliaryForms.DeepLevelVanishing:305 Lib.Adelic.AutomorphicForms.Cuspidality:634 Lib.Adelic.AutomorphicForms.Cuspidality:658	MBP7: WRONG-MATCH. New.Exchange.norm_le_half_of_firstMinimum_lt is the analogous release half-bound with different threshold and size inputs. The printed height estimate with radical coverage exposed matche
+17.110	n:sl:lem:lastcolumns	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:353 New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:402 New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:414	
+17.111	n:sl:lem:realslice	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:238	
+17.112	n:sl:lem:deepunfold	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:634 New.Determinant.AuxiliaryForms.DeepLevelVanishing:410	
+17.113	n:sl:lem:bulkhalf	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.DeepLevelVanishing:410 New.Determinant.AuxiliaryForms.DeepLevelVanishing:510	
+17.114	n:sl:lem:termduality	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.SpanningForms:441 New.Determinant.AuxiliaryForms.SpanningForms:463 New.Determinant.AuxiliaryForms.SpanningForms:482	
+17.115	n:sl:lem:outershort	lemma	Lean restatement citing the release	New.Determinant.AuxiliaryForms.SpanningForms:743	
+17.116	n:prop:ex:shortlifts	proposition	statement matches the release declaration	New.Determinant.AuxiliaryForms.SpanningForms:773	
+17.117	n:prop:ex:goodproj	proposition	Lean restatement citing the release	New.Determinant.Twist.LongForms:59	
+17.118	n:thm:auxforms	theorem	Lean restatement citing the release	New.Determinant.Twist.LongForms:59	
+18.1	n:thm:onelift	theorem	Lean restatement citing the release	New.OneLift.LiftVolumeHeight:729	
+18.2	n:lem:ol:localexp	lemma	Lean restatement citing the release	New.UpperBound.Size.Estimates:60 New.UpperBound.Size.Estimates:84 New.UpperBound.Size.Estimates:143	
+18.3	n:lem:ol:numerics	lemma	Lean restatement citing the release	New.OneLift.LiftVolumeHeight:729	
+18.4	n:lem:ol:adjoints	lemma	Lean restatement citing the release	New.OneLift.TestedForms:461 New.OneLift.TestedForms:477 New.OneLift.TestedForms:497	
+18.5	n:ol:projection	lemma	Lean restatement citing the release	New.OneLift.LiftVolumeHeight:589 New.OneLift.LiftVolumeHeight:599	
+18.6	n:lem:ol:hyperplaneavg	lemma	Lean restatement citing the release	New.OneLift.FalseLifts.BottomOfTower:210 New.OneLift.FalseLifts.BottomOfTower:229	
+18.7	n:lem:ol:bottom-finite	lemma	statement matches the release declaration	New.OneLift.FalseLifts.BottomOfTower:998	
+18.8	n:lem:ol:periodtransfer	lemma	statement matches the release declaration	Lib.Weil.Unramified.HeckeTransfer:552 New.OneLift.FalseLifts.HyperbolicPlaneStep:385	
+18.9	n:lem:ol:tower-bdd	lemma	statement corrected to the release declaration	New.OneLift.FalseLifts.HyperbolicPlaneStep:325	
+18.10	n:cor:ol:tower	corollary	Lean restatement citing the release	New.OneLift.FalseLifts.BottomOfTower:1466 New.OneLift.FalseLifts.HyperbolicPlaneStep:437	
+18.11	n:lem:ol:vacuum-injective	lemma	Lean restatement citing the release	Lib.SiegelWeil.UnramifiedSeries.RallisSeries:477	
+18.12	n:ol:rem:vacuum-bound	remark	statement matches the release declaration		
+18.13	n:ol:rem:sharp-gram-mass	remark	statement matches the release declaration		
+18.14	n:lem:ol:gram-graph	lemma	statement matches the release declaration	Lib.SiegelWeil.RallisInner.Doubling:397	
+18.15	n:lem:ol:gram-unfold	lemma	statement matches the release declaration	Lib.SiegelWeil.RallisInner.Doubling:527	
+18.17	n:prop:ol:finite-reproduction	proposition	Lean restatement citing the release	Lib.SiegelWeil.Reproduction:401 Lib.SiegelWeil.RallisInner.SharpData:306	
+18.18	n:cor:ol:both-reproducers	corollary	statement corrected to the release declaration	Lib.SiegelWeil.Reproduction:401	
+18.19	n:lem:ol:isolation-bounds	lemma	Lean restatement citing the release	Lib.DiscreteSeries.Holomorphic.ModelFunction:190 Lib.DiscreteSeries.Holomorphic.ModelFunction:239 New.OneLift.ComparisonOperator.ThetaKernelEstimates:805	
+18.20	n:ol:period	proposition	Lean restatement citing the release	New.OneLift.ComparisonOperator.ThreeExchanges:748 New.OneLift.ComparisonOperator.GluingMaps:1048	
+18.21	n:lem:ol:glue-congruence	lemma	Lean restatement citing the release	New.OneLift.ComparisonOperator.GluedLattices:527 New.OneLift.ComparisonOperator.GluedLattices:790	
+18.22	n:ol:lem:cayleyminors	lemma	Lean restatement citing the release		
+18.23	n:ol:lem:hook	lemma	Lean restatement citing the release	New.OneLift.HeckeValues.CharacterLift:454	
+18.24	n:ol:lem:weylframe	lemma	Lean restatement citing the release	Lib.GLn.SchurModule.GramMatrix:447 Lib.GLn.SchurModule.GramMatrix:498 Lib.GLn.SchurModule.WeylKernel:129	
+18.25	n:ol:lem:tupleframe	lemma	statement matches the release declaration	New.OneLift.LiftVolumeHeight:290 New.OneLift.LiftVolumeHeight:350	
+18.26	n:ol:lem:stackedcoords	lemma	Lean restatement citing the release	New.OneLift.ComparisonOperator.LineCoordinates:580 New.OneLift.ComparisonOperator.LineCoordinates:613 New.OneLift.ComparisonOperator.LineCoordinates:700	
+18.27	n:ol:lem:firstfactor	lemma	statement corrected to the release declaration	New.OneLift.ComparisonOperator.FirstFactors:657 New.OneLift.ComparisonOperator.FirstFactors:513	
+18.28	n:ol:gluing-bounds	proposition	Lean restatement citing the release	New.OneLift.ComparisonOperator.GluingMaps:552 New.OneLift.ComparisonOperator.GluingMaps:755 New.OneLift.LiftVolumeHeight:350	
+18.29	n:lem:ol:frame-period	lemma	Lean restatement citing the release	New.OneLift.FalseLifts.PeriodsOfFalseLifts:619	
+18.30	n:lem:ol:false-slice	lemma	Lean restatement citing the release	New.OneLift.FalseLifts.PeriodsOfFalseLifts:718	MBP9: WRONG-MATCH. Use New.Rows.integral_conj_pairTheta_mul_algFormCoeff_eq_zero in PeriodsOfFalseLifts.lean:223, called by Chain/MS13.lean@e6aad7cd666e2ed2. The older DividedSplitting.stdClassSum_inner_pro
+18.32	n:lem:ol:carrier-test-span	lemma	Lean restatement citing the release	Lib.SiegelWeil.Reproduction:201 Lib.SiegelWeil.Reproduction:401 New.OneLift.ComparisonOperator.ProductsSpan:416	
+18.33	n:lem:ol:sparse	lemma	Lean restatement citing the release	New.OneLift.ComparisonOperator.ThetaKernelEstimates:197 New.OneLift.ComparisonOperator.ThetaKernelEstimates:500	
+18.34	n:ol:real-coefficient	lemma	Lean restatement citing the release	New.OneLift.ComparisonOperator.ProductsSpan:735	MBP9: WRONG-MATCH. The release entry New.Data.isAdelicHol_star_goodForms covers the second clause. Include New.dsCoeff_eq_holMinors_lowestKType in Holomorphic/ModelFunction.lean:598, with the negation ident
+18.35	n:lem:ol:separation	lemma	Lean restatement citing the release	New.OneLift.ComparisonOperator.ProductsSpan:855	
+18.36	n:lem:ol:period-injective-anchor	lemma	statement corrected to the release declaration		
+18.37	n:lem:ol:comparison	lemma	Lean restatement citing the release	New.OneLift.LiftVolumeHeight:390 New.OneLift.LiftVolumeHeight:233 New.OneLift.LiftVolumeHeight:254	
+18.38	n:ol:factors	lemma	Lean restatement citing the release	New.OneLift.HeckeValues.TwistedValueHeights:1025	
+18.39	n:ol:compression	lemma	Lean restatement citing the release	New.OneLift.LiftVolumeHeight:625 New.OneLift.LiftVolumeHeight:695	
+18.40	n:lem:ol:dualbasis	lemma	Lean restatement citing the release		
+18.41	n:lem:ol:finite	lemma	Lean restatement citing the release	New.OneLift.LiftVolumeHeight:652	
+18.42	n:ol:lem:rankonekernel	lemma	Lean restatement citing the release	New.OneLift.HeckeValues.PeriodAtOne:133 New.OneLift.HeckeValues.CentralAction:82 New.OneLift.HeckeValues.CentralAction:66	
+18.43	n:lem:ol:freeU1	lemma	Lean restatement citing the release	New.OneLift.HeckeValues.PeriodAtOne:164 New.UpperBound.Objects.LiftChains:535	
+18.44	n:prop:rankoneline	proposition	Lean restatement citing the release	New.OneLift.HeckeValues.CentralAction:324	
+18.45	n:lem:ol:rankone-norm-conj	lemma	Lean restatement citing the release	New.OneLift.HeckeValues.CharacterLiftNorm:569 New.OneLift.HeckeValues.AlgebraicPartSize:338	
+18.46	n:ol:rank-one-inputs	proposition	Lean restatement citing the release	New.OneLift.HeckeValues.AlgebraicPartIntegrality:208 New.OneLift.HeckeValues.AlgebraicPartIntegrality:365 New.OneLift.HeckeValues.AlgebraicPartSize:138	
+18.47	n:ol:mainratio	lemma	Lean restatement citing the release	New.OneLift.HeckeValues.TwistedValueHeights:860	
+18.48	n:ol:height-components	lemma	Lean restatement citing the release	New.OneLift.LiftVolumeHeight:729 New.OneLift.HeckeValues.TwistedValueHeights:1066	
+19.1	n:cong:def:avatar	definition	Lean restatement citing the release		
+19.2	n:cong:def:column	definition	Lean restatement citing the release		
+19.3	n:cong:def:mainsummand	definition	Lean restatement citing the release		
+19.4	n:cong:def:selmer	definition	statement matches the release declaration		
+19.5	n:cong:def:oddcocycles	definition	statement corrected to the release declaration		
+19.6	n:cong:lem:clearedvalues	lemma	Lean restatement citing the release		
+19.7	n:cong:cor:oddsum	corollary	statement corrected to the release declaration	New.Congruences.FirstOrder.TraceRelations:82 New.Congruences.FirstOrder.TraceRelations:90 New.Congruences.FitTwistsExist:158	
+19.8	n:cong:def:costs	definition	statement corrected to the release declaration		
+19.9	n:cong:lem:scalar	lemma	statement matches the release declaration	New.Congruences.FirstOrder.TraceRelations:140	
+19.10	n:cong:lem:classesU1	lemma	Lean restatement citing the release	New.Congruences.FitTwistsExist:213	
+19.11	n:cong:lem:primesums	lemma	Lean restatement citing the release	New.Congruences.FitTwistsExist:109 New.Congruences.FitTwistsExist:137 New.Congruences.FitTwistsExist:158	
+19.12	n:cong:gap-summands:main-for-system	definition	statement corrected to the release declaration		
+19.13	n:cong:def:liftsetting	definition	statement matches the release declaration		
+19.14	n:cong:lem:inflated-shintani-matching	lemma	Lean restatement citing the release		
+19.15	n:cong:lem:separated-depth-zero-type	lemma	Lean restatement citing the release		
+19.16	n:cong:prop:split-label-annihilators	proposition	statement corrected to the release declaration	New.Congruences.GaloisRepresentations.AttachedRepresentations:641 New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:284 New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:746	
+19.17	n:cong:tame-matrix-span:span	lemma	Lean restatement citing the release	New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:510 New.Congruences.GaloisRepresentations.SelmerHypotheses:468	
+19.18	n:cong:lem:primitive-root-reduction	lemma	Lean restatement citing the release	New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:356 New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:450	
+19.19	n:cong:prop:primitive-main-inertia	proposition	Lean restatement citing the release	New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:356 New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:410 New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels:510	
+19.20	n:cong:lem:untwisted-main-trace	lemma	Lean restatement citing the release	New.Congruences.GaloisRepresentations.RowsFromEigensystems:391	
+19.21	n:cong:cor:finite-untwisted-main-family	corollary	statement corrected to the release declaration	New.Congruences.GaloisRepresentations.RowsFromEigensystems:480 New.Congruences.FitTwistsExist:297	
+19.22	n:cong:prop:untwisted-main-jumps	proposition	Lean restatement citing the release	New.Congruences.GaloisRepresentations.BaseLevelOfLabel:305 New.Congruences.GaloisRepresentations.RowsFromEigensystems:149 New.Congruences.GaloisRepresentations.RowsFromEigensystems:202	
+19.23	n:cong:thm:summands	theorem	Lean restatement citing the release	New.Congruences.GaloisRepresentations.RowsFromEigensystems:480 New.Congruences.FitTwistsExist:297	
+19.24	n:cong:lem:crystalline-relations-base-extension	lemma	statement matches the release declaration	New.Congruences.Selmer.TwistingTheorem:73	
+19.25	n:cong:prop:fitted-selmer-lattice-transport	proposition	Lean restatement citing the release	New.Congruences.Selmer.TwistingTheorem:153 New.Congruences.Selmer.Line:86 New.Congruences.GaloisRepresentations.SelmerHypotheses:369	
+19.26	n:cong:prop:untwisted-datum-budget	proposition	Lean restatement citing the release	New.Congruences.Selmer.MainSummands:294	
+19.27	n:cong:cor:common-torsion-datum	corollary	Lean restatement citing the release	New.Congruences.Selmer.TwistingTheorem:304 New.Congruences.Selmer.Line:491	
+19.28	n:cong:lem:one-variable-cyclotomic-sampling	lemma	Lean restatement citing the release	New.Congruences.Selmer.RootsOfUnity:300	
+19.29	n:cong:lem:simultaneous-cyclotomic-sampling	lemma	Lean restatement citing the release	New.Congruences.Selmer.RootsOfUnity:474	
+19.30	n:cong:prop:all-powers-cyclotomic-sampling	proposition	statement matches the release declaration	New.Congruences.Selmer.GeneralTheorem:325 Lib.General.NumberTheory.GaussValuation:475	
+19.31	n:cong:lem:sharp-selmer-minor	lemma	Lean restatement citing the release	New.Congruences.Selmer.OneSystem:261 New.Congruences.Selmer.OneSystem:439 New.Congruences.Selmer.OneSystem:459	
+19.32	n:cong:prop:selmer-witness-line	proposition	statement corrected to the release declaration	New.Congruences.Selmer.Line:291 New.Congruences.Selmer.Line:387	
+19.33	n:cong:cor:selmer-specialization-depth	corollary	Lean restatement citing the release	New.Congruences.Selmer.OneSystem:439 New.Congruences.Selmer.Line:65 New.Congruences.Selmer.Line:86	
+19.34	n:cong:lem:commutation-on-the-selmer-line	lemma	statement corrected to the release declaration	New.Congruences.Selmer.Untied:87 New.Congruences.Selmer.Untied:288	
+19.35	n:cong:prop:selmer-tie-release	proposition	Lean restatement citing the release	New.Congruences.Selmer.Untied:378 New.Congruences.Selmer.Line:247 New.Congruences.Selmer.Line:161	
+19.36	n:cong:prop:stickelberger-witness	proposition	statement corrected to the release declaration	New.Congruences.Selmer.StickelbergerLine:483	
+19.37	n:cong:lem:selmer-slope	lemma	Lean restatement citing the release	New.Congruences.Selmer.Descent:67	
+19.38	n:cong:prop:uniform-selmer-descent	proposition	statement matches the release declaration	New.Congruences.Selmer.Descent:419 New.Congruences.Selmer.Descent:580 New.Congruences.Selmer.Descent:672	
+19.39	n:cong:lem:selmer-exponent-level	lemma	statement corrected to the release declaration	New.Congruences.Selmer.Descent:172	
+19.40	n:cong:prop:selmer-prime-near-inertia	proposition	Lean restatement citing the release	New.Congruences.Selmer.AuxiliaryPrimes:317	
+19.41	n:cong:cor:first-selmer-prime	corollary	statement matches the release declaration	New.Congruences.Selmer.Descent:247	
+19.42	n:cong:cor:later-selmer-primes	corollary	Lean restatement citing the release	New.Congruences.Selmer.Mirror:175	
+19.43	n:cong:prop:tied-global-count	proposition	Lean restatement citing the release	New.Congruences.Selmer.Count:526 New.Congruences.Selmer.Mirror:351	
+19.44	n:cong:cor:tied-diagonal-reciprocity	corollary	Lean restatement citing the release	New.Congruences.Selmer.Mirror:401	
+19.45	n:cong:prop:terminal-selmer-length	proposition	Lean restatement citing the release	New.Congruences.Selmer.Mirror:667	MS7: WRONG-MATCH. Stage 17 4442c07dc753. For the terminal length use New.Selmer.SelmerDatum.length_tiedSelmer_pow_le in Descent.lean:481. MS17 at 5e4c1e84b6c0b21e uses it with the coefficient-depth convers | MS5: WRONG-MATCH. Use New.Selmer.SelmerDatum.length_tiedSelmer_pow_le (Descent.lean:481), with terminal_crystalline_selmer_length_paper at Chain/MS17.lean@5e4c1e84b6c0b21e for the full crystalline speciali
+19.46	n:cong:cor:bounded-tied-selmer	corollary	Lean restatement citing the release		
+19.47	n:cong:thm:small-common-twist	theorem	statement corrected to the release declaration	New.Congruences.Selmer.GeneralTheorem:392 New.Congruences.Selmer.GeneralTheorem:55 New.Congruences.Selmer.Line:139	
+19.48	n:cong:prop:rank-two-period-euler	proposition	statement matches the release declaration	New.Congruences.Selmer.LValueSystems:255	
+19.49	n:cong:prop:rank-two-period-measure	proposition	statement matches the release declaration	New.Congruences.Selmer.ClassSums:232	MS11: WRONG-MATCH Use New.Correspondence.Chain.MS13.rank_two_period_measure_ramified_paper (6285350a792c8e13) for §19.49. It delegates to MBP6.rank_two_period_measure, which calls New.Data.CriticalPair.detP
+19.50	n:cong:lem:all-embedding-algebraicity	lemma	Lean restatement citing the release	Lib.General.NumberTheory.PadicLimitsValuation:50	
+19.51	n:cong:prop:rank-two-indicator-scale	proposition	statement matches the release declaration	New.UpperBound.Kernels.DefiniteKernelSize:366	
+19.52	n:cong:prop:rank-two-period-norm	proposition	Lean restatement citing the release	New.Congruences.Selmer.ClassSums:169	
+19.53	n:cong:prop:higher-individual-ratio-measure	proposition	Lean restatement citing the release	New.Congruences.Selmer.ClassSums:142 New.Congruences.Selmer.ClassSums:369	
+19.54	n:cong:prop:actual-ratio-transfer	proposition	Lean restatement citing the release	New.Congruences.Selmer.LValueSystems:255 New.Congruences.Selmer.LValueSystems:281 New.Congruences.Selmer.LValueSystems:312	
+19.55	n:cong:thm:twist	theorem	Lean restatement citing the release	New.Congruences.Selmer.TwistingTheorem:370	
+19.56	n:cong:lem:cyclotomic-parameter	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.DenominatorBound:124	
+19.57	n:cong:lem:spherical-string	lemma	statement matches the release declaration	Lib.LocalGL.SphericalChainLemma:537	
+19.58	n:cong:prop:common-auxiliary	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.DenominatorBound:297	
+19.59	n:cong:lem:cocycle-tests	lemma	Lean restatement citing the release	Lib.Cyclotomic.OddSha:264	
+19.60	n:cong:prop:prime-triangle	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.TrianglePrimes:643 New.Congruences.FirstOrder.EvenClasses:93	
+19.61	n:cong:lem:tame-interpolation	lemma	Lean restatement citing the release		
+19.62	n:cong:prop:tame-annihilator	proposition	Lean restatement citing the release		
+19.63	n:cong:prop:kummer-input	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.TrianglePrimes:153 New.Congruences.FirstOrder.KummerMaps:413	
+19.64	n:cong:lem:det-separator	lemma	statement matches the release declaration	New.Congruences.FirstOrder.DenominatorBound:428 New.Congruences.FirstOrder.DenominatorBound:448	
+19.65	n:cong:lem:false-lift-components	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.DenominatorBound:911	
+19.66	n:cong:lem:congruence-idempotent	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.TiedTraces:305 New.Congruences.FirstOrder.TiedTraces:343	
+19.67	n:cong:lem:deformed-norm	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.AuxiliaryPrimeTie:248 New.Congruences.FirstOrder.AuxiliaryPrimeTie:309	
+19.68	n:cong:prop:top-coefficient	proposition	statement corrected to the release declaration	New.Congruences.FirstOrder.AuxiliaryPrimeTie:449 New.Congruences.FirstOrder.OnePrime:274	
+19.70	n:cong:lem:parahoric-spectrum	lemma	Lean restatement citing the release		
+19.71	n:cong:prop:pro-iwahori-pairing	proposition	statement matches the release declaration	Lib.LocalGL.SphericalChainLemma:619	
+19.72	n:cong:cor:local-norm-vanishing	corollary	Lean restatement citing the release	New.Congruences.FirstOrder.TiedTraces:756	
+19.73	n:cong:prop:weighted-one-place	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.OnePrime:690 New.Congruences.FirstOrder.TiedTraces:598 New.Congruences.FirstOrder.TiedTraces:684	
+19.74	n:cong:lem:two-local-types	lemma	Lean restatement citing the release		
+19.75	n:cong:prop:parahoric-traces	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.TiedTraces:598 New.Congruences.FirstOrder.TiedTraces:684	
+19.76	n:cong:lem:block-determinants-over-S	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.RibetMethod:51 New.Congruences.FirstOrder.RibetMethod:281	
+19.77	n:cong:lem:ribet-tied-determinant	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.RibetMethod:480	
+19.78	n:cong:prop:common-ribet-algebra	proposition	statement corrected to the release declaration	New.Congruences.FirstOrder.DenominatorBound:479 New.Congruences.FirstOrder.FittingBlock:299	
+19.79	n:cong:lem:main-tied-determinant	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.RibetMatrices:539	
+19.80	n:cong:lem:main-tied-finite-depth	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.RibetLemma:470	
+19.81	n:cong:prop:main-tied-selmer-length	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.TraceRelations:528 New.Congruences.GaloisRepresentations.SelmerHypotheses:384 New.Congruences.FirstOrder.RibetLemma:470	MS15: WRONG-MATCH. TraceRelations gives the finite length inequality via New.Selmer.length_ribetCocyclesVanishingOn_le. The combined consumer also uses the finite-to-divisible Selmer comparison (length_le_d
+19.82	n:cong:lem:character-row-cocycles	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.RibetMatrices:573 New.Congruences.FirstOrder.RibetMatrices:619 Lib.General.Algebra.FittingIdealsAndLengths:591	
+19.83	n:cong:lem:character-unit-rows	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.FittingBlock:706 New.Congruences.FirstOrder.RibetMatrices:855	
+19.84	n:cong:prop:character-tied-matrices	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.RibetMatrices:811 New.Congruences.FirstOrder.RibetMatrices:890	MBP4: WRONG-MATCH — keep Stage 17 ll.40611–40632. The simultaneous unit rows of 19.82 are New.Selmer.exists_unit_rows_mem_tiedRows, RibetMatrices.lean:855, invoked directly by New.Selmer.nonempty_characterR
+19.85	n:cong:lem:fitting-row-change	lemma	Lean restatement citing the release		
+19.86	n:cong:prop:character-triangle-fitting	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.FittingBlock:137	
+19.87	n:cong:lem:rank-one-crys-vanishing	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.TateTwistCocycles:122	
+19.88	n:cong:prop:scalar-triangle-cost	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.TraceRelations:576 New.Congruences.FirstOrder.TateTwistCocycles:232	
+19.89	n:cong:prop:tame-covering-cost	proposition	Lean restatement citing the release		
+19.90	n:cong:lem:double-ties-original-ideal	lemma	statement matches the release declaration	New.Congruences.FirstOrder.TraceRelations:337 New.Congruences.FirstOrder.FittingBlock:232	
+19.91	n:cong:lem:sum-main-character-colength	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.TraceRelations:673 New.Congruences.FirstOrder.TraceRelations:717	
+19.92	n:cong:prop:normalized-common-ribet	proposition	statement corrected to the release declaration	New.Congruences.FirstOrder.DenominatorBound:479 New.Congruences.FirstOrder.FittingBlock:299	
+19.94	n:cong:prop:source-attachment-gluing	proposition	Lean restatement citing the release		
+19.95	n:cong:prop:split-tame-annihilators	proposition	statement corrected to the release declaration		
+19.96	n:cong:cor:split-tame-auxiliary-traces	corollary	Lean restatement citing the release		
+19.97	n:cong:prop:sorted-spherical-representative	proposition	statement corrected to the release declaration		
+19.98	n:cong:prop:auxiliary-sorted-exponent	proposition	statement corrected to the release declaration		
+19.99	n:cong:cm-step:lem:step	lemma	Lean restatement citing the release		
+19.100	n:cong:cm-step-data:lem:transfer	lemma	Lean restatement citing the release		
+19.101	n:cong:lem:tame-cyclic-attachment-match	lemma	statement matches the release declaration		
+19.102	n:cong:lem:cyclic-trace-spectral-extraction	lemma	Lean restatement citing the release	Lib.General.LinearAlgebra.Eigenvalues:382 Lib.General.LinearAlgebra.Eigenvalues:479 Lib.General.LinearAlgebra.Eigenvalues:577	
+19.103	n:cong:prop:cyclic-trace-norm-pullback	proposition	statement corrected to the release declaration		
+19.104	n:cong:iwahori-cocycles:lem:split	lemma	Lean restatement citing the release	Lib.GaloisRep.BaseChange.IwahoriEigenforms:81	
+19.105	n:cong:lem:strict-iwahori-diagonalization	lemma	Lean restatement citing the release		
+19.106	n:cong:prop:strict-iwahori-matching	proposition	Lean restatement citing the release		
+19.107	n:cong:lem:split-orbit-spherical-matching	lemma	Lean restatement citing the release		
+19.108	n:cong:prop:split-spherical-trace-words	proposition	Lean restatement citing the release		
+19.109	n:cong:lem:unramified-level-cocycles	lemma	statement corrected to the release declaration		
+19.110	n:cong:prop:cyclic-fixed-levels	proposition	Lean restatement citing the release	Lib.GaloisRep.BaseChange.CongruenceLevelMatching:840	
+19.111	n:cong:lem:ramified-principal-indicators	lemma	Lean restatement citing the release	Lib.GaloisRep.BaseChange.CongruenceLevelMatching:294	
+19.112	n:cong:unramified-unit:lem:matching	lemma	statement corrected to the release declaration		
+19.113	n:cong:lem:unramified-integral-indicators	lemma	statement corrected to the release declaration		
+19.114	n:cong:prop:cyclic-adelic-matching	proposition	Lean restatement citing the release	Lib.GaloisRep.BaseChange.StepMatchingPairs:373 Lib.GaloisRep.BaseChange.PrimeDegreeTransfer:299 Lib.GaloisRep.BaseChange.CongruenceLevelMatching:681	
+19.115	n:cong:cyclic-weight:lem:tensor-trace	lemma	Lean restatement citing the release	Lib.GaloisRep.BaseChange.TwistedTraceIdentity:340	
+19.116	n:cong:lem:cyclic-characteristic-field-root	lemma	Lean restatement citing the release	Lib.GaloisRep.BaseChange.GlobalRoot:134	
+19.117	n:cong:prop:cyclic-rational-completion	proposition	statement matches the release declaration	Lib.GaloisRep.BaseChange.GlobalRoot:920 Lib.GaloisRep.BaseChange.TwistedTraceIdentity:508	
+19.118	n:cong:lem:cyclic-supported-term-descent	lemma	statement matches the release declaration	Lib.GaloisRep.BaseChange.TwistedTraceIdentity:776 Lib.GaloisRep.BaseChange.TwistedTraceIdentity:857	
+19.119	n:cong:lem:cyclic-trace-class-sum	lemma	Lean restatement citing the release	Lib.GaloisRep.BaseChange.TwistedTraceIdentity:221	
+19.120	n:cong:prop:cyclic-fixed-level-trace	proposition	Lean restatement citing the release	Lib.GaloisRep.BaseChange.TwistedTraceIdentity:935	
+19.121	n:cong:prop:quadratic-auxiliary-steps	proposition	Lean restatement citing the release	Lib.GaloisRep.Main.QuadraticStep:464 Lib.GaloisRep.Main.QuadraticStep:547	
+19.122	n:cong:cor:quadratic-source-gluing-family	corollary	Lean restatement citing the release	Lib.GaloisRep.Main.OddRank:272 Lib.GaloisRep.Main.OddRank:145 Lib.GaloisRep.Main.OddRank:328	
+19.123	n:cong:prop:published-spherical-attachment	proposition	Lean restatement citing the release	Lib.GaloisRep.Main.SplitCase:567	
+19.125	n:cong:cor:descended-spherical-attachment	corollary	Lean restatement citing the release	Lib.GaloisRep.Main.OddRank:199 Lib.GaloisRep.Main.OddRank:241 Lib.GaloisRep.Main.AllRanks:465	
+19.126	n:cong:cor:depth-zero-crystalline-extension	corollary	statement matches the release declaration	Lib.GaloisRep.LocalGlobal.LabelCompatibility:492	
+19.127	n:cong:lem:coefficient-prime-period-inertia	lemma	statement corrected to the release declaration	Lib.PadicHodge.Crystalline.Basic:230 Lib.PadicHodge.Crystalline.Basic:258 Lib.GaloisRep.Main.LocalConditions:108	MS7: WRONG-MATCH. Stage 17 4442c07dc753. Replace Basic-only mapping by the two checked declarations New.Correspondence.MS13.period_inertia_on_spanning_periods (34fa594543b82c84) and New.Correspondence.MS13
+19.128	n:cong:prop:both-rank-attachments	proposition	statement matches the release declaration	Lib.GaloisRep.Main.AllRanks:465	
+19.129	n:cong:lem:attachment-cyclotomic-duality	lemma	Lean restatement citing the release	New.Congruences.GaloisRepresentations.AttachedRepresentations:347	
+19.130	n:cong:prop:lift-normalizer-duality	proposition	statement matches the release declaration	New.Congruences.GaloisRepresentations.SelmerHypotheses:183 New.Congruences.GaloisRepresentations.AttachedRepresentations:562 New.Congruences.GaloisRepresentations.SelmerHypotheses:541	
+19.131	n:cong:lem:split-theta-vacuum-operator	lemma	Lean restatement citing the release	Lib.Weil.Unramified.HeckeTransfer:413	
+19.132	n:cong:prop:split-theta-hecke-transfer	proposition	Lean restatement citing the release	Lib.Weil.Unramified.HeckeTransfer:495 Lib.Weil.Unramified.HeckeTransfer:640	
+19.133	n:cong:prop:labelled-lift-old-type	proposition	Lean restatement citing the release	New.Congruences.GaloisRepresentations.BaseLevelOfLabel:74 New.Congruences.GaloisRepresentations.BaseLevelOfLabel:399	
+19.134	n:cong:prop:labelled-base-integrality	proposition	Lean restatement citing the release	New.Congruences.GaloisRepresentations.BaseLevelOfLabel:185 New.Congruences.GaloisRepresentations.BaseLevelOfLabel:589	
+19.135	n:cong:prop:labelled-base-attachments	proposition	statement matches the release declaration	New.Congruences.GaloisRepresentations.BaseLevelOfLabel:542 New.Congruences.GaloisRepresentations.BaseLevelOfLabel:589	
+19.136	n:cong:coefficient-lattices:dvr	lemma	Lean restatement citing the release	Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations:570	
+19.137	n:cong:prop:auxiliary-evaluation-lattice	proposition	Lean restatement citing the release		
+19.138	n:cong:prop:actual-hecke-galois-functions	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.TiedTraces:305	
+19.139	n:cong:lem:full-line-precision	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.TiedTraces:638 New.Congruences.FirstOrder.TiedTraces:654 New.Congruences.FirstOrder.TiedTraces:684	
+19.140	n:cong:prop:actual-auxiliary-derivative	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.AuxiliaryPrimeTie:248 New.Congruences.FirstOrder.AuxiliaryPrimeTie:641 New.Congruences.FirstOrder.OnePrime:835	MBP18: WRONG-MATCH. Use New.Correspondence.Chain.MS12.actual_auxiliary_derivative_paper (Lane/COVER_MS12ActualAuxiliaryDerivative.lean@4b0293352a45c09b). It directly calls the canonical common_auxiliary_poly | MBP18: WRONG-MATCH. Use New.Correspondence.Chain.MS12.actual_auxiliary_derivative_paper (Lane/COVER_MS12ActualAuxiliaryDerivative.lean@4b0293352a45c09b). It explicitly calls the released separator component 
+19.141	n:cong:lem:selmer-length-scalar-extension	lemma	Lean restatement citing the release		
+19.142	n:cong:lem:fixed-selmer-lattice-homothety	lemma	Lean restatement citing the release	New.Congruences.GaloisRepresentations.SelmerHypotheses:492 New.Congruences.LocalLoss.Basic:359	
+19.143	n:cong:prop:fitted-block-tied-ideal	proposition	statement corrected to the release declaration	New.Congruences.FirstOrder.TraceRelations:463 New.Congruences.FirstOrder.DenominatorBound:479	
+19.145	n:cong:prop:multiplier	proposition	Lean restatement citing the release	New.Congruences.FirstOrder.DenominatorBound:1030	
+19.146	n:cong:lem:pairing	lemma	Lean restatement citing the release	Lib.Adelic.AutomorphicForms.PAdicGauge:750	
+19.147	n:cong:lem:diagonal	lemma	Lean restatement citing the release	New.Congruences.FirstOrder.HeckeStrings:59	
+19.148	n:cong:thm:denominator	theorem	statement matches the release declaration	New.Congruences.FirstOrder.DenominatorBound:1246 New.Congruences.FirstOrder.DenominatorBound:1321	
+19.149	n:cong:lem:finitepairs	lemma	Lean restatement citing the release	New.Derivatives.Field.ChosenPlaces:307	
+19.150	n:thm:regularfamily	theorem	Lean restatement citing the release	New.Congruences.FitTwistsExist:517	
+20.1	n:def:lift:classes	definition	Lean restatement citing the release		
+20.2	n:lem:lift:basic	lemma	Lean restatement citing the release	Lib.PadicHodge.Crystalline.Basic:110 Lib.PadicHodge.BlochKato:91 Lib.PadicHodge.BlochKato:416	
+20.4	n:lem:lift:exptodefect	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:135	
+20.5	n:lem:lift:preimage	lemma	Lean restatement citing the release		
+20.6	n:lem:lift:annihilator	lemma	Lean restatement citing the release	Lib.ClassField.LocalDuality.CrystallineDuality:455 Lib.ClassField.LocalDuality.CrystallineDuality:711 Lib.ClassField.LocalDuality.CrystallineDuality:789	
+20.7	n:lem:lift:cuporth	lemma	Lean restatement citing the release		
+20.8	n:lem:lift:subobject	lemma	Lean restatement citing the release	Lib.ClassField.LocalDuality.CrystallineDuality:284	
+20.9	n:lem:lift:graph	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.Basic:394	
+20.10	n:prop:lift:tatedual	proposition	Lean restatement citing the release	New.Congruences.LocalLoss.TateDualBound:112	
+20.11	n:lem:lift:comes	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.TateDualBound:192	
+20.12	n:lem:lift:interpolation	lemma	Lean restatement citing the release	Lib.General.Algebra.FittingIdealsAndLengths:154 Lib.General.Algebra.FittingIdealsAndLengths:84 Lib.General.Algebra.FittingIdealsAndLengths:92	
+20.13	n:thm:lift:ribet	theorem	statement matches the release declaration	New.Congruences.LocalLoss.TateDualBound:245 New.Congruences.LocalLoss.TateDualBound:192	
+20.14	n:lem:lift:roots	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.LocalLattices:53 New.Congruences.Lifting.CupOrthogonalityBounds:74	
+20.15	n:prop:lift:columns	proposition	Lean restatement citing the release	New.Congruences.LocalLoss.LocalLattices:263 New.Congruences.LocalLoss.LocalLattices:203 New.Congruences.LocalLoss.LocalLattices:233	
+20.16	n:def:lift:chart	definition	Lean restatement citing the release		
+20.17	n:def:lift:kisin	definition	Lean restatement citing the release		
+20.18	n:thm:lift:frame	theorem	Lean restatement citing the release	Lib.PadicHodge.Kisin.FrameTheorem:694	MBP18: WRONG-MATCH. Use New.Lift.KummerChart.JumpLattice.frame_theorem at FrameTheorem.lean:735, assembled as MS11.frame_paper at 3cfe97f1eeb7dcdd. The old FrameProperties.pow_smul_mem_span_of_mem_valueField | MBP18: WRONG-MATCH. Use New.Lift.KummerChart.JumpLattice.frame_theorem at FrameTheorem.lean:735 and MS11.frame_paper at 3cfe97f1eeb7dcdd. The aggregate starts from nonempty_frame, which calls exists_isPeriod
+20.19	n:def:lift:side	definition	Lean restatement citing the release		
+20.20	n:lem:lift:ext	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.Bicommutant:108	
+20.21	n:lem:lift:SB	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.Bicommutant:89 Lib.PadicHodge.Kisin.Bicommutant:101 Lib.PadicHodge.Kisin.Bicommutant:272	
+20.22	n:lem:lift:frobSB	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.Bicommutant:369 Lib.PadicHodge.Kisin.Bicommutant:446 Lib.PadicHodge.PeriodRings.CrystallineRings:470	
+20.23	n:lem:lift:Ediv	lemma	Lean restatement citing the release	Lib.PadicHodge.PeriodRings.CrystallineRings:857 Lib.PadicHodge.PeriodRings.CrystallineRings:753 Lib.PadicHodge.Kisin.Charts:328	
+20.24	n:lem:lift:scalar	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.KummerChartDeRham:253 Lib.PadicHodge.Kisin.KummerChartDeRham:374	
+20.25	n:lem:lift:units	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.PeriodMatrixBasis:122 Lib.PadicHodge.Kisin.PeriodMatrixBasis:127 Lib.PadicHodge.Kisin.PeriodMatrixBasis:159	
+20.26	n:def:lift:pm	definition	statement matches the release declaration		
+20.27	n:lem:lift:frobdiv	lemma	Lean restatement citing the release	Lib.PadicHodge.PeriodRings.Ainf:862 Lib.PadicHodge.PeriodRings.Ainf:891 Lib.PadicHodge.PeriodRings.Ainf:630	
+20.28	n:lem:lift:poles	lemma	Lean restatement citing the release	Lib.PadicHodge.Crystalline.FixedRatios:47	
+20.29	n:lem:lift:hodgeframe	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.PeriodMatrixBasis:740 Lib.PadicHodge.Kisin.PeriodMatrixBasis:752 Lib.PadicHodge.Kisin.PeriodMatrixBasis:769	
+20.30	n:lem:lift:fixed	lemma	statement matches the release declaration	Lib.PadicHodge.Kisin.PeriodMatrixBasis:826 Lib.PadicHodge.Kisin.PeriodMatrixBasis:841	
+20.31	n:lem:lift:approx	lemma	Lean restatement citing the release	Lib.PadicHodge.Crystalline.FixedRatios:136	
+20.32	n:lem:lift:transfer	lemma	Lean restatement citing the release	Lib.PadicHodge.Crystalline.FixedRatios:167	
+20.33	n:prop:lift:existence	proposition	Lean restatement citing the release	Lib.PadicHodge.Kisin.PeriodMatrixBasis:954 Lib.PadicHodge.Kisin.PeriodMatrixBasis:700 Lib.PadicHodge.Kisin.PeriodMatrixBasis:866	
+20.34	n:thm:lift:basis	theorem	Lean restatement citing the release	Lib.PadicHodge.Kisin.PeriodMatrixFrame:171 Lib.PadicHodge.Kisin.PeriodMatrixBasis:624 Lib.PadicHodge.Kisin.PeriodMatrixBasis:641	
+20.35	n:lem:lift:chart	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.KummerChartDeRham:205 New.Congruences.Lifting.ExponentLattices:169 Lib.PadicHodge.Kisin.KummerChartDeRham:89	
+20.36	n:lem:lift:lte	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.PeriodMatrixBasis:80	
+20.37	n:prop:lift:step	proposition	Lean restatement citing the release	New.Congruences.Lifting.ExponentLattices:185 New.Congruences.Lifting.ExponentLattices:239 New.Congruences.Lifting.ExponentLattices:275	
+20.38	n:lift:residue	lemma	Lean restatement citing the release	Lib.PadicHodge.Kisin.KummerChartDeRham:445	
+20.39	n:lem:lift:action	lemma	Lean restatement citing the release	New.Congruences.Lifting.ExponentLattices:958 New.Congruences.Lifting.ExponentLattices:1051	
+20.40	n:thm:lift:depth	theorem	Lean restatement citing the release	New.Congruences.Lifting.ExponentLattices:1152 New.Congruences.Lifting.ExponentLattices:1081 New.Congruences.Lifting.SidePoints:647	
+20.41	n:prop:lift:exponents	proposition	Lean restatement citing the release	New.Congruences.Lifting.ExponentLattices:473 New.Congruences.Lifting.ExponentLattices:527 New.Congruences.Lifting.ExponentLattices:495	MBP18: WRONG-MATCH for the provider. The release provider is New.Lift.KummerChart.JumpLattice.frame_theorem (Lib/PadicHodge/Kisin/FrameTheorem.lean:735), the full FrameProperties L, represented by MS11.frame
+20.42	n:prop:lift:impr	proposition	Lean restatement citing the release	New.Congruences.Lifting.ExponentLattices:1020 New.Congruences.Lifting.ExponentLattices:946	
+20.43	n:lem:lift:hodgeexp	lemma	statement corrected to the release declaration	New.Congruences.Lifting.HodgeExpansion:134 New.Congruences.Lifting.HodgeExpansion:117 New.Congruences.Lifting.HodgeExpansion:123	MBP20: WRONG-MATCH. Use New.Correspondence.Chain.MS12.hodge_expansion_with_projection, Correspondence/Chain/MS12.lean@09a1f7db33b7b5f5, the registered alternate. Stage 17 ll.48177–48188 allow arbitrary local
+20.44	n:prop:lift:std	proposition	Lean restatement citing the release	New.Congruences.Lifting.HodgeExpansion:329	
+20.45	n:prop:lift:add	proposition	Lean restatement citing the release	New.Congruences.Lifting.HodgeExpansion:540 New.Congruences.Lifting.HodgeExpansion:83	
+20.46	n:lem:lift:auerbach	lemma	Lean restatement citing the release	New.Congruences.Lifting.HodgeExpansion:599	
+20.47	n:thm:lift:line	theorem	Lean restatement citing the release	New.Congruences.Lifting.HodgeExpansion:708	
+20.48	n:lem:lift:as	lemma	statement corrected to the release declaration	Lib.PadicHodge.ArtinSchreierSequence:496 Lib.PadicHodge.ArtinSchreierSequence:430 Lib.PadicHodge.ArtinSchreierSequence:440	
+20.49	n:thm:lift:pairing	theorem	Lean restatement citing the release	New.Congruences.Lifting.CupProductBound:412 New.Congruences.Lifting.CupProductBound:182 New.Congruences.Lifting.CupProductBound:168	
+20.50	n:prop:lift:ideals	proposition	statement corrected to the release declaration	New.Congruences.Lifting.CupProductBound:632 New.Congruences.Lifting.CupProductBound:703 New.Congruences.Lifting.CupProductBound:653	
+20.51	n:prop:lift:deriv	proposition	statement matches the release declaration	New.Congruences.Lifting.CupProductBound:844 New.Congruences.Lifting.CupProductBound:867 New.Congruences.Lifting.CupProductBound:900	
+20.52	n:prop:lift:zpower	proposition	Lean restatement citing the release	New.Congruences.Lifting.CupProductBound:1067 New.Congruences.Lifting.CupProductBound:1095 New.Congruences.Lifting.CupProductBound:1130	
+20.53	n:prop:lift:unram	proposition	Lean restatement citing the release	New.Congruences.Lifting.CupProductBound:1145	
+20.54	n:prop:lift:tamechart	proposition	Lean restatement citing the release	New.Congruences.Lifting.TameCharts:573	
+20.55	n:prop:lift:tamerel	proposition	Lean restatement citing the release	New.Congruences.Lifting.TameCharts:187 New.Congruences.Lifting.TameCharts:228 New.Congruences.Lifting.TameCharts:380	MS10: WRONG-MATCH. Map (a), (b) and (c) respectively to New.Lift.TameChart.exists_z_smul_eq_sum_tameGen, aeval_linearFrob_extensionLattice_eq_zero and killsCokernel_of_isKilledBy, grouped in Chain/MBP16.lea
+20.56	n:lem:lift:facts	lemma	Lean restatement citing the release	New.Congruences.Lifting.SidePoints:785 New.Congruences.Lifting.SidePoints:773 New.Congruences.Lifting.SidePoints:575	
+20.57	n:lem:lift:safe	lemma	Lean restatement citing the release	New.Congruences.Lifting.SafeMoves:124 New.Congruences.Lifting.SafeMoves:179 New.Congruences.Lifting.SafeMoves:201	
+20.58	n:lem:lift:rule	lemma	statement corrected to the release declaration	New.Congruences.Lifting.SafeMoves:349 New.Congruences.Lifting.SafeMoves:369 New.Congruences.Lifting.SidePoints:280	
+20.59	n:lem:lift:ineq	lemma	Lean restatement citing the release	New.Congruences.Lifting.SafeMoves:389 New.Congruences.Lifting.SafeMoves:400 New.Congruences.Lifting.SafeMoves:693	
+20.60	n:prop:lift:cut	proposition	Lean restatement citing the release	New.Congruences.Lifting.SafeMoves:413	
+20.61	n:thm:lift:walk	theorem	Lean restatement citing the release	New.Congruences.Lifting.SafeMoves:650 New.Congruences.Lifting.SafeMoves:582	
+20.62	n:lem:lift:stop	lemma	Lean restatement citing the release	New.Congruences.Lifting.SafeMoves:677 New.Congruences.Lifting.SafeMoves:733 New.Congruences.Lifting.SafeMoves:710	
+20.63	n:prop:lift:deepen	proposition	Lean restatement citing the release	New.Congruences.Lifting.DeepPoints:94	
+20.64	n:prop:lift:gap	proposition	Lean restatement citing the release	New.Congruences.Lifting.DeepPoints:128	
+20.65	n:thm:lift:T5	theorem	Lean restatement citing the release	New.Congruences.Lifting.DeepPoints:378	
+20.66	n:rem:lift:saturation	remark	Lean restatement citing the release		
+20.67	n:rem:lift:descent	remark	Lean restatement citing the release		
+20.68	n:rem:lift:radfrob	remark	Lean restatement citing the release		
+20.69	n:rem:lift:adjugate	remark	statement corrected to the release declaration		
+20.70	n:rem:lift:perdet	remark	statement matches the release declaration		
+20.71	n:rem:lift:freeness	remark	Lean restatement citing the release		
+20.72	n:rem:lift:rowdiv	remark	statement corrected to the release declaration		
+20.73	n:rem:lift:approxrank	remark	Lean restatement citing the release		
+20.74	n:rem:lift:transfer	remark	Lean restatement citing the release		
+20.75	n:rem:lift:unifden	remark	statement matches the release declaration		
+20.76	n:rem:lift:chartcoord	remark	statement corrected to the release declaration		
+20.77	n:rem:lift:radspan	remark	statement corrected to the release declaration		
+20.78	n:rem:lift:radinterp	remark	Lean restatement citing the release		
+20.79	n:rem:lift:detinterface	remark	Lean restatement citing the release		
+20.80	n:rem:lift:expproofs	remark	statement matches the release declaration		
+20.81	n:rem:lift:j3	remark	statement corrected to the release declaration		
+20.82	n:rem:lift:tamedual	remark	statement corrected to the release declaration		
+20.83	n:lem:lift:back1	lemma	Lean restatement citing the release	New.Congruences.Lifting.CupProductBound:1047	
+20.84	n:lem:lift:backJ	lemma	Lean restatement citing the release	New.Congruences.Lifting.CupProductBound:1191	
+20.85	n:lem:lift:count	lemma	Lean restatement citing the release	New.Congruences.Lifting.CupProductBound:497	
+20.86	n:prop:lift:weighted	proposition	Lean restatement citing the release	New.Congruences.Lifting.CupProductBound:1220 New.Congruences.Lifting.CupProductBound:685	
+20.87	n:def:lift:cuts	definition	Lean restatement citing the release		
+20.88	n:prop:lift:cutkill	proposition	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:285	
+20.89	n:lem:lift:steps	lemma	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:187 New.Congruences.Lifting.CutExponentBounds:200	
+20.90	n:prop:lift:deepenall	proposition	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:306 New.Congruences.Lifting.SidePoints:733	
+20.91	n:def:lift:cutorders	definition	Lean restatement citing the release		
+20.92	n:prop:lift:cutpoint	proposition	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:324 New.Congruences.Lifting.CutExponentBounds:352	
+20.93	n:thm:lift:walkcuts	theorem	Lean restatement citing the release	New.Congruences.Lifting.SafeMoves:582 New.Congruences.Lifting.SafeMoves:413 New.Congruences.Lifting.SidePoints:290	
+20.94	n:def:lift:gaps	definition	Lean restatement citing the release		
+20.95	n:thm:lift:scheme	theorem	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:603	
+20.96	n:lem:lift:digits	lemma	Lean restatement citing the release	New.Congruences.Lifting.LongGap:70 New.Congruences.Lifting.LongGap:209	
+20.97	n:lem:lift:expand	lemma	Lean restatement citing the release	New.Congruences.Lifting.LongGap:233 New.Congruences.Lifting.ExponentLattices:929	
+20.98	n:lem:lift:fpoly	lemma	Lean restatement citing the release	New.Congruences.Lifting.LongGap:283	
+20.99	n:prop:lift:longgap	proposition	Lean restatement citing the release	New.Congruences.Lifting.LongGap:375 New.Congruences.Lifting.LongGap:426	
+20.100	n:prop:lift:longgapstop	proposition	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:381 New.Congruences.Lifting.CutExponentBounds:500	
+20.101	n:lem:lift:letters	lemma	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:113 New.Congruences.Lifting.CutExponentBounds:753	
+20.102	n:prop:lift:dichsparse	proposition	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:704	
+20.103	n:thm:lift:sparse	theorem	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:805	
+20.104	n:thm:lift:anypattern	theorem	Lean restatement citing the release	New.Congruences.Lifting.CutExponentBounds:991	
+20.105	n:lem:lift:operators	lemma	Lean restatement citing the release	New.Congruences.Lifting.SidePoints:226 New.Congruences.Lifting.SidePoints:243 New.Congruences.Lifting.FewLowJumps:69	
+20.106	n:lem:lift:divp	lemma	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:141	
+20.107	n:prop:lift:primrel	proposition	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:227	
+20.108	n:prop:lift:onestep	proposition	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:273	
+20.109	n:prop:lift:alllevel	proposition	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:326	
+20.110	n:lem:lift:globalint	lemma	Lean restatement citing the release	Lib.General.Algebra.FittingIdealsAndLengths:109	
+20.111	n:lem:lift:deeppoints	lemma	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:77 New.Congruences.Lifting.FewLowJumps:383 New.Congruences.Lifting.FewLowJumps:440	
+20.112	n:prop:lift:pole	proposition	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:540	
+20.113	n:lem:lift:budgets	lemma	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:604 New.Congruences.Lifting.FewLowJumps:631	
+20.114	n:prop:lift:letterwise	proposition	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:738	
+20.115	n:prop:lift:Vcolength	proposition	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:899	
+20.116	n:thm:lift:fewlow	theorem	Lean restatement citing the release	New.Congruences.Lifting.FewLowJumps:945	
+20.117	n:lem:lift:letteremb	lemma	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:201	
+20.118	n:thm:lift:nonpos	theorem	Lean restatement citing the release	New.Congruences.Lifting.DeepPoints:320	
+20.119	n:thm:lift:generic	theorem	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:351	
+20.120	n:thm:lift:bexp	theorem	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:379 New.Congruences.Lifting.CupOrthogonalityBounds:405	
+20.121	n:lem:lift:lossfacts	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:240 New.Congruences.LocalLoss.CrystallineCocycles:211	
+20.122	n:lem:lift:letterwin	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:300	
+20.123	n:lem:lift:budgetK	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:333 New.Congruences.LocalLoss.CrystallineCocycles:240	
+20.124	n:prop:lift:smallprimes	proposition	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:371 New.Congruences.LocalLoss.CrystallineCocycles:272 New.Congruences.Lifting.CupOrthogonalityBounds:405	
+20.125	n:prop:lift:largeloss	proposition	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:425	
+20.126	n:prop:lift:smallloss	proposition	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:489	
+20.127	n:thm:lift:crysbound	theorem	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:571	
+20.128	n:def:lift:loss	definition	Lean restatement citing the release		
+20.129	n:thm:lift:summand	theorem	Lean restatement citing the release	New.Congruences.LocalLoss.Basic:85 New.Congruences.LocalLoss.CrystallineDefect:383 New.Congruences.LocalLoss.CrystallineDefect:647	
+20.130	n:lem:lift:windows	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineDefect:64 New.Congruences.LocalLoss.CrystallineCocycles:300	
+20.131	n:prop:lift:fl	proposition	statement corrected to the release declaration		
+20.132	n:cor:lift:largeprimes	corollary	Lean restatement citing the release		
+20.133	n:thm:lift:crysdefect	theorem	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:571 New.Congruences.LocalLoss.CrystallineDefect:407 New.Congruences.LocalLoss.CrystallineDefect:538	
+20.134	n:prop:lift:kummerchart	proposition	Lean restatement citing the release	Lib.PadicHodge.Kisin.KummerChartExistence:338 Lib.PadicHodge.Kisin.KummerChartExistence:355	
+20.135	n:lem:lift:placeclass	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.Basic:590	
+20.136	n:lem:lift:lettersread	lemma	Lean restatement citing the release	New.Congruences.LocalLoss.CrystallineCocycles:272 New.Congruences.LocalLoss.CrystallineDefect:217	
+20.137	n:thm:lift:tame	theorem	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:532	
+20.138	n:lem:lift:crys	lemma	Lean restatement citing the release	Lib.PadicHodge.Crystalline.Regularity:727	
+20.139	n:lem:lift:descent	lemma	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:473	
+20.140	n:lem:lift:dual	lemma	Lean restatement citing the release	Lib.ClassField.LocalDuality.CrystallineDuality:360	
+20.141	n:prop:lift:sides	proposition	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:215	
