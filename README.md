@@ -11,3 +11,8 @@ This repository contains On the Generalized Riemann Hypothesis for Dirichlet L-F
 Version 3 adds Section 7.3, which proves the Riemann hypothesis for the Dedekind zeta function of every abelian number field, including all quadratic and cyclotomic fields and their subfields, and for its twists by Dirichlet characters composed with the norm.
 
 SHA-256 of the v3 PDF: `93fb9e613b5e7c76a1d600b2e3ccf76859707ca165a3eb317358eac92c729d0b`.
+
+## Earlier versions
+
+- [v2 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v2) · November 30, 2026 (UTC) · [Read the v2 PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v2/GRHDLF_v2.pdf)
+- [v1 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v1) · November 27, 2026 (UTC) · [Read the v1 PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v1/GRHDLF.pdf)
