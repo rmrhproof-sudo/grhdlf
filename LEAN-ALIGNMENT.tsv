@@ -962,3 +962,7 @@ B.49	bg:weil:cor:realderived	corollary	statement corrected to the release declar
 20.139	n:lem:lift:descent	lemma	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:473	
 20.140	n:lem:lift:dual	lemma	Lean restatement citing the release	Lib.ClassField.LocalDuality.CrystallineDuality:360	
 20.141	n:prop:lift:sides	proposition	Lean restatement citing the release	New.Congruences.Lifting.CupOrthogonalityBounds:215	
+7.8	ab:thm:factor	theorem	published theorem (Washington, Introduction to Cyclotomic Fields, Thms 3.11 and 4.3); off the chain; supplies the hypothesis hfac of GRHv3.abelian_RH (Theorem 7.9)		
+7.9	ab:thm:RH	theorem	Lean theorem from the release, with Theorem 7.8 (for re s > 1) as hypothesis, for every holomorphic continuation of the series to re s > 0, s ≠ 1; off the chain	Correspondence.Abelian:94 Correspondence.Abelian:64 New.Reduction.OneSidedBound:239 ReleaseMain:28	
+7.10	ab:prop:twist	proposition	prose proof (comparison of Euler factors); off the chain; supplies the hypothesis hfac of GRHv3.normTwist_RH (Theorem 7.11)		
+7.11	ab:thm:twistRH	theorem	Lean theorem from the release, with Proposition 7.10 (for re s > 1) as hypothesis, where the correction factor R is holomorphic and zero-free for re s > 0, for every holomorphic continuation of the series to re s > 0, s ≠ 1; off the chain	Correspondence.Abelian:111 Correspondence.Abelian:64 New.Reduction.OneSidedBound:239 ReleaseMain:28	
