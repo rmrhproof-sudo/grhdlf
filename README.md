@@ -2,20 +2,27 @@
 
 Robert Martinez (REM2) · Preprint
 
-**Latest edition · December 8, 2026** · [View the full paper (PDF, 730 pages)](GRH_v3c.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v3c/GRH_v3c.pdf)
+**Latest edition · December 19, 2026** · [View the full paper (PDF, 738 pages)](GRH_v4.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.pdf)
 
-[Lean package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v3c/GRH_v3c_Lean.zip) · [Lean alignment table](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v3c/LEAN-ALIGNMENT.tsv) · [SHA-256 checksums](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v3c/SHA256SUMS) · [Release notes](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3c)
+[Complete v4 package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/release-v4.zip) · [Lean package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_Lean.zip) · [Lean alignment table](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/LEAN-ALIGNMENT.tsv) · [SHA-256 checksums](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/SHA256SUMS) · [Release notes](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v4)
 
-[TeX source](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v3c/GRH_v3c.tex) · [AUX file](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v3c/GRH_v3c.aux) · [Dependency graph](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v3c/GRH_v3c_DAG.tsv)
+[TeX source](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.tex) · [AUX file](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.aux) · [Dependency graph](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_DAG.tsv)
 
-This repository contains On the Generalized Riemann Hypothesis for Dirichlet L-Functions and Abelian Number Fields, a complete proof in prose of the Riemann hypothesis and of the generalized Riemann hypothesis for all Dirichlet L-functions. Part I shows, by classical means, that the Riemann hypothesis is equivalent to an inequality for a smoothed prime-power sum at the fourth powers of integers. It then proves that a one-sided bound for a quadratically twisted form of that sum, in an arithmetic progression, implies the Riemann hypothesis and the generalized Riemann hypothesis for every Dirichlet character, by an oscillation argument for Mellin transforms. Part II proves the twisted bound in full: a nonzero lattice vector built from a chain of theta lifts is divisible by many prime powers, and comparing its length with a height bound controls the twisted sum. The proof of the twisted bound follows the Lean code released by Levent Alpöge (20 November 2026) and by Luke Sernau et al. (25 November 2026), employees of Anthropic, in collaboration with an internal, unreleased model of Claude. The manuscript gives the argument as a complete proof in prose, citing only the published literature.
+The paper presents a complete proof in prose of the Riemann hypothesis and of the generalized Riemann hypothesis for all Dirichlet L-functions.
+
+Part I shows by classical means that the Riemann hypothesis is equivalent to an inequality for a smoothed prime-power sum at the fourth powers of integers. An oscillation argument for Mellin transforms then shows that a one-sided bound for quadratically twisted sums in arithmetic progressions implies the generalized Riemann hypothesis for every Dirichlet character.
+
+Part II proves the twisted bound. A nonzero lattice vector built from a chain of theta lifts is divisible by many prime powers. Comparing its length with a height bound controls the twisted sum. The argument follows the Lean code released by Levent Alpöge (20 November 2026) and by Luke Sernau et al. (25 November 2026), all at Anthropic, in collaboration with Claude. The mathematical argument is given in prose and cites only the published literature.
 
 Section 7.3 proves the Riemann hypothesis for the Dedekind zeta function of every abelian number field, including all quadratic and cyclotomic fields and their subfields, and for its twists by Dirichlet characters composed with the norm.
 
-SHA-256 of the PDF: `c3529e508ea86c5c22f6af55a03f89a2528f439a28aa6e53016d07de18e123c2`.
+In version 4, the alignment table covers all 1,011 numbered results. The companion Lean package proves a formal statement corresponding to each of the 955 results in the argument leading to GRH.
+
+SHA-256 of the PDF: `86318b757b38050f22fb43ea30d45b7ba2af560edfd4b5ca5749c52c9bcb5389`.
 
 ## Earlier versions
 
+- [v3c release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3c) · December 8, 2026 (EST) · [Read the v3c PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3c/GRH_v3c.pdf)
 - [v3b release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3b) · December 6, 2026 (EST) · [Read the v3b PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3b/GRH_v3b.pdf)
 - [v3 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3) · December 1, 2026 (EST) · [Read the v3 PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3/GRH_v3.pdf)
 - [v2 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v2) · November 30, 2026 (EST) · [Read the v2 PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v2/GRHDLF_v2.pdf)
