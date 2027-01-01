@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation below."
+title: "On the Generalized Riemann Hypothesis for Dirichlet L-Functions and Abelian Number Fields"
+authors:
+  - family-names: Martinez
+    given-names: Robert
+version: "v4"
+date-released: "2026-12-22"
+url: "https://github.com/rmrhproof-sudo/grhdlf"
+preferred-citation:
+  type: article
+  title: "On the Generalized Riemann Hypothesis for Dirichlet L-Functions and Abelian Number Fields"
+  authors:
+    - family-names: Martinez
+      given-names: Robert
+  year: 2026
+  month: 12
+  version: "v4"
+  notes: "Preprint, version 4."
+  url: "https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v4"
