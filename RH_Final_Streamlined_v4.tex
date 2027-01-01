@@ -1,0 +1,2803 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{statementK}{Statement K}
+\newtheorem*{statementKtwo}{Statement K$_2$}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newcommand{\gE}{\gamma_{\mathrm E}}
+\newcommand{\introhead}[1]{\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+
+\title[The Riemann Hypothesis is True]{The Riemann Hypothesis is True}
+\author[R. Martinez]{(REM2)$^{1 + \epsilon}$}
+\dedicatory{Dedicated to Arthur Strong Wightman (1922--2013)}
+\thanks{The author, Robert Martinez (REM2), wishes to acknowledge OpenAI and Anthropic ($\epsilon > 0$) for extensive use of their commercial tools to complete this work. Some of the results in this work were conceived by the author at Harvard University beginning in or around 2008.}
+\email{remartin2@post.harvard.edu, rmrhproof@gmail.com}
+
+\date{Version 4, November 22, 2026}
+\subjclass[2020]{Primary 11M26; Secondary 11N05}
+\keywords{Riemann Hypothesis, von Mangoldt function, explicit formula}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+Let $\Lambda$ be the von Mangoldt function, $\gE$ Euler's constant, and
+$\{v\}$ the fractional part of $v$. We prove that the Riemann hypothesis
+is equivalent to the following statement: for every $\varepsilon>0$
+there exist a constant $C_\varepsilon>0$ and arbitrarily large
+integers $M$ such that
+\[
+ \sum_{n\le m^{4}}\Lambda(n)\Bigl(1-\Bigl\{\frac{m^{4}}{n}\Bigr\}\Bigr)
+ \ \ge\ \gE\,m^{4}-C_\varepsilon\,m^{2+\varepsilon}
+\]
+for all integers $m$ with $M\le m\le\lceil M^{5/4}\rceil$. The proof
+rests on an oscillation theorem for the function
+\[
+ E(X)=\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)-X\log X+(1+\gE)X .
+\]
+Let $\beta\ge\tfrac12$. If the zeta function has a zero with real
+part greater than $\beta$, then for every $\delta>0$ and every
+sufficiently large $Y$ the interval $[Y,Y^{1+\delta}]$ contains a point $X$ with
+$E(X)>X^{\beta}$. Hence the Riemann hypothesis follows from an upper
+bound $E(X)\le C_\theta X^{\theta}$, for each $\theta>\tfrac12$, on
+intervals $[Y,Y^{1+\delta}]$ with $Y$ arbitrarily large; no lower bound
+for $E$ is needed, and nothing is assumed outside these intervals. The
+inequality above is such a bound at the fourth powers $X=m^{4}$, and a
+convexity argument extends it to all $X$ between $M^{4}$ and $M^{5}$.
+The inequality has been verified in Lean, and the Riemann hypothesis
+follows. As consequences we obtain
+\[
+ |E(X)-\log 2\pi|\le(2+\gE-\log4\pi)\sqrt X+\tfrac14X^{-2}\qquad(X\ge2),
+\]
+in which the coefficient of $\sqrt X$ is best possible, and an
+asymptotic formula with error $O(\sqrt x)$ for a weighted sum over the
+primes in $(x,2x]$. In the last part of the paper we give an account of
+the proof of the inequality: an identity between a sum over prime powers
+and analogues of $E$ for Dirichlet characters reduces it to the existence
+of certain finite abelian groups with arithmetic data, whose construction
+we sketch.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+
+\section{Introduction}
+
+\introhead{Background}
+In his memoir of 1859 Riemann \cite{Riemann} expressed the number of
+primes below a given bound through the zeros of the function
+$\zeta(s)$, and stated as very probable that all its nontrivial zeros
+have real part $\tfrac12$. This statement is the Riemann hypothesis (RH). In
+1896 Hadamard \cite{Hadamard} and de la Vall\'ee Poussin \cite{VP}
+proved that $\zeta$ has no zero on the line $\re s=1$ and deduced the
+prime number theorem $\psi(x)\sim x$, where
+$\psi(x)=\sum_{n\le x}\Lambda(n)$ and $\Lambda$ is the von Mangoldt
+function. The position of the zeros determines the error term. Let
+$B$ be the supremum of the real parts of the zeros, so that
+$\tfrac12\le B\le1$ and the Riemann hypothesis is the statement
+$B=\tfrac12$. Then $\psi(x)-x=O(x^{B}\log^{2}x)$; in
+particular, as von Koch \cite{vonKoch} showed in 1901, the Riemann
+hypothesis gives an error term of order $\sqrt x$ up to logarithms.
+Conversely, an estimate $\psi(x)-x=O(x^{1/2+\varepsilon})$ for every
+$\varepsilon>0$ implies the hypothesis. An account of these results is
+given in \cite[Chapters~IV and~V]{Ingham}.
+
+The exponent $B$ is best possible, even for bounds from one side.
+Schmidt \cite{Schmidt} proved that $\psi(x)-x=\Omega_\pm(x^{1/2})$, and
+Landau \cite{Landau} that
+\[
+ \psi(x)-x=\Omega_{\pm}\bigl(x^{B-\varepsilon}\bigr)
+ \qquad(\varepsilon>0),
+\]
+that is, if $\theta<B$ then neither $\psi(x)-x\le Cx^{\theta}$ nor
+$\psi(x)-x\ge-Cx^{\theta}$ holds for all large $x$, whatever the
+constant $C$. Landau's proof rests on his theorem that a Dirichlet
+integral with a nonnegative integrand has a singularity at the real
+point of its line of convergence. Consequently a bound from above alone,
+$\psi(x)-x\le C_\theta x^{\theta}$ for all large $x$ and each
+$\theta>\tfrac12$, implies the Riemann hypothesis. In 1914 Littlewood
+\cite{Littlewood} proved the deeper fact that the difference between the
+number of primes up to $x$ and the logarithmic integral changes sign
+infinitely often.
+
+Landau's argument requires the bound for all large $x$. Kaczorowski
+and Pintz \cite{KP} showed that the oscillation is localized. Their
+theorem concerns real functions whose Mellin transforms are regular at
+the real point of the boundary of the half-plane of regularity, and it
+asserts that every interval $[Y^{1-\varepsilon},Y]$
+with $Y$ large contains a change of sign, together with values of the
+expected order of magnitude. A bound from above is therefore needed
+only on a sequence of intervals $[Y,Y^{1+\delta}]$ with $Y\to\infty$.
+Statements of this kind are the subject of the present paper.
+
+A second line of work studies the zeros directly. Hardy \cite{Hardy}
+proved in 1914 that infinitely many of them lie on the critical line
+$\re s=\tfrac12$. Selberg \cite{Selberg} proved that a positive
+proportion do, Levinson \cite{Levinson} that more than one third do,
+and Conrey \cite{Conrey} that more than two fifths do. The hypothesis
+has been verified by computation for all zeros with imaginary part at
+most $3\cdot10^{12}$ \cite{PT}.
+
+On 20 November 2026 Alp\"oge \cite{Alpoge,Lean} announced a formal
+proof, checked by computer, of the Riemann hypothesis and of the
+corresponding statement for Dirichlet $L$-functions, and the release was
+verified independently the next day \cite{Sutherland}. No written proof
+accompanies it: by Alp\"oge's account, a written version produced during
+the work reached more than $250{,}000$ pages and was withheld as
+unreadable \cite[p.~2 and footnote~2]{Alpoge}. Among the statements which the formal proof
+establishes is a one-sided estimate of the kind described above, for a
+smoothed form of $\psi(x)-x$. The present paper, which draws on work
+begun more than a decade ago, shows by classical means that the Riemann
+hypothesis is equivalent to an inequality for a sum over prime powers,
+taken at the fourth powers of integers. This inequality follows from a
+special case of the estimate, and in the form used here it is verified
+in Lean.
+
+\introhead{The oscillation theorem}
+Let $\gE$ denote Euler's constant. For $X\ge1$ put
+\begin{equation}\label{eq:E}
+ E(X)=\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)-X\log X+(1+\gE)X .
+\end{equation}
+We have $E(X)/X=\int_1^{X}(\psi(t)-t)\,t^{-2}\,dt+1+\gE$, so $E$ is a
+smoothed form of $\psi(x)-x$. It is continuous, and the zeros of the
+zeta function enter it through the formula
+\[
+ E(X)=\log 2\pi+\sum_{\rho}\frac{X^{\rho}}{\rho(1-\rho)}
+       -\sum_{k\ge1}\frac{X^{-2k}}{2k(2k+1)}\qquad(X\ge1),
+\]
+in which $\rho$ runs over the nontrivial zeros, counted with
+multiplicity, and the series converge absolutely
+(Lemma~\ref{lem:explicit}). A zero $\rho$ thus contributes a term of
+absolute value proportional to $X^{\re\rho}$. The main result of the
+paper is the following.
+
+\begin{theorem}[RH]\label{thm:RH}
+Every nontrivial zero of the Riemann zeta function has real part
+$\tfrac12$.
+\end{theorem}
+
+The proof has an analytic part and an arithmetic part. The analytic part
+is an oscillation theorem for $E$.
+
+\begin{theorem}\label{thm:intro-excursion}
+Let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that the zeta
+function has a zero with real part greater than $\beta$. Then there is
+$Y_0$ such that for every $Y\ge Y_0$ the interval $[Y,Y^{1+\delta}]$
+contains a point $X$ with $E(X)>X^{\beta}$.
+\end{theorem}
+
+Thus an upper bound for $E$ on a sequence of intervals excludes zeros to
+the right of the critical line. Precisely, fix $\delta>0$. Then RH holds
+if and only if for every $\theta>\tfrac12$ there exist a constant
+$C_\theta$ and arbitrarily large $Y$ with
+\begin{equation}\label{eq:window}
+ E(X)\le C_\theta X^{\theta}\qquad(Y\le X\le Y^{1+\delta})
+\end{equation}
+(Corollary~\ref{cor:criterion}). No bound from below is required, the
+exponent need not be $\tfrac12$, and nothing is assumed outside the
+intervals, where the proof uses only the elementary estimate
+$|E(X)|\le C_0X^{2}$. Theorem~\ref{thm:intro-excursion} itself, and
+with it the fact that \eqref{eq:window} implies RH, can also be deduced
+from the theorem of Kaczorowski and Pintz \cite{KP}; see
+Remark~\ref{rem:KP}. The proof given here is direct and does not use
+that theorem.
+
+The proof of Theorem~\ref{thm:intro-excursion} runs as follows. The Mellin transform
+$M_E(s)=\int_1^\infty E(X)X^{-s-1}\,dX$ is meromorphic in the
+plane, and its singularities in $\re s>0$ are simple poles at the zeros
+$\rho$ of the zeta function. Put $X=e^{t}$, and let
+$\sigma>2$ be real and $N$ a large integer. The integral of $E(e^{t})$
+against $e^{-\sigma t}t^{N}/N!$ is, up to sign, the $N$th Taylor
+coefficient of $M_E$ at the real centre $\sigma$, and the same weight
+multiplied by $e^{-i\omega t}$ gives the coefficient at the complex
+centre $\sigma+i\omega$. The weight
+\[
+ \frac{e^{-\sigma t}t^{N}}{N!}\,\bigl(1+\cos(\omega t-\phi)\bigr)
+\]
+is nonnegative, and for large $N$ it is concentrated where $t$ is close
+to a fixed multiple of $N$. If $\sigma$ is large and $N$ is a suitable
+multiple of $\log Y$, almost all of its mass lies in the interval
+$[\log Y,(1+\delta)\log Y]$, and the elementary estimate bounds the
+contribution of the rest. The integral of $E(e^{t})$
+against it is a combination of the two Taylor coefficients. If a zero
+lies to the right of the line $\re s=\beta$, the centre $\sigma+i\omega$
+can be chosen so that exactly one pole is nearest to it, and nearer
+than any pole is to $\sigma$. As $N\to\infty$ the contribution of this
+pole dominates the coefficient at $\sigma+i\omega$, while the
+coefficient at $\sigma$ is exponentially smaller, and the phase $\phi$,
+chosen for each $N$, makes the contribution of the pole positive. A bound $E(X)\le X^{\beta}$ throughout $[Y,Y^{1+\delta}]$
+would make the integral too small.
+
+\introhead{The arithmetic estimate}
+For $\delta=\tfrac12$ the bound \eqref{eq:window} is supplied by the
+formal proof of Alp\"oge \cite{Alpoge,Lean}: for every
+$\theta>\tfrac12$ there are arbitrarily large $Y$ such that
+\begin{equation}\label{eq:W}
+ E(X)\le X^{\theta}\qquad\text{for all }Y\le X\le Y^{3/2}.
+\end{equation}
+This is the case of conductor one, that is, of the trivial character, of
+an estimate established in \cite{Lean}, and it is the only result of
+that work used in the proof of Theorem~\ref{thm:RH}. The statement in exactly the form \eqref{eq:W} is
+verified in the Lean file \texttt{PrincipalWindow.lean} which
+accompanies this paper; the file compiles against revision
+\texttt{8f558a884} of \cite{Lean} with Lean~4.33.1. If a zero $\rho$ had
+real part greater than $\tfrac12$, we could choose $\theta$ and $\beta$
+with $\tfrac12<\theta<\beta<\re\rho$, and
+Theorem~\ref{thm:intro-excursion} would give a point with
+$E(X)>X^{\beta}\ge X^{\theta}$ in every interval $[Y,Y^{3/2}]$ with $Y$
+sufficiently large, contrary to \eqref{eq:W}. Hence no zero lies to the right
+of the critical line, and the symmetry of the nontrivial zeros under
+$\rho\mapsto1-\rho$ gives Theorem~\ref{thm:RH}. See
+Corollary~\ref{cor:criterion} and Section~\ref{sec:proof}. The results
+of Sections~\ref{sec:prelim}--\ref{sec:nodes} do not depend on
+\eqref{eq:W}.
+
+\introhead{Reduction to prime powers}
+Much less than \eqref{eq:W} is needed. It is enough to bound $E$ at the
+fourth powers of integers, and there the bound is an inequality for a
+weighted sum over prime powers. Let $\{v\}$ denote the fractional part of $v$ and put, for an
+integer $N\ge1$,
+\begin{equation}\label{eq:Phi}
+ \Phi(N)=\sum_{n\le N}\Lambda(n)\bigl(1-\{N/n\}\bigr).
+\end{equation}
+The identity $\log N!=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$ gives
+$E(N)=\gE N-\Phi(N)+s_N$ with $1\le s_N\le1+\log N$
+(Lemma~\ref{lem:ramp-integer}), so that at an integer a bound for $E$
+from above is a bound for $\Phi$ from below. Between two points $E$
+cannot exceed its values at these points by much, because the sum in
+\eqref{eq:E} is a convex function of $X$ (Lemma~\ref{lem:interp}).
+Applied between consecutive fourth powers, these two facts and
+Theorem~\ref{thm:intro-excursion} give one half of the following
+theorem; the other half follows from the explicit formula
+(Lemma~\ref{lem:explicit}).
+
+\begin{theorem}\label{thm:intro-nodes}
+RH holds if and only if for every $\eta>0$ there are $C_\eta>0$ and
+arbitrarily large integers $M$ such that
+\begin{equation}\label{eq:intro-nodes}
+ \Phi(m^{4})\ge\gE\,m^{4}-C_\eta\,m^{2+4\eta}
+ \qquad\text{for all integers }M\le m\le\lceil M^{5/4}\rceil .
+\end{equation}
+\end{theorem}
+
+The condition follows from \eqref{eq:W}
+(Proposition~\ref{prop:W-to-nodes}); this implication, with $C_\eta=1$,
+is verified in the Lean file \texttt{FourthPower.lean} which accompanies
+this paper and imports only Mathlib. Thus Theorem~\ref{thm:RH} already
+follows from \eqref{eq:W} at the fourth powers $m^{4}$. Section~\ref{sec:nodes} contains three
+refinements. First, the inequality \eqref{eq:intro-nodes} may fail for
+some $m$. Write $[v]_+=\max(v,0)$. Then RH holds if and only if for
+every $\varepsilon>0$ there are arbitrarily large $M$ for which the sum of
+$[\gE m^{4}-\Phi(m^{4})]_+/m^{3}$ over $M\le m\le\lceil M^{5/4}\rceil$
+is at most $M^{\varepsilon}$ (Theorem~\ref{thm:nodes-avg}). Moreover, for
+fixed $\kappa>0$, a bound with a power saving for the number of $m$ in this
+range with $\gE m^{4}-\Phi(m^{4})>m^{2+\kappa}$ shows that every zero has
+real part at most $\tfrac12+\tfrac\kappa4$ (Corollary~\ref{cor:density}).
+Secondly, with $\vartheta(t)=\sum_{p\le t}\log p$, the condition of
+Theorem~\ref{thm:intro-nodes} is equivalent to the bounds
+$\int_{m^{4}}^{\infty}(t-\vartheta(t))\,t^{-2}\,dt\le C_\eta\,m^{-2+4\eta}$
+for the same $m$ (Corollary~\ref{cor:psi-form}). Thirdly, only the
+primes in $(m^{2},m^{4}]$ matter: up to an error $O(m^{2})$, the
+quantity $\gE m^{4}-\Phi(m^{4})$ is the integral of $1-\{m^{4}/u\}$ over
+$m^{2}\le u\le m^{4}$ minus the sum of $(\log p)(1-\{m^{4}/p\})$ over
+the primes $m^{2}<p\le m^{4}$ (Corollary~\ref{cor:large-primes}).
+
+\introhead{Consequences}
+Given RH, the explicit formula yields sharp bounds. In
+Section~\ref{sec:consequences} we prove that
+\[
+ |E(X)-\log 2\pi|\le\bigl(2+\gE-\log4\pi\bigr)\sqrt X+\tfrac14X^{-2}
+ \qquad(X\ge2),
+\]
+that the constant $2+\gE-\log 4\pi=0.0461\ldots$ cannot be replaced by a
+smaller one, and that an explicit weighted sum of $\log p$ over the
+primes in $(x,2x]$ equals
+$(1-\tfrac1{\sqrt2})(\log2)\,x+O(\sqrt x)$.
+
+\introhead{The proof of the estimate}
+Sections~\ref{k:sec:overview}--\ref{k:sec:construction} give an account
+of the proof of \eqref{eq:W} for the trivial character, the only case
+used here. Its principle is Chebyshev's: a nonzero object divisible by
+many prime powers must be large. The object is a map between hermitian
+lattices built from a chain of about $\sqrt x$ theta lifts \cite[p.~4,
+item~8]{Alpoge}, its divisibility comes from the primes inert in an
+imaginary quadratic field, and divisibility and size are compared
+through the slope inequality of Bost \cite{Bost}. The prime powers enter through an
+\emph{asking sum}, and Fourier analysis on a finite abelian group
+expresses the excess of this sum over its expected value exactly through
+$E$ and its twists by Dirichlet characters
+(Proposition~\ref{k:prop:balance}). Weights adapted to the group then
+isolate $E(x)$, up to a signed combination of three twists
+(Theorem~\ref{k:thm:onehost}), and \eqref{eq:W} follows
+from the existence of such groups and weights at every point of
+arbitrarily late intervals $[Y,Y^{3/2}]$, Statement~K
+(Theorem~\ref{k:thm:KtoW}). This reduction is proved in full, as is the
+bound for the gap which Statement~K requires, derived from inequalities
+between slopes, heights and sizes of lattices (Section~\ref{k:sec:gap}).
+These inequalities are provided by the formal proof in the form of
+Statement~K$_2$ (Section~\ref{k:sec:K2}), whose proof is sketched, with
+the two arithmetic propositions on which it rests stated exactly and two
+of its steps proved.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Classical facts}
+We use the following standard properties of the zeta function, with
+references to Titchmarsh \cite{T}. The function $\zeta$ is regular in
+the plane except for a simple pole at $s=1$ \cite[Theorem~2.1]{T}, and
+\begin{equation}\label{eq:laurent}
+ \zeta(s)=\frac1{s-1}+\gE+O(|s-1|)\qquad(s\to1)
+\end{equation}
+\cite[(2.1.16)]{T}. For $\re s>1$ it is given by the Euler product, so
+it has no zeros there, and
+$-\zeta'(s)/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}$
+\cite[(1.1.2), (1.1.8)]{T}. Its zeros in $\re s<0$ are simple zeros at
+$-2,-4,\ldots$. The remaining zeros, the \emph{nontrivial zeros}, lie in
+the strip $0\le\re s\le1$; there are infinitely many of them, and the
+set of nontrivial zeros, with multiplicities, is invariant under complex
+conjugation and, by the functional equation, under $\rho\mapsto1-\rho$
+\cite[Section~2.12]{T}. None of them lies on the line $\re s=1$
+\cite[Sections~3.1--3.2]{T}. Throughout, sums over $\rho$ run over the
+nontrivial zeros counted with multiplicity. We have
+$\sum_\rho|\rho|^{-2}<\infty$ \cite[Section~2.12]{T}, and
+\begin{equation}\label{eq:hadamard}
+ \frac{\zeta'(s)}{\zeta(s)}=\log2\pi-1-\frac{\gE}2-\frac1{s-1}
+   -\frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac s2+1\Bigr)
+   +\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr)
+\end{equation}
+\cite[(2.12.7), (2.12.8)]{T}, where the series converges absolutely for
+every $s$ that is not a zero. We write
+\[
+ B=\sup_\rho\re\rho .
+\]
+By the symmetry $\rho\mapsto1-\rho$ we have $\tfrac12\le B\le1$, and RH is
+the statement $B=\tfrac12$.
+
+\begin{lemma}\label{lem:no-real}
+The zeta function has no zero on the real interval $(0,1)$.
+\end{lemma}
+\begin{proof}
+For $\re s>1$ we have
+$(1-2^{1-s})\zeta(s)=\sum_{k\ge1}\bigl((2k-1)^{-s}-(2k)^{-s}\bigr)$. The
+$k$th term equals $s\int_{2k-1}^{2k}x^{-s-1}\,dx$, which is
+$O(|s|\,k^{-\re s-1})$, so the series converges locally uniformly in
+$\re s>0$ and the identity persists there. For real $0<s<1$ every term
+is positive and $1-2^{1-s}<0$. Hence $\zeta(s)<0$.
+\end{proof}
+
+We also use the series
+\begin{equation}\label{eq:digamma}
+ \frac{\Gamma'}{\Gamma}(z+1)=-\gE+\sum_{k\ge1}\Bigl(\frac1k-\frac1{k+z}\Bigr),
+\end{equation}
+which follows by logarithmic differentiation from the product
+$1/\Gamma(z)=z\,e^{\gE z}\prod_{k\ge1}(1+z/k)e^{-z/k}$
+\cite[Section~12.1]{WW} and the relation $\Gamma(z+1)=z\,\Gamma(z)$, and
+Chebyshev's bound in the following form.
+
+\begin{lemma}\label{lem:cheb}
+For $u\ge1$ we have $\vartheta(u)\le3u$ and
+$0\le\psi(u)-\vartheta(u)\le c_1\sqrt u$, with an absolute constant
+$c_1$.
+\end{lemma}
+\begin{proof}
+For an integer $v\ge1$ every prime in $(v,2v]$ divides
+$\binom{2v}{v}\le4^{v}$, so $\vartheta(2v)-\vartheta(v)\le2v\log2$.
+Summing over $v=1,2,4,\ldots,2^{k-1}$ gives
+$\vartheta(2^{k})\le2^{k+1}\log2$. If $2^{k-1}\le u<2^{k}$ then
+$\vartheta(u)\le2^{k+1}\log2\le4u\log2<3u$. Next
+$\psi(u)-\vartheta(u)=\sum_{j\ge2}\vartheta(u^{1/j})$, and the terms with
+$u^{1/j}<2$ vanish, so there are at most $\log u/\log2$ nonzero terms
+and the sum is at most $3\sqrt u+3u^{1/3}\log u/\log2$.
+\end{proof}
+
+\subsection{The Mellin transform of \texorpdfstring{$E$}{E}}
+For $n\le X$ we have $0\le X/n-1\le X/n$ and
+$\Lambda(n)\le\log n\le\log X$, so
+\[
+ 0\le\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)
+   \le X\log X\sum_{n\le X}\frac1n\le X\log X\,(1+\log X).
+\]
+Hence there is an absolute constant $C_0$ with
+\begin{equation}\label{eq:trivial}
+ |E(X)|\le2X(1+\log X)^{2}\le C_0X^{2}\qquad(X\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:mellin}
+For $\re s>1$ put $M_E(s)=\int_1^\infty E(X)X^{-s-1}\,dX$; the
+integral converges absolutely by \eqref{eq:trivial}. Then
+\begin{equation}\label{eq:mellin}
+ s(s-1)\,M_E(s)=-\frac{\zeta'}{\zeta}(s)-\frac{s}{s-1}+(1+\gE)s .
+\end{equation}
+Consequently $M_E$ extends to a meromorphic function in the plane. In
+the half-plane $\re s>0$ its only singularities are simple poles at the
+zeros of $\zeta$; at a zero $\rho$ of multiplicity $m$ the residue is
+$m/(\rho(1-\rho))\ne0$. None of these poles is real, and all of them have
+real part at most $1$.
+\end{lemma}
+\begin{proof}
+Let $\re s>1$. For $n\ge1$,
+\[
+ \int_n^\infty\Bigl(\frac Xn-1\Bigr)X^{-s-1}\,dX
+   =n^{-s}\Bigl(\frac1{s-1}-\frac1s\Bigr)=\frac{n^{-s}}{s(s-1)} .
+\]
+The terms $\Lambda(n)(X/n-1)$ are nonnegative and
+$\sum_n\Lambda(n)n^{-\re s}<\infty$, so the sum over $n$ may be
+integrated term by term, and it contributes
+$-\zeta'(s)/\bigl(\zeta(s)s(s-1)\bigr)$. Also
+$\int_1^\infty X\log X\cdot X^{-s-1}\,dX=(s-1)^{-2}$ and
+$\int_1^\infty X\cdot X^{-s-1}\,dX=(s-1)^{-1}$. Multiplying by $s(s-1)$
+gives \eqref{eq:mellin}.
+
+The right side of \eqref{eq:mellin} is meromorphic in the plane, with
+simple poles at the zeros of $\zeta$ and possibly at $s=1$. By
+\eqref{eq:laurent}, $-\zeta'(s)/\zeta(s)=(s-1)^{-1}-\gE+O(|s-1|)$, so
+near $s=1$ the right side equals
+\[
+ \frac1{s-1}-\gE-1-\frac1{s-1}+(1+\gE)+O(|s-1|)=O(|s-1|).
+\]
+Thus the right side vanishes at $s=1$ and $M_E$ is regular there. Let
+$\re s>0$ and $s\ne1$. Then $s(s-1)\ne0$, so $M_E$ is regular at $s$
+unless $s$ is a zero of $\zeta$. At a zero $\rho$ of multiplicity $m$ in
+this half-plane the function $-\zeta'/\zeta$ has a simple pole with
+residue $-m$, so $M_E$ has a simple pole with residue
+$-m/(\rho(\rho-1))$. The zeros have real part at most $1$. None is real:
+there is no zero on $(0,1)$ by Lemma~\ref{lem:no-real}, the point $1$ is
+a pole of $\zeta$, and there is no zero with real part greater than $1$.
+\end{proof}
+
+With $X=e^{t}$ the definition reads
+\begin{equation}\label{eq:laplace}
+ M_E(s)=\int_0^\infty E(e^{t})\,e^{-st}\,dt ,
+\end{equation}
+and by \eqref{eq:trivial} this integral converges absolutely for
+$\re s>1$.
+
+\subsection{The explicit formula}
+\begin{lemma}[Explicit formula]\label{lem:explicit}
+For every $X\ge1$,
+\begin{equation}\label{eq:explicit}
+ E(X)=\log 2\pi+\sum_{\rho}\frac{X^{\rho}}{\rho(1-\rho)}
+       -\sum_{k\ge1}\frac{X^{-2k}}{2k(2k+1)} ,
+\end{equation}
+where $\sum_\rho|\rho(1-\rho)|^{-1}<\infty$. Moreover
+\begin{equation}\label{eq:sum-rho}
+ \sum_\rho\frac1{\rho(1-\rho)}=2+\gE-\log4\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $1-\rho$ runs over the nontrivial zeros when $\rho$ does, the
+Cauchy--Schwarz inequality gives
+$\sum_\rho|\rho(1-\rho)|^{-1}\le\sum_\rho|\rho|^{-2}<\infty$.
+
+By \eqref{eq:digamma} with $z=s/2$,
+\[
+ \frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac s2+1\Bigr)
+  =-\frac{\gE}2+\sum_{k\ge1}\Bigl(\frac1{2k}-\frac1{s+2k}\Bigr)
+  =-\frac{\gE}2+\sum_{k\ge1}\frac{s}{2k(s+2k)} .
+\]
+Insert this in \eqref{eq:hadamard} and use
+$1/(s-\rho)+1/\rho=s/(\rho(s-\rho))$:
+\[
+ -\frac{\zeta'}{\zeta}(s)=1-\log2\pi+\frac1{s-1}
+   +\sum_{k\ge1}\frac{s}{2k(s+2k)}-\sum_\rho\frac{s}{\rho(s-\rho)} .
+\]
+Since $s/(s-1)=1+1/(s-1)$, the right side of \eqref{eq:mellin} is
+\[
+ -\log2\pi+(1+\gE)s+\sum_{k\ge1}\frac{s}{2k(s+2k)}
+   -\sum_\rho\frac{s}{\rho(s-\rho)} .
+\]
+Divide by $s(s-1)$ and use the partial fractions
+\[
+ \frac{-\log2\pi+(1+\gE)s}{s(s-1)}=\frac{\log2\pi}{s}+\frac{1+\gE-\log2\pi}{s-1},
+\]
+\[
+ \frac1{(s+2k)(s-1)}=\frac1{2k+1}\Bigl(\frac1{s-1}-\frac1{s+2k}\Bigr),
+ \qquad
+ \frac{-1}{(s-\rho)(s-1)}=\frac1{1-\rho}\Bigl(\frac1{s-\rho}-\frac1{s-1}\Bigr).
+\]
+The series $\sum_k1/(2k(2k+1))$ and $\sum_\rho1/(\rho(1-\rho))$ converge
+absolutely, so the terms in $1/(s-1)$ may be collected, and
+\begin{equation}\label{eq:ME-pf}
+ M_E(s)=\frac{\log2\pi}{s}+\sum_\rho\frac1{\rho(1-\rho)}\,\frac1{s-\rho}
+   -\sum_{k\ge1}\frac1{2k(2k+1)}\,\frac1{s+2k}+\frac{c}{s-1},
+\end{equation}
+\[
+ c=1+\gE-\log2\pi+\sum_{k\ge1}\frac1{2k(2k+1)}-\sum_\rho\frac1{\rho(1-\rho)} .
+\]
+By Lemma~\ref{lem:mellin} the function $M_E$ is regular at $s=1$, and so
+are the two series in \eqref{eq:ME-pf}, because no zero equals $1$.
+Hence $c=0$. Since
+$\sum_{k\ge1}1/(2k(2k+1))=\sum_{k\ge1}\bigl(1/(2k)-1/(2k+1)\bigr)=1-\log2$,
+this is \eqref{eq:sum-rho}.
+
+Let $G(t)$ denote the right side of \eqref{eq:explicit} with
+$X=e^{t}$, $t\ge0$. Both series converge absolutely and uniformly on
+bounded sets, because $|e^{\rho t}|\le e^{t}$, so $G$ is continuous and
+$|G(t)|\le C e^{t}$. For $\re s>2$ the Laplace transform of $G$ may be
+computed term by term, and by \eqref{eq:ME-pf} with $c=0$ it equals
+$M_E(s)$. By \eqref{eq:laplace} the function $h(t)=E(e^{t})-G(t)$ therefore
+satisfies $\int_0^\infty h(t)e^{-st}\,dt=0$ for $\re s>2$. It is
+continuous, and $|h(t)|\le C'e^{2t}$ by \eqref{eq:trivial}. Put
+$\varphi(u)=u^{3}h(-\log u)$ for $0<u\le1$ and $\varphi(0)=0$. Then
+$\varphi$ is continuous on $[0,1]$, because $|\varphi(u)|\le C'u$, and
+the substitution $u=e^{-t}$ gives
+\[
+ \int_0^{1}\varphi(u)\,u^{n}\,du=\int_0^\infty h(t)\,e^{-(n+4)t}\,dt=0
+ \qquad(n=0,1,2,\ldots).
+\]
+By the Weierstrass approximation theorem there are polynomials $p_j$
+with $p_j\to\varphi$ uniformly on $[0,1]$, so
+$\int_0^{1}\varphi^{2}=\lim_j\int_0^{1}\varphi\,p_j=0$. Hence
+$\varphi=0$, that is, $E(e^{t})=G(t)$ for all $t\ge0$.
+\end{proof}
+
+\begin{corollary}\label{cor:explicit-bounds}
+There is a constant $C_1$ such that $|E(X)|\le C_1X^{B}$ for all
+$X\ge1$. In particular, if RH holds then
+$|E(X)|\le C_1\sqrt X$. Moreover $E(X)/X\to0$ as $X\to\infty$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:explicit} we have $|X^{\rho}|\le X^{B}$, the second series
+is at most $\sum_k1/(2k(2k+1))<1$, and $X^{B}\ge1$. This gives the
+bound. For the limit, divide \eqref{eq:explicit} by $X$. The terms
+which do not involve the zeros are $O(1/X)$. Each term
+$X^{\rho-1}/(\rho(1-\rho))$ tends to $0$ because $\re\rho<1$, and it is
+at most $|\rho(1-\rho)|^{-1}$ in absolute value, so the sum over $\rho$
+tends to $0$ by dominated convergence.
+\end{proof}
+
+\section{Excursions of \texorpdfstring{$E$}{E} above \texorpdfstring{$X^{\beta}$}{X\textasciicircum beta}}\label{sec:criterion}
+
+Throughout this section $\sigma>2$ is a real number, to be chosen in the proof of
+Theorem~\ref{thm:excursion}. For an integer $N\ge0$ put
+\[
+ K_N(t)=\frac{e^{-\sigma t}\,t^{N}}{N!}\qquad(t\ge0).
+\]
+For real $b<\sigma$,
+\begin{equation}\label{eq:mass}
+ \int_0^\infty e^{bt}K_N(t)\,dt=(\sigma-b)^{-N-1}.
+\end{equation}
+For a complex number $w$ with $\re w=\sigma$ put
+\[
+ D_N(w)=\int_0^\infty E(e^{t})\,e^{-wt}\,\frac{t^{N}}{N!}\,dt .
+\]
+By \eqref{eq:trivial} and \eqref{eq:mass} the integral converges
+absolutely. Differentiating \eqref{eq:laplace} $N$ times under the
+integral sign gives
+\begin{equation}\label{eq:taylor}
+ D_N(w)=\frac{(-1)^{N}}{N!}\,M_E^{(N)}(w).
+\end{equation}
+
+\begin{lemma}\label{lem:pole}
+Let $\tfrac12\le\beta<1$ and suppose that $\zeta$ has a zero with real
+part greater than $\beta$. Put $Q=\sigma-\beta$. There are a real number
+$\omega$, numbers $0<d<Q$ and $c>0$, an integer $N_0$, and for each $N$ a
+real number $\phi_N$, such that
+\[
+ J_N:=\int_0^\infty E(e^{t})\,K_N(t)\bigl(1+\cos(\omega t-\phi_N)\bigr)\,dt
+ \ \ge\ c\,d^{-N-1}\qquad(N\ge N_0).
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal P$ be the set of zeros of $\zeta$ with real part greater
+than $\beta$. It is nonempty, every bounded set contains only finitely
+many of its points, and its points have real part at most $1<\sigma$ and
+are not real (Lemma~\ref{lem:mellin}). By the same lemma every
+singularity of $M_E$ outside $\mathcal P$ has real part at most $\beta$,
+so its distance from any point of the line $\re s=\sigma$ is at
+least $Q$.
+
+Let $D_0$ be the distance from $\sigma$ to $\mathcal P$, attained at a
+point $\rho_0\in\mathcal P$. Since $\rho_0$ is not real,
+$d_1:=\sigma-\re\rho_0<|\sigma-\rho_0|=D_0$, and $d_1<Q$ because
+$\re\rho_0>\beta$. The point $\sigma+i\im\rho_0$ is at distance $d_1$
+from $\rho_0$. The function
+$y\mapsto\operatorname{dist}(\sigma+iy,\mathcal P)$ is continuous, so
+there is a bounded open interval $I$ containing $\im\rho_0$ on which it
+is less than $\min(D_0,Q)$. Only finitely many points of $\mathcal P$ lie within
+distance $Q$ of the segment $\{\sigma+iy:y\in I\}$. For two distinct
+such points $\rho=b+i\tau$ and $\rho'=b'+i\tau'$, the equation
+$|\sigma+iy-\rho|=|\sigma+iy-\rho'|$ reads
+\[
+ 2(\tau'-\tau)\,y=(\sigma-b')^{2}-(\sigma-b)^{2}+\tau'^{2}-\tau^{2}.
+\]
+If $\tau\ne\tau'$ it has one solution $y$. If $\tau=\tau'$ then $b\ne b'$, and
+since $b,b'<\sigma$ the right side is not zero, so there is no solution.
+Thus only finitely many $y\in I$ are equidistant from two of these
+points. For every $y\in I$ the points of $\mathcal P$ nearest to
+$\sigma+iy$ are among them, since their distance is less than $Q$. Hence
+we can choose $y_0\in I$ such that exactly one point
+$\rho_1\in\mathcal P$ is nearest to $z:=\sigma+iy_0$. Put
+$d=|z-\rho_1|$; then $0<d<\min(D_0,Q)$. Every singularity of $M_E$ other
+than $\rho_1$ has distance greater than $d$ from $z$, and only finitely
+many have distance less than $Q$, so there is $R_1>d$ such that
+\[
+ g(s)=M_E(s)-\frac{a}{s-\rho_1}
+\]
+is holomorphic in the disc $|s-z|<R_1$, where $a\ne0$ is the residue of
+$M_E$ at $\rho_1$. Also $M_E$ is holomorphic in the disc
+$|s-\sigma|<\min(D_0,Q)$. Fix $R$ with $d<R<\min(R_1,D_0,Q)$.
+
+By Cauchy's inequalities there is a constant $C$ with
+$|g^{(N)}(z)|/N!\le CR^{-N}$ and $|M_E^{(N)}(\sigma)|/N!\le CR^{-N}$ for
+all $N$. Since the $N$th derivative of $a/(s-\rho_1)$ at $z$ is
+$(-1)^{N}N!\,a/(z-\rho_1)^{N+1}$, the identity \eqref{eq:taylor} gives
+\[
+ D_N(z)=\frac{a}{(z-\rho_1)^{N+1}}+r_N,\qquad
+ |r_N|\le CR^{-N},\qquad |D_N(\sigma)|\le CR^{-N}.
+\]
+Put $\omega=y_0$ and choose $\phi_N$ real with
+$e^{i\phi_N}a/(z-\rho_1)^{N+1}=|a|\,d^{-N-1}$. Since $E$ and $K_N$ are
+real and $e^{-zt}=e^{-\sigma t}e^{-i\omega t}$,
+\[
+ \re\bigl(e^{i\phi_N}D_N(z)\bigr)
+   =\int_0^\infty E(e^{t})K_N(t)\cos(\omega t-\phi_N)\,dt ,
+\]
+and therefore
+\[
+ J_N=D_N(\sigma)+\re\bigl(e^{i\phi_N}D_N(z)\bigr)
+    \ge|a|\,d^{-N-1}-2CR^{-N}.
+\]
+Because $R>d$, the right side is at least $\tfrac12|a|\,d^{-N-1}$ for all
+large $N$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $0<\delta\le1$ and $\tfrac12\le\beta\le1$, and suppose that
+$Q=\sigma-\beta$ satisfies $(2-\beta)/Q\le\delta^{2}/512$. Let $T\ge1$
+and $N=\lfloor(1+\delta/2)QT\rfloor$. Then
+\[
+ \int_{[0,\infty)\setminus[T,(1+\delta)T]}e^{2t}K_N(t)\,dt
+   \le4\,Q^{-N-1}e^{-\delta^{2}QT/32}.
+\]
+\end{lemma}
+\begin{proof}
+Put $a=(2-\beta)/Q$, $c=\delta/8$, $v=cQ$ and $\lambda=1+\delta/2$, so
+that $\sigma-2=Q(1-a)$, $0<a\le c$, $\lambda\le\tfrac32$ and
+$\lambda QT\le N+1\le\lambda QT+1$. On $[0,T]$ we have
+$1\le e^{v(T-t)}$, and on $[(1+\delta)T,\infty)$ we have
+$1\le e^{v(t-(1+\delta)T)}$. By \eqref{eq:mass} the integral in question
+is at most
+\[
+ e^{vT}\bigl(Q(1-a+c)\bigr)^{-N-1}
+   +e^{-(1+\delta)vT}\bigl(Q(1-a-c)\bigr)^{-N-1}.
+\]
+For the first term, $\log(1+y)\ge y-y^{2}/2$ with $y=c-a\in[0,c]$ gives
+\[
+ cQT-(N+1)\log(1+c-a)\le QT\bigl(c-\lambda(c-a)+\tfrac12\lambda c^{2}\bigr)
+   =QT\bigl(-\tfrac{\delta^{2}}{16}+\lambda\bigl(a+\tfrac{\delta^{2}}{128}\bigr)\bigr),
+\]
+and $\lambda(a+\delta^{2}/128)\le\tfrac32\cdot\tfrac{5\delta^{2}}{512}
+<\tfrac{\delta^{2}}{32}$. For the second term put $b=a+c$, so that
+$b\le65\delta/512<\tfrac12$. Since $-\log(1-b)\le b+b^{2}$ for
+$0\le b\le\tfrac12$ and $b+b^{2}\le1$,
+\[
+ -(1+\delta)cQT-(N+1)\log(1-b)
+   \le1+QT\bigl(-(1+\delta)c+\lambda(b+b^{2})\bigr)
+   =1+QT\bigl(-\tfrac{\delta^{2}}{16}+\lambda(a+b^{2})\bigr),
+\]
+and
+$\lambda(a+b^{2})\le\tfrac32\bigl(\tfrac1{512}+\tfrac{65^{2}}{512^{2}}\bigr)\delta^{2}
+<\tfrac{\delta^{2}}{32}$. So the two terms are at most
+$Q^{-N-1}e^{-\delta^{2}QT/32}$ and $e\,Q^{-N-1}e^{-\delta^{2}QT/32}$.
+\end{proof}
+
+\begin{theorem}\label{thm:excursion}
+Let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that $\zeta$ has a
+zero with real part greater than $\beta$. Then there is $T_0$ such that
+for every $T\ge T_0$ there is $t\in[T,(1+\delta)T]$ with
+$E(e^{t})>e^{\beta t}$.
+\end{theorem}
+\begin{proof}
+We may assume $\delta\le1$. Choose $\sigma>2$ so large that
+$Q=\sigma-\beta$ satisfies $(2-\beta)/Q\le\delta^{2}/512$, and let
+$\omega$, $d$, $c$, $N_0$ and $\phi_N$ be as in Lemma~\ref{lem:pole}.
+Let $T\ge1$, put $N=\lfloor(1+\delta/2)QT\rfloor$, and suppose that
+$E(e^{t})\le e^{\beta t}$ for all $t\in[T,(1+\delta)T]$. The factor
+$1+\cos(\omega t-\phi_N)$ lies between $0$ and $2$. On the interval
+$[T,(1+\delta)T]$ the integrand of $J_N$ is therefore at most
+$2e^{\beta t}K_N(t)$, and by \eqref{eq:mass} this part of $J_N$ is at
+most $2Q^{-N-1}$. Outside the interval the integrand is at most
+$2C_0e^{2t}K_N(t)$ in absolute value by \eqref{eq:trivial}, and by
+Lemma~\ref{lem:local} this part is at most $8C_0Q^{-N-1}$. Hence
+$J_N\le(2+8C_0)\,Q^{-N-1}$. If $N\ge N_0$, Lemma~\ref{lem:pole} gives
+\[
+ c\,(Q/d)^{N+1}\le2+8C_0 .
+\]
+Since $Q>d$ and $N\to\infty$ as $T\to\infty$, this fails for all large
+$T$.
+\end{proof}
+
+Theorem~\ref{thm:intro-excursion} is Theorem~\ref{thm:excursion} with
+$Y=e^{T}$.
+
+\begin{corollary}[Criterion]\label{cor:criterion}
+Fix $\delta>0$. RH holds if and only if for every
+$\theta>\tfrac12$ there are $C_\theta$ and arbitrarily large $Y$ such
+that $E(X)\le C_\theta X^{\theta}$ for all $Y\le X\le Y^{1+\delta}$.
+\end{corollary}
+\begin{proof}
+Suppose the condition holds and some nontrivial zero $\rho$ has real
+part greater than $\tfrac12$. Choose $\theta$ and $\beta$ with
+$\tfrac12<\theta<\beta<\re\rho$; then $\beta<1$. For the numbers $Y$ given by the
+condition and $T=\log Y$ we have
+$E(e^{t})\le C_\theta e^{\theta t}\le e^{\beta t}$ on $[T,(1+\delta)T]$
+as soon as $e^{(\beta-\theta)T}\ge C_\theta$. This contradicts
+Theorem~\ref{thm:excursion} when $Y$ is large. Hence no nontrivial zero
+has real part greater than $\tfrac12$, and by the symmetry
+$\rho\mapsto1-\rho$ of the nontrivial zeros none has real part less
+than $\tfrac12$.
+Conversely, if RH holds then $E(X)\le C_1\sqrt X$
+for all $X\ge1$ by Corollary~\ref{cor:explicit-bounds}.
+\end{proof}
+
+Together with the explicit formula, Theorem~\ref{thm:excursion} gives
+the following formula for $B$. Recall that $[v]_+=\max(v,0)$.
+
+\begin{corollary}\label{cor:limit}
+For every fixed $\delta>0$,
+\[
+ \lim_{T\to\infty}\ \max_{T\le t\le(1+\delta)T}
+   \frac1t\log\bigl(1+e^{-t/2}[E(e^{t})]_+\bigr)=B-\tfrac12 .
+\]
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{cor:explicit-bounds} the quantity under the maximum is
+at most $t^{-1}\log\bigl(1+C_1e^{(B-1/2)t}\bigr)$, which tends to
+$B-\tfrac12$. It is nonnegative, which settles the case $B=\tfrac12$. If
+$B>\tfrac12$ and $\tfrac12\le\beta<B$, Theorem~\ref{thm:excursion} gives,
+for all large $T$, a point $t$ of the interval at which the quantity is
+at least $t^{-1}\log\bigl(1+e^{(\beta-1/2)t}\bigr)\ge\beta-\tfrac12$.
+\end{proof}
+
+\begin{remark}\label{rem:KP}
+The theorem of Kaczorowski and Pintz \cite[pp.~441--442]{KP} applies in
+particular to a real function $f$ on $(0,\infty)$ whose Mellin transform
+$F(s)=\int_0^\infty f(x)x^{-s-1}\,dx$ converges absolutely in some
+half-plane and continues to a meromorphic function in a half-plane
+$\re s>\Theta-c_0$, $c_0>0$, which is regular for $\re s>\Theta$ but in
+no larger half-plane and whose poles in $\re s>\Theta-c_0$ are nonreal;
+their hypotheses allow more general singularities. It asserts that for
+every $\varepsilon>0$ and every $Y>Y_0(\varepsilon)$ the interval
+$[Y^{1-\varepsilon},Y]$ contains a change of sign of $f$, combined with
+an oscillation of size $x^{\Theta-\varepsilon}$. Suppose $B>\tfrac12$,
+and let $f=E$ on $[1,\infty)$ and $f=0$ on $(0,1)$, so that $F=M_E$. By
+Lemma~\ref{lem:mellin} the hypotheses hold with $\Theta=B$ and
+$c_0=B-\tfrac12$. Their theorem therefore gives a point $X$ with
+$E(X)\ge X^{B-\varepsilon}$ in every interval $[Y^{1-\varepsilon},Y]$
+with $Y$ sufficiently large. Since $[Y^{(1+\delta)(1-\varepsilon)},Y^{1+\delta}]$
+is contained in $[Y,Y^{1+\delta}]$ when
+$\varepsilon\le\delta/(1+\delta)$, this gives another proof of
+Theorem~\ref{thm:intro-excursion}: if a zero has real part greater than
+$\beta$, then $B>\beta$, and for $0<\varepsilon\le\delta/(1+\delta)$ with
+$B-\varepsilon>\beta$ every interval $[Y,Y^{1+\delta}]$ with $Y$ large
+contains a point $X$ with $E(X)\ge X^{B-\varepsilon}>X^{\beta}$. In
+particular the condition of Corollary~\ref{cor:criterion} implies RH: if the
+condition holds and $B>\tfrac12$, take $0<\varepsilon\le\delta/(1+\delta)$
+and $\theta$ with $\tfrac12<\theta<B-\varepsilon$; then for all large $Y$
+some $X\in[Y,Y^{1+\delta}]$ has $E(X)\ge X^{B-\varepsilon}>C_\theta X^{\theta}$,
+contrary to the condition.
+\end{remark}
+
+\section{Reduction to an inequality for prime powers}\label{sec:nodes}
+
+Recall the sum $\Phi(N)$ defined in \eqref{eq:Phi}. Its terms are
+$\Lambda(n)$ times weights in $(0,1]$.
+
+\begin{lemma}\label{lem:ramp-integer}
+For every integer $N\ge1$,
+\[
+ E(N)=\gE N-\Phi(N)+s_N,\qquad s_N=\log N!-N\log N+N,\qquad
+ 1\le s_N\le1+\log N .
+\]
+\end{lemma}
+\begin{proof}
+The exponent of a prime $p$ in $N!$ is $\sum_{i\ge1}\lfloor N/p^{i}\rfloor$,
+so $\log N!=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$. Since
+$N/n-1=\lfloor N/n\rfloor-(1-\{N/n\})$,
+\[
+ \sum_{n\le N}\Lambda(n)\Bigl(\frac Nn-1\Bigr)=\log N!-\Phi(N),
+\]
+and \eqref{eq:E} gives the identity. Because the logarithm is increasing
+and $\int_1^{N}\log t\,dt=N\log N-N+1$,
+\[
+ \log N!-\log N=\sum_{k=1}^{N-1}\log k\le\int_1^{N}\log t\,dt
+   \le\sum_{k=2}^{N}\log k=\log N! ,
+\]
+which is $1\le s_N\le1+\log N$.
+\end{proof}
+
+\begin{lemma}\label{lem:interp}
+Let $1\le u<v$. For every $x\in[u,v]$,
+\[
+ E(x)\le\max\bigl(E(u),E(v)\bigr)+\frac{(v-u)^{2}}{8u}.
+\]
+\end{lemma}
+\begin{proof}
+For $x\ge1$ write $E(x)=S(x)-h(x)$ with
+$S(x)=\sum_{n\ge1}\Lambda(n)\max(x/n-1,0)$ and
+$h(x)=x\log x-(1+\gE)x$. The function $S$ is a sum of convex functions
+with nonnegative coefficients, finitely many of which are nonzero on
+$[u,v]$, so it is convex. For a function $f$ on $[u,v]$ let $Lf$ be the
+affine function that agrees with $f$ at $u$ and at $v$. Then $S\le LS$
+on $[u,v]$. Since $h''(x)=1/x$, for each $x\in[u,v]$ there is
+$\xi\in[u,v]$ with
+\[
+ (Lh-h)(x)=\tfrac12h''(\xi)(x-u)(v-x)\le\frac{(v-u)^{2}}{8u}.
+\]
+Hence $E=S-h\le LS-h=LE+(Lh-h)$, and $LE\le\max(E(u),E(v))$ on $[u,v]$.
+\end{proof}
+
+The next theorem is Theorem~\ref{thm:intro-nodes}.
+
+\begin{theorem}\label{thm:nodes}
+RH holds if and only if for every $\eta>0$ there are $C_\eta>0$ and
+arbitrarily large integers $M$ such that
+\begin{equation}\label{eq:nodes}
+ \Phi(m^{4})\ge\gE\,m^{4}-C_\eta\,m^{2+4\eta}
+ \qquad\text{for all integers }M\le m\le\lceil M^{5/4}\rceil .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose that the condition holds. Let $0<\eta\le\tfrac12$, let
+$M\ge2$ be as in the condition, and put
+$K=\lceil M^{5/4}\rceil$. By Lemma~\ref{lem:ramp-integer},
+\[
+ E(m^{4})\le C_\eta\,m^{2+4\eta}+1+4\log m\qquad(M\le m\le K).
+\]
+Let $M\le m<K$ and $x\in[m^{4},(m+1)^{4}]$, and apply
+Lemma~\ref{lem:interp} with $u=m^{4}$ and $v=(m+1)^{4}$. We have
+$v-u\le15m^{3}$, so $(v-u)^{2}/(8u)\le\tfrac{225}8m^{2}$, and
+$m+1\le2m\le2x^{1/4}$. Therefore
+\[
+ E(x)\le C_\eta\,(2x^{1/4})^{2+4\eta}+1+4\log(2x^{1/4})+\tfrac{225}8\sqrt x
+     \le C'_\eta\,x^{1/2+\eta},
+\]
+where $C'_\eta$ depends only on $\eta$ and $C_\eta$. The intervals
+$[m^{4},(m+1)^{4}]$ with $M\le m<K$ cover $[M^{4},M^{5}]$. Thus, with
+$Y=M^{4}$, we have $E(x)\le C'_\eta x^{1/2+\eta}$ on $[Y,Y^{5/4}]$, and
+$Y$ is arbitrarily large. This is the condition of
+Corollary~\ref{cor:criterion} with $\delta=\tfrac14$ and
+$\theta=\tfrac12+\eta$; for $\theta>1$ the condition follows from the
+case $\theta=1$. Hence RH holds.
+
+Conversely, if RH holds, Lemma~\ref{lem:ramp-integer} and
+Corollary~\ref{cor:explicit-bounds} give
+$\Phi(N)\ge\gE N-E(N)\ge\gE N-C_1\sqrt N$ for every integer $N\ge1$, so
+\eqref{eq:nodes} holds for every $m\ge1$ and every $\eta>0$, with
+$C_\eta=C_1$.
+\end{proof}
+
+\subsection{Exceptional values of \texorpdfstring{$m$}{m}}
+The next results allow exceptions to \eqref{eq:nodes} within the
+range. Put
+\[
+ a_m=\frac{\bigl[\gE m^{4}-\Phi(m^{4})\bigr]_+}{m^{3}}\qquad(m\ge1).
+\]
+By Lemma~\ref{lem:ramp-integer} and
+Corollary~\ref{cor:explicit-bounds},
+\begin{equation}\label{eq:am-upper}
+ a_m\le\frac{[E(m^{4})]_+}{m^{3}}\le C_1\,m^{4B-3}.
+\end{equation}
+
+\begin{proposition}\label{prop:nodes-lower}
+Suppose $B>\tfrac12$, and let $\tfrac12<\beta<B$ and $0<\delta\le1$.
+For every sufficiently large integer $M$,
+\[
+ \sum_{M\le m\le\lceil M^{1+\delta}\rceil}a_m\ \ge\ M^{4\beta-2}.
+\]
+\end{proposition}
+\begin{proof}
+Choose $\sigma>2$ so that $Q=\sigma-\beta$ satisfies
+$(2-\beta)/Q\le\delta^{2}/512$, and let $\omega$, $d$, $c$, $N_0$ and
+$\phi_N$ be as in Lemma~\ref{lem:pole}. Let $M\ge2$ be an integer, and
+put $K=\lceil M^{1+\delta}\rceil$, $T=4\log M$ and
+$N=\lfloor(1+\delta/2)QT\rfloor$. Since $0\le1+\cos\le2$, the bound
+\eqref{eq:trivial} and Lemma~\ref{lem:local} give
+\begin{equation}\label{eq:JN-upper}
+ J_N\le2\int_{T}^{(1+\delta)T}[E(e^{t})]_+\,K_N(t)\,dt+8C_0\,Q^{-N-1}.
+\end{equation}
+The intervals $[m^{4},(m+1)^{4}]$ with $M\le m<K$ cover
+$[M^{4},M^{4(1+\delta)}]$. By Lemma~\ref{lem:ramp-integer}, for $n\ge2$,
+\[
+ [E(n^{4})]_+\le a_nn^{3}+1+4\log n\le a_nn^{3}+n^{2}.
+\]
+Let $M\le m<K$ and $x\in[m^{4},(m+1)^{4}]$. By Lemma~\ref{lem:interp},
+as in the proof of Theorem~\ref{thm:nodes}, and since
+$(m+1)^{3}\le8m^{3}$ and $(m+1)^{2}\le4m^{2}$,
+\[
+ [E(x)]_+\le[E(m^{4})]_++[E((m+1)^{4})]_++\tfrac{225}8m^{2}
+   \le(a_m+8a_{m+1})\,m^{3}+34\,m^{2}.
+\]
+The corresponding values of $t=\log x$ fill the interval
+$I_m=[4\log m,4\log(m+1)]$, whose length is at most $4/m$. For
+$t\in I_m$ we have $m^{4\beta}\le e^{\beta t}$, hence
+\[
+ m^{4\beta}K_N(t)\le e^{-Qt}\frac{t^{N}}{N!}
+   \le\Bigl(\frac N{eQ}\Bigr)^{N}\frac1{N!}\le Q^{-N},
+\]
+because $e^{-Qt}t^{N}$ is largest at $t=N/Q$ and $N!\ge(N/e)^{N}$. Since
+$m\ge M$ and $4\beta>2$, it follows that
+\[
+ \int_{I_m}(a_m+8a_{m+1})\,m^{3}K_N(t)\,dt
+   \le4(a_m+8a_{m+1})\,m^{2-4\beta}Q^{-N}
+   \le4(a_m+8a_{m+1})\,M^{2-4\beta}Q^{-N}.
+\]
+For $t\in I_m$ we also have $m^{2}\le e^{t/2}\le M^{2-4\beta}e^{\beta t}$,
+because $t\ge T=4\log M$ and $\beta>\tfrac12$. Summing over $m$ and
+using \eqref{eq:mass},
+\[
+ \int_{T}^{(1+\delta)T}[E(e^{t})]_+\,K_N(t)\,dt
+  \le M^{2-4\beta}Q^{-N-1}\Bigl(36\,Q\sum_{M\le m\le K}a_m+34\Bigr).
+\]
+With \eqref{eq:JN-upper} and Lemma~\ref{lem:pole}, for $N\ge N_0$,
+\[
+ c\,d^{-N-1}\le J_N\le Q^{-N-1}\Bigl(M^{2-4\beta}
+   \Bigl(72\,Q\sum_{M\le m\le K}a_m+68\Bigr)+8C_0\Bigr),
+\]
+that is,
+\[
+ 72\,Q\sum_{M\le m\le K}a_m\ \ge\ M^{4\beta-2}\bigl(c\,(Q/d)^{N+1}-8C_0\bigr)-68 .
+\]
+Since $Q>d$ and $N\to\infty$ as $M\to\infty$, the right side exceeds
+$72\,Q\,M^{4\beta-2}$ for all large $M$.
+\end{proof}
+
+\begin{theorem}\label{thm:nodes-avg}
+RH holds if and only if for every $\varepsilon>0$
+there are arbitrarily large integers $M$ with
+\begin{equation}\label{eq:nodes-avg}
+ \sum_{M\le m\le\lceil M^{5/4}\rceil}
+   \frac{\bigl[\gE m^{4}-\Phi(m^{4})\bigr]_+}{m^{3}}\le M^{\varepsilon}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $K=\lceil M^{5/4}\rceil$. If RH holds, then $B=\tfrac12$ and
+\eqref{eq:am-upper} gives $a_m\le C_1/m$, so the sum in
+\eqref{eq:nodes-avg} is at most $C_1(1+\log K)$, which is less than
+$M^{\varepsilon}$ when $M$ is large. If $B>\tfrac12$, take
+$\tfrac12<\beta<B$ and $\delta=\tfrac14$ in
+Proposition~\ref{prop:nodes-lower}: the sum in \eqref{eq:nodes-avg} is
+at least $M^{4\beta-2}$ for every large $M$, and the condition fails for
+$\varepsilon<4\beta-2$.
+\end{proof}
+
+The condition of Theorem~\ref{thm:nodes} implies that of
+Theorem~\ref{thm:nodes-avg} directly. Given $\varepsilon>0$, take
+$\eta<\varepsilon/6$. If \eqref{eq:nodes} holds for an integer $M$, then
+$a_m\le C_\eta m^{4\eta-1}\le C_\eta K^{4\eta}/m$ in the range, so the
+sum in \eqref{eq:nodes-avg} is at most $C_\eta K^{4\eta}(1+\log K)$,
+which is at most $M^{\varepsilon}$ when $M$ is large.
+
+A bound with a power saving for the number of exceptional $m$, at a
+single threshold, already limits the real parts of the zeros.
+
+\begin{corollary}\label{cor:density}
+Let $\kappa>0$. Suppose there are $c>0$, $C$ and arbitrarily large integers
+$M$ such that, with $K=\lceil M^{5/4}\rceil$,
+\begin{equation}\label{eq:density}
+ \#\bigl\{M\le m\le K:\ \gE m^{4}-\Phi(m^{4})>m^{2+\kappa}\bigr\}\le C\,K^{1-c}.
+\end{equation}
+Then $B\le\tfrac12+\tfrac\kappa4$. Conversely, if $B<\tfrac12+\tfrac\kappa4$
+then the set in \eqref{eq:density} is empty for all large $M$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:am-upper}, $\gE m^{4}-\Phi(m^{4})\le C_1m^{4B}$. If
+$4B<2+\kappa$ this is less than $m^{2+\kappa}$ for large $m$, which proves the
+converse.
+
+Suppose \eqref{eq:density} holds, and suppose that $b:=B-\tfrac12$
+satisfies $4b>\kappa$. We bound the sum of
+$a_m$ over $M\le m\le K$ from above. The $m$ not counted in
+\eqref{eq:density} have $a_m\le m^{\kappa-1}\le K^{\kappa}/m$ and
+contribute at most $K^{\kappa}(1+\log K)$. The counted $m$ are at most
+$L=CK^{1-c}$ integers in $[1,K]$, each with $a_m\le C_1m^{4b-1}$ by
+\eqref{eq:am-upper}. They contribute at most $C_1LK^{4b-1}=C_1CK^{4b-c}$ if
+$4b\ge1$, and at most $C_1\sum_{j\le L}j^{4b-1}\le C_1L^{4b}/(4b)$ if
+$4b<1$, because $m^{4b-1}$ then decreases. Hence
+\[
+ \sum_{M\le m\le K}a_m\le C'K^{\nu}(1+\log K),\qquad
+ \nu=\max\bigl(\kappa,\ 4b-c\min(1,4b)\bigr)<4b .
+\]
+Choose $\tfrac12<\beta<B$ and $0<\delta\le\tfrac18$ with
+$(4\beta-2)/(1+\delta)>\nu$, and put
+$M_1=\lfloor(K-1)^{1/(1+\delta)}\rfloor$. For large $M$ we have
+$M\le M_1$, $\lceil M_1^{1+\delta}\rceil\le K$ and
+$M_1\ge\tfrac12K^{1/(1+\delta)}$. Since $a_m\ge0$,
+Proposition~\ref{prop:nodes-lower} gives
+\[
+ \sum_{M\le m\le K}a_m\ \ge\sum_{M_1\le m\le\lceil M_1^{1+\delta}\rceil}a_m
+   \ \ge\ M_1^{4\beta-2}\ \ge\ \tfrac14K^{(4\beta-2)/(1+\delta)} .
+\]
+For large $M$ this contradicts the upper bound. Hence $4b\le\kappa$.
+\end{proof}
+
+In particular RH follows if for every $\kappa>0$ there
+are $c>0$ and $C$ such that \eqref{eq:density} holds for arbitrarily
+large $M$. For a single $\kappa<2$ such a bound gives the zero-free
+half-plane $\re s>\tfrac12+\tfrac\kappa4$.
+
+\subsection{The inequality in terms of primes}
+The inequality \eqref{eq:nodes} can be stated for the function
+$\vartheta$ alone, and for the primes above $m^{2}$ alone.
+
+\begin{lemma}\label{lem:ramp-psi}
+For every $x\ge1$,
+\[
+ E(x)=x\int_x^{\infty}\frac{t-\psi(t)}{t^{2}}\,dt ,
+\]
+where the integral converges as an improper integral.
+\end{lemma}
+\begin{proof}
+For $n\le x$ we have $x/n-1=x\int_n^{x}t^{-2}\,dt$. Summing over $n$
+with the weights $\Lambda(n)$ gives
+$\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^{x}\psi(t)\,t^{-2}\,dt$, and
+$x\log x=x\int_1^{x}t\cdot t^{-2}\,dt$. Hence
+\[
+ \frac{E(x)}x=\int_1^{x}\frac{\psi(t)-t}{t^{2}}\,dt+1+\gE .
+\]
+Subtracting this from the same identity at $U>x$ gives
+$E(U)/U-E(x)/x=\int_x^{U}(\psi(t)-t)\,t^{-2}\,dt$, and $E(U)/U\to0$ as
+$U\to\infty$ by Corollary~\ref{cor:explicit-bounds}.
+\end{proof}
+
+\begin{corollary}\label{cor:psi-form}
+Put $I(x)=\int_x^{\infty}(t-\vartheta(t))\,t^{-2}\,dt$. Then
+$0\le x\,I(x)-E(x)\le2c_1\sqrt x$ for $x\ge1$. Consequently the
+condition of Theorem~\ref{thm:nodes} holds if and only if for every
+$\eta>0$ there are $C_\eta>0$ and arbitrarily large integers $M$ with
+\[
+ I(m^{4})\le C_\eta\,m^{-2+4\eta}\qquad(M\le m\le\lceil M^{5/4}\rceil),
+\]
+and the condition of Theorem~\ref{thm:nodes-avg} holds if and only if
+for every $\varepsilon>0$ there are arbitrarily large integers $M$ with
+$\sum_{M\le m\le\lceil M^{5/4}\rceil}m\,[I(m^{4})]_+\le M^{\varepsilon}$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:cheb}, $0\le\psi(t)-\vartheta(t)\le c_1\sqrt t$, so
+Lemma~\ref{lem:ramp-psi} gives
+$0\le xI(x)-E(x)\le x\int_x^{\infty}c_1t^{-3/2}\,dt=2c_1\sqrt x$. By
+Lemma~\ref{lem:ramp-integer}, $\gE m^{4}-\Phi(m^{4})=E(m^{4})-s_{m^{4}}$.
+Hence $\gE m^{4}-\Phi(m^{4})$ and $m^{4}I(m^{4})$ differ by at most
+$c_2m^{2}$, with an absolute constant $c_2$. This gives the first
+equivalence, with a change of $C_\eta$. In the second the two sums
+differ by at most $c_2\sum_{M\le m\le\lceil M^{5/4}\rceil}1/m\le
+c_2(1+\log M)$, and $\varepsilon$ is arbitrary.
+\end{proof}
+
+Thus what is needed is an upper bound for the integrals $I(m^{4})$;
+no bound for $|\vartheta(t)-t|$ is required.
+
+For an integer $N\ge2$ put
+\[
+ \Phi^{\sharp}(N)=\sum_{\sqrt N<p\le N}(\log p)\bigl(1-\{N/p\}\bigr),
+ \qquad
+ I^{\sharp}(N)=\int_{\sqrt N}^{N}\bigl(1-\{N/u\}\bigr)\,du .
+\]
+
+\begin{corollary}\label{cor:large-primes}
+There is an absolute constant $c_3$ such that for every integer $N\ge2$
+\[
+ \bigl|\bigl(\gE N-\Phi(N)\bigr)
+       -\bigl(I^{\sharp}(N)-\Phi^{\sharp}(N)\bigr)\bigr|\le c_3\sqrt N .
+\]
+Consequently Theorems~\ref{thm:nodes} and~\ref{thm:nodes-avg} remain
+true with $I^{\sharp}(m^{4})-\Phi^{\sharp}(m^{4})$ in place of
+$\gE m^{4}-\Phi(m^{4})$. In particular RH holds if and only if
+for every $\eta>0$ there are $C_\eta>0$ and arbitrarily large integers
+$M$ with
+\[
+ \sum_{m^{2}<p\le m^{4}}(\log p)\bigl(1-\{m^{4}/p\}\bigr)
+ \ \ge\ \int_{m^{2}}^{m^{4}}\bigl(1-\{m^{4}/u\}\bigr)\,du-C_\eta\,m^{2+4\eta}
+ \qquad(M\le m\le\lceil M^{5/4}\rceil).
+\]
+\end{corollary}
+\begin{proof}
+The weights $1-\{N/n\}$ lie in $(0,1]$. The terms of $\Phi(N)$ with
+$n\le\sqrt N$ have total at most $\psi(\sqrt N)$, and the terms with
+$n=p^{j}$, $j\ge2$, have total at most $\psi(N)-\vartheta(N)$. By
+Lemma~\ref{lem:cheb} both are $O(\sqrt N)$, so
+$0\le\Phi(N)-\Phi^{\sharp}(N)\le c\sqrt N$. For the integral, substitute
+$v=N/u$:
+\[
+ \int_0^{N}\bigl(1-\{N/u\}\bigr)\,du
+ =N\sum_{j\ge1}\int_j^{j+1}\frac{j+1-v}{v^{2}}\,dv
+ =N\sum_{j\ge1}\Bigl(\frac1j-\log\Bigl(1+\frac1j\Bigr)\Bigr)
+ =\gE N ,
+\]
+and the part of the integral with $u<\sqrt N$ lies between $0$ and
+$\sqrt N$. So $0\le\gE N-I^{\sharp}(N)\le\sqrt N$. This proves the
+inequality. In \eqref{eq:nodes} the replacement changes $C_\eta$ by at
+most $c_3$, and in \eqref{eq:nodes-avg} it changes the sum by at most
+$c_3(1+\log M)$.
+\end{proof}
+
+In this form the condition concerns the primes in $(m^{2},m^{4}]$
+only. It compares the sum of $(\log p)\,f(p)$ over these primes with the
+integral of $f$ over the same interval, for the single function
+$f(u)=1-\{m^{4}/u\}$, and only a lower bound for the sum is needed.
+
+\section{Proof of the Riemann hypothesis}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:RH}]
+The estimate \eqref{eq:W} is the condition of
+Corollary~\ref{cor:criterion} with $\delta=\tfrac12$ and $C_\theta=1$,
+and that corollary gives RH.
+\end{proof}
+
+Apart from \eqref{eq:W}, the proof rests on
+Theorem~\ref{thm:excursion}, whose proof uses Lemma~\ref{lem:mellin} and
+the bound \eqref{eq:trivial}, and on the symmetry $\rho\mapsto1-\rho$ of
+the nontrivial zeros. It does not use the explicit formula, the
+partial-fraction formula \eqref{eq:hadamard}, or the absence of zeros on
+the line $\re s=1$.
+
+\subsection{How much of the estimate is needed}
+By the results of Section~\ref{sec:nodes} it is enough to know
+\eqref{eq:W} at fourth powers.
+
+\begin{proposition}\label{prop:W-to-nodes}
+The estimate \eqref{eq:W} implies the condition of
+Theorem~\ref{thm:nodes}, with $C_\eta=1$.
+\end{proposition}
+\begin{proof}
+Let $0<\eta\le\tfrac12$, and let $Y$ be one of the numbers for which
+\eqref{eq:W} holds with $\theta=\tfrac12+\eta$. Put
+$M=\lceil Y^{1/4}\rceil$. Then $M^{4}\ge Y$, $M\le2Y^{1/4}$ and
+$\lceil M^{5/4}\rceil\le2M^{5/4}\le2^{9/4}Y^{5/16}$, so
+$\lceil M^{5/4}\rceil^{4}\le2^{9}Y^{5/4}\le Y^{3/2}$ for $Y\ge2^{36}$. So $m^{4}\in[Y,Y^{3/2}]$ for every integer $m$ with
+$M\le m\le\lceil M^{5/4}\rceil$, and \eqref{eq:W} gives
+$E(m^{4})\le m^{2+4\eta}$. By Lemma~\ref{lem:ramp-integer},
+\[
+ \Phi(m^{4})=\gE m^{4}-E(m^{4})+s_{m^{4}}\ge\gE m^{4}-m^{2+4\eta}.
+\]
+Since $Y$ is arbitrarily large, so is $M$. For $\eta>\tfrac12$ the
+inequality \eqref{eq:nodes} follows from the case $\eta=\tfrac12$.
+\end{proof}
+
+By Proposition~\ref{prop:W-to-nodes} and Theorem~\ref{thm:nodes},
+Theorem~\ref{thm:RH} follows from \eqref{eq:W} at the fourth powers
+$m^{4}$ with $M\le m\le\lceil M^{5/4}\rceil$ alone. By
+Theorem~\ref{thm:nodes-avg} the inequality may even fail for some of
+these $m$, and by Corollary~\ref{cor:large-primes} it concerns only the
+primes in $(m^{2},m^{4}]$.
+
+
+\section{Consequences}\label{sec:consequences}
+
+Throughout this section we use Theorem~\ref{thm:RH}: every nontrivial
+zero has the form
+$\rho=\tfrac12+i\gamma$ with $\gamma$ real, and then
+$\rho(1-\rho)=\tfrac14+\gamma^{2}>0$.
+
+\begin{proposition}\label{prop:global}
+For $X\ge2$,
+\[
+ |E(X)-\log2\pi|\le\bigl(2+\gE-\log4\pi\bigr)\sqrt X+\tfrac14X^{-2}.
+\]
+The coefficient of $\sqrt X$ is best possible:
+\[
+ \limsup_{X\to\infty}\frac{E(X)-\log2\pi}{\sqrt X}=2+\gE-\log4\pi .
+\]
+\end{proposition}
+\begin{proof}
+In the explicit formula \eqref{eq:explicit} we have $|X^{\rho}|=\sqrt X$
+and $\rho(1-\rho)>0$, so by \eqref{eq:sum-rho} the sum over $\rho$ is at
+most $(2+\gE-\log4\pi)\sqrt X$ in absolute value. The last series in
+\eqref{eq:explicit} is positive and at most
+$\tfrac16\sum_{k\ge1}X^{-2k}=X^{-2}/(6(1-X^{-2}))\le\tfrac29X^{-2}
+<\tfrac14X^{-2}$ for $X\ge2$. This proves the inequality.
+
+For the second assertion write $X=e^{t}$ and
+$c_\gamma=(\tfrac14+\gamma^{2})^{-1}$, where $\gamma$ runs over the
+ordinates of the zeros, with multiplicity. Then
+$\sum_\gamma c_\gamma=2+\gE-\log4\pi$ and
+\[
+ \frac{E(e^{t})-\log2\pi}{e^{t/2}}=\sum_\gamma c_\gamma e^{i\gamma t}+O(e^{-5t/2}).
+\]
+The sum is real, and it is at most $\sum_\gamma c_\gamma$, so the upper
+limit is at most $\sum_\gamma c_\gamma$. Let $0<\varepsilon<1$ and
+choose a finite set $\Gamma$ of ordinates with
+$\sum_{\gamma\notin\Gamma}c_\gamma<\varepsilon$. Let $k$ be the number of elements of $\Gamma$, and let $q,L\ge1$ be
+integers. Among the $q^{k}+1$ points of $[0,1)^{k}$ whose coordinates are
+the fractional parts of $jL\gamma/(2\pi)$, $\gamma\in\Gamma$, for
+$j=0,1,\ldots,q^{k}$, two lie in the same one of the $q^{k}$ cubes of side
+$1/q$ into which $[0,1)^{k}$ is divided; if they belong to $j<j'$, then
+$n=(j'-j)L\ge L$, and $n\gamma/(2\pi)$ is within $1/q$ of an integer for
+every $\gamma\in\Gamma$. For $q\ge1/\varepsilon$
+and $t=n$ we get $|e^{i\gamma t}-1|\le2\pi\varepsilon$ for
+$\gamma\in\Gamma$, and hence
+\[
+ \sum_\gamma c_\gamma e^{i\gamma t}
+   \ge(1-2\pi\varepsilon)\sum_{\gamma\in\Gamma}c_\gamma-\varepsilon
+   \ge\sum_\gamma c_\gamma-(2\pi+2)\varepsilon ,
+\]
+because $\sum_\gamma c_\gamma<1$. Since $t$ is arbitrarily large and
+$\varepsilon$ is arbitrary, the upper limit is at least
+$\sum_\gamma c_\gamma$.
+\end{proof}
+
+Taking the second difference of $E$ at $x$, $\sqrt2\,x$ and $2x$ gives a
+weighted count of the primes in $(x,2x]$.
+
+\begin{proposition}\label{prop:dyadic}
+Let $\alpha=\sqrt2$, and let $w(u)=\alpha(1-1/u)$ for $1<u\le\alpha$,
+$w(u)=2/u-1$ for $\alpha<u\le2$. Then for $x\ge2$
+\[
+ \sum_{x<p\le2x}(\log p)\,w(p/x)
+   =\Bigl(1-\frac1{\sqrt2}\Bigr)(\log2)\,x+O(\sqrt x).
+\]
+\end{proposition}
+\begin{proof}
+Put $H(x)=E(\alpha^{2}x)-(\alpha+1)E(\alpha x)+\alpha E(x)$. We compute
+$H$ in two ways.
+
+First, from the definition \eqref{eq:E}. The term of $E(y)$ belonging to
+an integer $n$ is $\Lambda(n)\max(y/n-1,0)$. If $n\le x$ it equals
+$\Lambda(n)(y/n-1)$ at the three arguments
+$y=\alpha^{2}x,\alpha x,x$, and its contribution to $H$ vanishes because
+$\alpha^{2}-(\alpha+1)\alpha+\alpha=0$ and $1-(\alpha+1)+\alpha=0$. If
+$x<n\le\alpha x$ then, with $u=n/x$, it contributes
+$\Lambda(n)\bigl((\alpha^{2}/u-1)-(\alpha+1)(\alpha/u-1)\bigr)
+=\Lambda(n)\,\alpha(1-1/u)$. If $\alpha x<n\le2x$ it contributes
+$\Lambda(n)(2/u-1)$. The terms $(1+\gE)y$ cancel for the same reason as
+before, and
+\[
+ -\alpha^{2}x\log(\alpha^{2}x)+(\alpha+1)\alpha x\log(\alpha x)-\alpha x\log x
+   =-\alpha(\alpha-1)(\log\alpha)\,x .
+\]
+Since $\alpha(\alpha-1)\log\alpha=(1-\tfrac1{\sqrt2})\log2$,
+\[
+ H(x)=\sum_{x<n\le2x}\Lambda(n)\,w(n/x)-\Bigl(1-\frac1{\sqrt2}\Bigr)(\log2)\,x .
+\]
+Here $0\le w\le1$, and the prime powers $p^{j}\le2x$ with $j\ge2$
+contribute at most $\psi(2x)-\vartheta(2x)\le c_1\sqrt{2x}$ by
+Lemma~\ref{lem:cheb}.
+
+Second, from the explicit formula \eqref{eq:explicit}. The constant
+$\log2\pi$ cancels, and
+\[
+ H(x)=\sum_\rho\frac{(\alpha^{\rho}-1)(\alpha^{\rho}-\alpha)}{\rho(1-\rho)}\,x^{\rho}
+   -\sum_{k\ge1}\frac{(\alpha^{-2k}-1)(\alpha^{-2k}-\alpha)}{2k(2k+1)}\,x^{-2k}.
+\]
+By Theorem~\ref{thm:RH}, $|x^{\rho}|=\sqrt x$ and
+$|\alpha^{\rho}|=2^{1/4}$, so by \eqref{eq:sum-rho} the first sum is at
+most $(2^{1/4}+1)(2^{1/4}+\sqrt2)(2+\gE-\log4\pi)\sqrt x$ in absolute
+value, and the second is $O(x^{-2})$. Comparing the two expressions
+for $H$ proves the proposition.
+\end{proof}
+
+
+\section{The estimate at the fourth powers}\label{k:sec:overview}
+
+By Theorem~\ref{thm:nodes} and Proposition~\ref{prop:W-to-nodes}, the
+proof of Theorem~\ref{thm:RH} uses the estimate \eqref{eq:W} only at the
+fourth powers of integers, in the following form.
+
+\begin{theorem}\label{k:thm:fourth}
+For every $\eta>0$ there are arbitrarily large integers $M$ such that
+\[
+ E(m^{4})\le m^{2+4\eta}\qquad\text{for all integers }m\text{ with }M\le m\le\lceil M^{5/4}\rceil .
+\]
+\end{theorem}
+
+By Lemma~\ref{lem:ramp-integer}, $\Phi(m^{4})=\gE m^{4}-E(m^{4})+s_{m^{4}}$
+with $s_{m^{4}}\ge1$, so Theorem~\ref{k:thm:fourth} gives the condition of
+Theorem~\ref{thm:nodes} with $C_\eta=1$; by Theorem~\ref{thm:nodes-avg}
+even less would suffice. The proof of Proposition~\ref{prop:W-to-nodes}
+shows that Theorem~\ref{k:thm:fourth} follows from \eqref{eq:W}, applied
+with $\theta=\tfrac12+\eta$ and $M=\lceil Y^{1/4}\rceil$.
+
+In this section and the next four we give an account of the proof of
+\eqref{eq:W}. The argument bounds $E(x)$ at one point $x$ at a time, for
+every $x$ in an interval $[Y,Y^{3/2}]$, so restricting $x$ to fourth
+powers does not shorten it. Sections~\ref{k:sec:hosts}
+and~\ref{k:sec:onehost} reduce \eqref{eq:W}, with complete proofs, to
+Statement~K of Section~\ref{k:sec:K}. Section~\ref{k:sec:gap} proves, again
+in full, that comparison data for lattices, satisfying explicit
+inequalities between slopes, heights and sizes, give the bound for the
+gap which Statement~K requires. Section~\ref{k:sec:construction} states
+Statement~K$_2$, the form in which the formal proof provides these data,
+proves that it implies Statement~K, and sketches its proof; there the two
+arithmetic propositions on which the construction rests are stated
+exactly, and two of its steps, the common window and the thin-scale
+condition, are proved. Throughout, $x$ denotes the scale,
+$\varepsilon>0$ is small, and $E(y)$ is given by \eqref{eq:E} for every
+real $y>0$, the sum being empty for $y<1$. From
+Section~\ref{k:sec:onehost} on, $m$ is a parameter of a host, unrelated
+to the integer $m$ of Theorem~\ref{k:thm:fourth}.
+
+\subsection{The principle}\label{k:sec:principle}
+Chebyshev bounded the number of primes by comparing two facts about a
+single integer: which primes divide it, and how large it is. If $\Delta$
+is a nonzero integer and $p^{e_p}$ divides $\Delta$ for every prime $p$
+of a set $\mathcal P$, then
+\begin{equation}\label{k:eq:cheb}
+ \sum_{p\in\mathcal P}e_p\log p\le\log|\Delta| .
+\end{equation}
+For $\Delta=\binom{2v}{v}$ this is the argument of Lemma~\ref{lem:cheb}.
+The inequality bounds the primes from above, which is the direction
+required by Theorem~\ref{thm:intro-excursion}. The estimate \eqref{eq:W}
+needs much more: the two sides must agree through the term which is
+linear in the size of the object, with an error of the order of the
+square root of that term. For $\Delta=n!$ this fails, because in
+Legendre's formula $\log n!=\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor$
+the fractional parts of the numbers $n/r$ contribute a quantity of the
+order of $n$.
+
+In Alp\"oge's description \cite[p.~1]{Alpoge} the argument descends from
+Stepanov's method for curves over finite fields, in which the gain comes
+from multiplicity of vanishing; over the integers multiplicity is hard to
+find, and corresponds to something like differentiation. The integer is
+replaced by linear maps between hermitian lattices built from iterated
+theta lifts $U(X_0)\to U(X_1)\to\dots\to U(X_m)$ between totally
+definite unitary groups, the chain of $m$ lifts giving multiplicity $m$,
+with $m$ of the order of $\sqrt x$ \cite[p.~1 and p.~4, item~8]{Alpoge},
+and \eqref{k:eq:cheb} is replaced by the slope inequality of Bost
+\cite{Bost} \cite[p.~4, item~13]{Alpoge}. For lattices $L$ and $L'$ in
+euclidean spaces, an injective linear map $\phi\colon L\to L'$ and a
+positive integer $n_0$ with $\phi(L)\subseteq n_0L'$, it reads
+\[
+ \log n_0\le\log\|\phi\|+\mu_{\max}(L')-\mu(L),
+\]
+where $\mu(L)=-(\log\operatorname{covol}L)/\operatorname{rk}L$ is the
+slope of $L$ and $\mu_{\max}(L')$ is the largest slope of a nonzero
+sublattice of $L'$. For $L=L'=\Z$, $\phi$ the multiplication by $\Delta$
+and $n_0=\prod_pp^{e_p}$ it is \eqref{k:eq:cheb}. The divisibility comes
+from derivatives at primes which are inert in an imaginary quadratic
+field $\mathbb K$: if $D$ is the invariant derivation on a curve with
+complex multiplication by $\mathbb K$ and $p$ is inert in $\mathbb K$, then
+$D^{a}\theta(0)/\Omega^{a}$ is divisible by
+$p^{a/p+a/p^{3}+\dots-O(\log a)}$ \cite[p.~3, item~2]{Alpoge}. The size is
+computed with the formula of Chowla and Selberg \cite{CS}, a formula of
+Weyl and the Siegel mass formula \cite[p.~4, item~9]{Alpoge}. The
+exponents $a/p^{h}$, $h$ odd, diminished by weights $w>0$, become the
+ramps
+\[
+ \Bigl(\frac a{p^{h}}-w\Bigr)_+=w\Bigl(\frac x{p^{h}}-1\Bigr)_+,\qquad x=\frac aw ,
+\]
+which are the weights of the prime powers in $E(x)$, and the size and
+the expected divisibility agree through the term linear in $a$.
+
+\subsection{Outline}\label{k:sec:outline}
+The divisibility at the inert primes is organised by a finite abelian
+group $G$ and a homomorphism from $(\Z/N)^{\times}$ onto $G$, which plays
+the part of the Artin map of an abelian field containing
+$\mathbb Q(\sqrt{-d})$. Fourier analysis on $G$ attaches to every prime
+power and every element of $G$ a density, and the sum of the ramps
+$\Lambda(n)(a/n-w)_+$ against these densities, over the coset of $G$ on
+which the character attached to $\mathbb Q(\sqrt{-d})$ is $-1$, is the
+\emph{asking sum}: the divisibility which the inert primes are expected
+to supply. Its expected value is an explicit main term, and the excess
+is an exact linear combination of $E$ and of its twists $G_\chi$ by the
+characters of $G$, each taken at a scale $a/w$
+(Proposition~\ref{k:prop:balance}). A \emph{host} chooses the weights so
+that these scales are close to $x$ on a thick set and enormous
+elsewhere; averaging over the translates of the thick set leaves four
+characters, with signs which do not depend on the point, and bounds
+$E(x)$ plus a signed combination of the three twists by the average
+excess per unit of mass (Theorem~\ref{k:thm:onehost}). That excess, the gap, is
+bounded by comparing divisibility with size for the lattices of the
+theta lifts, and it is at most $x^{1/2+O(\varepsilon)}$ per unit of mass
+because the chain of lifts has length about $\sqrt x$
+(Section~\ref{k:sec:gap}). The three twists have size at most
+$x^{1/2+\varepsilon}$ by the choice of two auxiliary primes
+(Section~\ref{k:sec:construction}).
+
+\section{The balance identity}\label{k:sec:hosts}
+
+\subsection{The group}
+Let $E_0=(\Z/2)^{2}$, let $H$ be a finite abelian group, written
+additively, and put $G=E_0\times H$. We write the elements of $G$ as
+$g=((e_1,e_2),h)$, and put
+\[
+ G^{+}=\{g:\ e_1=0\},\qquad G^{-}=G\setminus G^{+},\qquad
+ s_0=((1,0),0),\qquad \chi_{-}(g)=(-1)^{e_1},
+\]
+and $f=|G^{+}|=2|H|$. For $t\in H$ the translation $\pi_t(g)=g+((1,1),t)$ maps $G^{-}$
+bijectively onto $G^{+}$. For $h\in H$ we write $\tau(h)=((0,0),h)$ and
+$\sigma(h)=((1,0),h)$. A character of $G$ is a homomorphism
+$\chi\colon G\to\C^{\times}$; the trivial character is $\one$. The
+characters which are trivial on $\tau(H)$ form a group $\Psi$ of order
+$4$, consisting of $\one$, $\chi_{-}$, $\chi_{+}$ and $\chi_{-}\chi_{+}$,
+where $\chi_{+}(g)=(-1)^{e_2}$; we put $\Psi^{*}=\Psi\setminus\{\one\}$.
+Note that $\chi_{+}(s_0)=1$ and $\chi_{-}(s_0)=\chi_{-}\chi_{+}(s_0)=-1$.
+
+\subsection{Arithmetic data}
+Let $q\equiv3\pmod8$ and $d\equiv7\pmod{16}$ be primes with $(-d/q)=1$,
+where $(\cdot/l)$ denotes the Legendre symbol, and let $Q$ be an even
+integer prime to $qd$ with $(-d/l)=1$ for every odd prime $l$ dividing
+$Q$. Put $N=Qqd$, and let
+\[
+ r\colon(\Z/N)^{\times}\longrightarrow G
+\]
+be a surjective homomorphism such that
+\begin{equation}\label{k:eq:r}
+ r(u)\in G^{+}\iff\Bigl(\frac ud\Bigr)=1,\qquad\text{and}\qquad
+ r(u)\in\{0,s_0\}\quad\text{whenever }u\equiv1\pmod{Qq}.
+\end{equation}
+In Section~\ref{k:sec:construction}, $r$ is obtained from the Artin map of
+an abelian field with complex multiplication contained in
+$\mathbb Q(\zeta_N)$.
+
+For a prime $p$ write $N=p^{\alpha}N_p$ with $p\nmid N_p$. Let $U_p$ be
+the group of the $u\in(\Z/N)^{\times}$ with $u\equiv1\pmod{N_p}$, let
+$\varpi_p\in(\Z/N)^{\times}$ be the class with $\varpi_p\equiv p\pmod{N_p}$
+and $\varpi_p\equiv1\pmod{p^{\alpha}}$, and put
+\[
+ I_p=r(U_p),\qquad F_p=r(\varpi_p).
+\]
+These play the parts of the inertia group and of the Frobenius element at
+$p$. For a character $\chi$ of $G$, the function $\chi\circ r$, extended
+by $0$ to the classes not prime to $N$, is a Dirichlet character modulo
+$N$; let $\chi^{*}$ be the primitive character which induces it, and
+$f_\chi$ its conductor.
+
+\begin{lemma}\label{k:lem:values}
+Let $\chi$ be a character of $G$, $p$ a prime and $i\ge1$. Then
+\[
+ \frac1{|I_p|}\sum_{z\in I_p}\chi(iF_p+z)=\chi^{*}(p)^{i}.
+\]
+Moreover $\chi^{*}$ is nontrivial for $\chi\ne\one$, and
+$\chi_{-}^{*}=\chi_d$ is the quadratic character of conductor $d$.
+\end{lemma}
+
+\begin{proof}
+The group $U_p$ is the kernel of $(\Z/N)^{\times}\to(\Z/N_p)^{\times}$, so
+$\chi$ is trivial on $I_p=r(U_p)$ if and only if $\chi\circ r$ factors
+through $(\Z/N_p)^{\times}$, that is, if and only if $f_\chi\mid N_p$, or
+equivalently $p\nmid f_\chi$ \cite[\S9.1]{MV}. If $\chi$ is trivial on
+$I_p$, the mean is $\chi(F_p)^{i}=\chi(r(\varpi_p))^{i}$, and since
+$\varpi_p\equiv p\pmod{f_\chi}$ we have $\chi(r(\varpi_p))=\chi^{*}(p)$.
+If $\chi(z_0)\ne1$ for some $z_0\in I_p$, the substitution $z\mapsto
+z+z_0$ shows that the sum equals $\chi(z_0)$ times itself, so it is $0$;
+and $\chi^{*}(p)=0$ because $p\mid f_\chi$. If $\chi^{*}$ is trivial, then
+$\chi(r(u))=1$ for all $u$, and $\chi=\one$ because $r$ is surjective.
+Finally $\chi_{-}(r(u))=(u/d)$ by \eqref{k:eq:r}, and $(\cdot/d)$ is
+primitive of conductor $d$.
+\end{proof}
+
+\begin{lemma}[Host conditions]\label{k:lem:hostconditions}
+\textup{(a)} If $p\nmid N$, then $I_p=\{0\}$ and $F_p=r(p)$.
+\textup{(b)} If $p\mid Qq$, then $I_p\subseteq G^{+}$ and $F_p\in G^{+}$.
+\textup{(c)} $I_d=\{0,s_0\}$.
+\end{lemma}
+
+\begin{proof}
+(a) If $p\nmid N$ then $N_p=N$, so $U_p=\{1\}$ and $\varpi_p$ is the class
+of $p$.
+
+(b) Let $p\mid Qq$. Then $p\ne d$, so $d\mid N_p$, and every $u\in U_p$
+satisfies $u\equiv1\pmod d$, hence $(u/d)=1$ and $r(u)\in G^{+}$. Next
+$\varpi_p\equiv p\pmod d$, so it suffices to show $(p/d)=1$. For $p=2$
+this holds because $d\equiv7\pmod8$. For an odd prime $p$ and the prime
+$d\equiv3\pmod4$, quadratic reciprocity \cite[Ch.~5]{IR} gives
+\[
+ \Bigl(\frac{-d}{p}\Bigr)=(-1)^{(p-1)/2}\Bigl(\frac dp\Bigr)=\Bigl(\frac pd\Bigr),
+\]
+and $(-d/p)=1$ for the odd primes $p\mid Q$ by hypothesis and for $p=q$
+by $(-d/q)=1$.
+
+(c) Since $d$ is prime to $Qq$, we have $N_d=Qq$, so $I_d\subseteq\{0,s_0\}$
+by \eqref{k:eq:r}. By the Chinese remainder theorem there is $u$ with
+$u\equiv1\pmod{Qq}$ and $u\equiv-1\pmod d$; then $(u/d)=-1$ because
+$d\equiv3\pmod4$, so $r(u)\notin G^{+}$, and $r(u)=s_0$.
+\end{proof}
+
+A prime $p\nmid2qd$ is called \emph{inert} if $F_p\in G^{-}$. By
+Lemma~\ref{k:lem:hostconditions} and the reciprocity formula above, the
+inert primes are the primes $p\nmid N$ with $(-d/p)=-1$, that is, the
+primes not dividing $N$ which are inert in $\mathbb Q(\sqrt{-d})$.
+
+\subsection{Densities}
+For $g\in G$ and an integer $n\ge1$ put
+\[
+ \nu_g(n)=\frac1f\sum_\chi\overline{\chi(g)}\,\chi^{*}(n),
+\]
+the sum over all characters of $G$. Since $G$ has order $2f$ and
+$\one^{*}(n)=1$, we have $\sum_{g\in G}\nu_g(n)=2$ for every $n$: up to the
+factor $2$, $\nu_g(n)$ is the proportion of $n$ in the class $g$.
+
+\begin{lemma}\label{k:lem:density}
+Let $p$ be a prime, $i\ge1$ and $g\in G$. Then $\nu_g(p^{i})=2/|I_p|$ if
+$g\in iF_p+I_p$, and $\nu_g(p^{i})=0$ otherwise. In particular, for
+$g\in G^{-}$,
+\[
+ \nu_g(p^{i})=\begin{cases}2&\text{if }p\nmid N\text{ and }g=iF_p,\\ 1&\text{if }p=d\text{ and }g-iF_d\in I_d,\\ 0&\text{otherwise.}\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{k:lem:values} and the orthogonality of the characters of
+$G$,
+\[
+ \nu_g(p^{i})=\frac1{f|I_p|}\sum_{z\in I_p}\sum_\chi\chi(iF_p+z-g)=\frac{2}{|I_p|}\,\#\{z\in I_p:\ iF_p+z=g\},
+\]
+which is the first assertion. The second follows from
+Lemma~\ref{k:lem:hostconditions}: for $p\nmid N$ the group $I_p$ is
+trivial, for $p\mid Qq$ the coset $iF_p+I_p$ lies in $G^{+}$, and
+$|I_d|=2$.
+\end{proof}
+
+\subsection{The functions $G_\chi$}
+Put $G_{\one}=E$, and for a character $\chi\ne\one$ and $y>0$
+\[
+ G_\chi(y)=\sum_{n\le y}\Lambda(n)\,\chi^{*}(n)\Bigl(\frac yn-1\Bigr)+y\,\ell(\chi),
+ \qquad \ell(\chi)=\frac{L'}{L}(1,\chi^{*}),
+\]
+which is defined because $\chi^{*}$ is nontrivial and $L(1,\chi^{*})\ne0$.
+Thus $G_\chi$ is the analogue of $E$ for the character $\chi^{*}$. For
+$W>0$ and every character $\chi$, the definitions of $G_\chi$ and
+\eqref{eq:E}, applied at $y=a/W$, give
+\begin{equation}\label{k:eq:ramps}
+ \sum_{n\ge1}\Lambda(n)\,\chi^{*}(n)\Bigl(\frac an-W\Bigr)_+
+ =W\,G_\chi\Bigl(\frac aW\Bigr)+
+ \begin{cases}a\log a-a\log W-(1+\gE)a,&\chi=\one,\\ -a\,\ell(\chi),&\chi\ne\one,\end{cases}
+\end{equation}
+where $(\cdot)_+$ denotes the positive part.
+
+\subsection{The asking sum and the balance identity}
+For $a>0$, $t\in H$ and $w\colon G^{+}\to(0,\infty)$ put
+\[
+ \mathcal A_t(a;w)=\sum_{g\in G^{-}}\sum_{n\ge1}\Lambda(n)\,\nu_g(n)\Bigl(\frac an-w\bigl(\pi_t(g)\bigr)\Bigr)_+ .
+\]
+For an inert prime $p$ the element $iF_p$ lies in $G^{-}$ exactly when $i$
+is odd, and the primes $p\nmid N$ with $F_p\in G^{+}$ never meet
+$G^{-}$. Lemma~\ref{k:lem:density} therefore gives
+\begin{equation}\label{k:eq:ask}
+ \mathcal A_t(a;w)=\sum_{p\ \mathrm{inert}}2\log p\sum_{i\ \mathrm{odd}}\Bigl(\frac a{p^{i}}-w\bigl(\pi_t(iF_p)\bigr)\Bigr)_+
+ +\log d\sum_{i\ge1}\ \sum_{\substack{g\in G^{-}\\ g-iF_d\in I_d}}\Bigl(\frac a{d^{i}}-w\bigl(\pi_t(g)\bigr)\Bigr)_+ ,
+\end{equation}
+a finite sum. This is the divisibility side of the comparison of
+Section~\ref{k:sec:principle}: the inert primes enter with the factor
+$2\log p$, the logarithm of their norm in $\mathbb Q(\sqrt{-d})$, and
+their odd powers with the ramps $(a/p^{i}-w)_+$. Its expected value is
+\[
+ \mathcal M(a;w)=a\Bigl(\log a-1-\gE+\frac{L'}{L}(1,\chi_d)-\frac1f\sum_{g'\in G^{+}}\log w(g')\Bigr).
+\]
+
+\begin{proposition}[Balance identity]\label{k:prop:balance}
+For $a>0$, $t\in H$ and $w\colon G^{+}\to(0,\infty)$,
+\[
+ \mathcal A_t(a;w)-\mathcal M(a;w)=\frac1f\sum_{g\in G^{-}}\sum_{\chi}\overline{\chi(g)}\;W_g\,G_\chi\Bigl(\frac a{W_g}\Bigr),
+ \qquad W_g=w\bigl(\pi_t(g)\bigr),
+\]
+the inner sum being over all characters of $G$.
+\end{proposition}
+
+\begin{proof}
+By the definition of $\nu_g$,
+\[
+ \mathcal A_t(a;w)=\frac1f\sum_{g\in G^{-}}\sum_\chi\overline{\chi(g)}\sum_{n\ge1}\Lambda(n)\,\chi^{*}(n)\Bigl(\frac an-W_g\Bigr)_+ .
+\]
+Insert \eqref{k:eq:ramps}. The indicator function of $G^{-}$ is
+$\frac12(1-\chi_{-})$, so $\sum_{g\in G^{-}}\overline{\chi(g)}$ is $f$ for
+$\chi=\one$, $-f$ for $\chi=\chi_{-}$ and $0$ otherwise; and since
+$\pi_t$ maps $G^{-}$ bijectively onto $G^{+}$,
+$\sum_{g\in G^{-}}\log W_g=\sum_{g'\in G^{+}}\log w(g')$. Hence the terms
+other than those with $G_\chi$ add up to
+\[
+ a\log a-(1+\gE)a-\frac af\sum_{g'\in G^{+}}\log w(g')+a\,\ell(\chi_{-}),
+\]
+which is $\mathcal M(a;w)$ because $\ell(\chi_{-})=(L'/L)(1,\chi_d)$ by
+Lemma~\ref{k:lem:values}.
+\end{proof}
+
+The identity expresses the excess of the divisibility over its expected
+value through the functions $G_\chi$, each evaluated at a scale $a/W_g$
+given by the weights. In the next section the weights are chosen so that
+these scales are either close to $x$ or enormous.
+
+\section{Hosts and the averaging argument}\label{k:sec:onehost}
+
+\begin{definition}[Host]\label{k:def:host}
+Let $x\ge3$, $C\ge0$ and $\varepsilon>0$. A \emph{host at $x$} with
+constants $(C,\varepsilon)$ consists of data $q,d,Q,H,r$ as in
+Section~\ref{k:sec:hosts}, an integer $m\ge1$, nonempty subsets
+$T,T_2\subseteq H$ with $|T_2|\ge|H|/x$, real numbers $b,X'>0$, numbers
+$a(t)$ for $t\in T$, and functions $w_{u,j}\colon G^{+}\to(0,\infty)$ for
+$u\in H$ and $1\le j\le m$, with the following properties.
+\begin{enumerate}
+\item[(H1)] \emph{Weights.} $|a(t)-xb|\le b$ for $t\in T$. On the
+\emph{thick set} $\Theta(u)=\{((0,1),s+u):s\in T_2\}$ each $w_{u,j}$ takes
+values between $b$ and $(1+1/(fx^{2}))\,b$, and on
+$G^{+}\setminus\Theta(u)$ it is at most $2xb/X'$.
+\item[(H2)] \emph{Thin scales.} $|G_\chi(y)|\le y/(fx^{2})$ for every
+character $\chi$ of $G$ and every $y\ge X'/3$.
+\item[(H3)] \emph{The gap.} On average over the translates,
+\[
+ \frac1{|H|}\sum_{u\in H}\operatorname{gap}(u)\le x^{1/2+C\varepsilon}P,
+ \qquad P=\frac{|T|\,m\,b\,|T_2|}{f},
+\]
+where
+\[
+ \operatorname{gap}(u)=\sum_{t\in T}\sum_{j=1}^{m}\Bigl(\mathcal A_t\bigl(a(t);w_{u,j}\bigr)-\mathcal M\bigl(a(t);w_{u,j}\bigr)\Bigr).
+\]
+\end{enumerate}
+\end{definition}
+
+The number $P$ is the mass of the thick parts: for each of the $m|T|$
+pairs $(t,j)$ the weight $w_{u,j}$ is close to $b$ on $|T_2|$ of the $f$
+points of $G^{+}$. The weights put the asking sums at the scale
+$a(t)/b$, within $1$ of $x$, on the thick sets, and at scales beyond
+$X'/3$ elsewhere, where every $G_\chi$ is negligible by (H2).
+Condition (H3) is the arithmetic heart of the matter: the gap, the excess
+of the divisibility over its expected value, is at most
+$x^{1/2+C\varepsilon}$ per unit of mass, on average over the translates. Section~\ref{k:sec:gap} derives it
+from comparison data for lattices.
+
+\begin{theorem}[One-host inequality]\label{k:thm:onehost}
+For every host at a point $x\ge10^{4}$, with constants $(C,\varepsilon)$,
+\[
+ E(x)+G_{\chi_{+}}(x)-G_{\chi_{-}}(x)-G_{\chi_{-}\chi_{+}}(x)\le2x^{1/2+C\varepsilon}.
+\]
+In particular $E(x)\le\sum_{\chi\in\Psi^{*}}|G_\chi(x)|+2x^{1/2+C\varepsilon}$.
+\end{theorem}
+
+The proof uses Chebyshev's bound
+\begin{equation}\label{k:eq:psi}
+ \psi(y)\le3y\qquad(y\ge0),
+\end{equation}
+which follows from
+$\log\binom{2v}{v}=\sum_{n\le2v}\Lambda(n)\bigl(\lfloor2v/n\rfloor-2\lfloor v/n\rfloor\bigr)\ge\psi(2v)-\psi(v)$
+and $\binom{2v}{v}\le4^{v}$, as in Lemma~\ref{lem:cheb}, and two
+regularity properties of the functions $G_\chi$.
+
+\begin{lemma}\label{k:lem:lip}
+Let $\chi$ be a character of $G$.
+\textup{(a)} For all $A,W,W'>0$,
+\[
+ \Bigl|W\,G_\chi\Bigl(\frac AW\Bigr)-W'G_\chi\Bigl(\frac A{W'}\Bigr)\Bigr|\le\frac{3A}{\min(W,W')}\,|W-W'| .
+\]
+\textup{(b)} For $x\ge3$ and $|y-x|\le1$,
+$|G_\chi(y)-(y/x)\,G_\chi(x)|\le6$, and $\le4$ if $\chi\ne\one$.
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{k:eq:ramps}, for $\chi\ne\one$ the function
+$V\mapsto V\,G_\chi(A/V)$ equals
+$\sum_n\Lambda(n)\chi^{*}(n)(A/n-V)_++A\ell(\chi)$. Each ramp is
+Lipschitz in $V$ with constant $1$ and vanishes for $V\ge A/n$, so the
+difference is at most $|W-W'|\,\psi(A/\min(W,W'))$, and \eqref{k:eq:psi}
+applies. For $\chi=\one$ there is the further term $A\log V$, of
+variation at most $A|W-W'|/\min(W,W')$; it is increasing in $V$, while
+the sum of the ramps is decreasing, so the two variations have opposite
+signs and the larger of them bounds the total.
+
+(b) The terms of $G_\chi(y)$ and $(y/x)G_\chi(x)$ outside the sums over
+$n$ are equal for $\chi\ne\one$, and for $\chi=\one$ they differ by
+$-y\log(y/x)$, of modulus at most $y|y-x|/\min(x,y)\le(x+1)/(x-1)\le2$.
+Since $(y/x)(x/n-1)=y/n-y/x$, the remaining difference is
+\[
+ \Bigl(\frac yx-1\Bigr)\sum_{n\le\min(x,y)}\Lambda(n)\chi^{*}(n)
+ \;\pm\sum_{\min(x,y)<n\le\max(x,y)}\Lambda(n)\chi^{*}(n)\,\beta_n ,
+\]
+with $\beta_n=y/n-1$ if $y>x$ and $\beta_n=y/n-y/x$ if $y<x$; in both
+cases $0\le\beta_n\le1/x$. The first term is at most $\psi(x)/x\le3$ in
+modulus by \eqref{k:eq:psi}, and the second has at most one summand, of
+modulus at most $\log(x+1)/x\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{k:thm:onehost}]
+Fix a host at $x$ and put
+$\Xi=\sum_{\chi\in\Psi}\chi(s_0)G_\chi(x)=E(x)+G_{\chi_{+}}(x)-G_{\chi_{-}}(x)-G_{\chi_{-}\chi_{+}}(x)$;
+we may assume $\Xi>0$. For $u,t\in H$ and $y>0$ let
+\[
+ \mathcal T_{u,t}(y)=\frac bf\sum_{s\in T_2}\sum_\chi\overline{\chi\bigl(\sigma(s+u-t)\bigr)}\,G_\chi(y)
+\]
+be the thick part.
+
+\emph{Step 1: the thick part.} Let $u\in H$, $t\in T$ and $1\le j\le m$,
+and write $A=a(t)$ and $W_g=w_{u,j}(\pi_t(g))$, so that
+$(x-1)b\le A\le(x+1)b$. The elements $g\in G^{-}$ with
+$\pi_t(g)\in\Theta(u)$ are exactly the $|T_2|$ elements
+$\sigma(s+u-t)$, $s\in T_2$. For them $b\le W_g\le(1+1/(fx^{2}))b$, and
+Lemma~\ref{k:lem:lip}(a) gives
+$|W_gG_\chi(A/W_g)-b\,G_\chi(A/b)|\le3A/(fx^{2})$. For the other
+$g\in G^{-}$ we have $W_g\le2xb/X'$, hence $A/W_g\ge(x-1)X'/(2x)\ge X'/3$,
+and (H2) gives $|W_gG_\chi(A/W_g)|\le A/(fx^{2})$. The balance identity
+has $f$ elements $g$, $2f$ characters and the factor $1/f$, so
+\[
+ \re\mathcal T_{u,t}\Bigl(\frac{a(t)}b\Bigr)
+ \le\mathcal A_t\bigl(a(t);w_{u,j}\bigr)-\mathcal M\bigl(a(t);w_{u,j}\bigr)+\frac{6(x+1)b}{x^{2}},
+\]
+and $6(x+1)/x^{2}\le8/x$. Since $\mathcal T_{u,t}$ does not depend on $j$,
+summing over $t\in T$ and $1\le j\le m$ gives
+\[
+ m\sum_{t\in T}\re\mathcal T_{u,t}\Bigl(\frac{a(t)}b\Bigr)\le\operatorname{gap}(u)+\frac{8|T|\,m\,b}x\qquad(u\in H).
+\]
+
+\emph{Step 2: the average over translates.} Since
+$-\sigma(s+u-t)=\sigma(t)-\tau(s)-\tau(u)$, the orthogonality of the
+characters of $H$ gives
+\[
+ \sum_{u\in H}\mathcal T_{u,t}(y)=\frac{b\,|T_2|\,|H|}{f}\sum_{\chi\in\Psi}\chi\bigl(\sigma(t)\bigr)\,G_\chi(y):
+\]
+the characters which are nontrivial on $\tau(H)$ cancel, and only the four
+characters of $\Psi$ remain. Summing Step~1 over $u\in H$, dividing by
+$|H|P$, and using (H3) and $|T_2|\ge|H|/x$, we obtain
+\[
+ \frac1{|T|}\sum_{t\in T}\re\sum_{\chi\in\Psi}\chi\bigl(\sigma(t)\bigr)G_\chi\Bigl(\frac{a(t)}b\Bigr)
+ \le x^{1/2+C\varepsilon}+\frac{8f}{x|T_2|}\le x^{1/2+C\varepsilon}+16 .
+\]
+
+\emph{Step 3: back to the point $x$.} For $t\in T$ the point $y=a(t)/b$
+satisfies $|y-x|\le1$. For $\chi\in\Psi$ we have
+$\chi(\sigma(t))=\chi(s_0)\chi(\tau(t))=\chi(s_0)$, a sign which does not
+depend on $t$, and $G_\chi$ is real because $\chi^{*}$ is real. By
+Lemma~\ref{k:lem:lip}(b),
+\[
+ \re\sum_{\chi\in\Psi}\chi\bigl(\sigma(t)\bigr)G_\chi(y)=\sum_{\chi\in\Psi}\chi(s_0)G_\chi(y)
+ \ge\frac yx\,\Xi-18\ge\Bigl(1-\frac1x\Bigr)\Xi-18 .
+\]
+Hence $(1-1/x)\,\Xi\le x^{1/2+C\varepsilon}+34$, and for $x\ge10^{4}$ the
+right side is at most $(1-1/x)\,2x^{1/2+C\varepsilon}$.
+\end{proof}
+
+The averaging loses only bounded terms. The errors in Steps~1--3 are
+bounded in absolute value, so the same argument shows that under (H1)
+and (H2) alone
+\[
+ \Bigl|\frac1{|H|P}\sum_{u\in H}\operatorname{gap}(u)-\frac{\sum_{t\in T}a(t)}{|T|\,x\,b}\,\Xi\Bigr|\le34,
+\]
+where $\sum_ta(t)/(|T|xb)$ lies between $1-1/x$ and $1+1/x$. So (H3) is
+equivalent, up to bounded terms, to the bound of
+Theorem~\ref{k:thm:onehost} for $\Xi$: the square-root saving comes from
+(H3), that is, from the comparison of divisibility with size in
+Section~\ref{k:sec:gap}, and not from the averaging.
+
+\subsection{Statement K and the proof of the estimate}\label{k:sec:K}
+
+\begin{statementK}
+There are $C\ge1$ and $\varepsilon_1>0$ such that for every $\varepsilon$
+with $0<\varepsilon<\varepsilon_1$ and every real $y$ there is
+$Y\ge\max(y,3)$ such that for every $x$ with $Y\le x\le Y^{3/2}$ there
+is a host at $x$ with constants $(C,\varepsilon)$ for which
+\[
+ G_{\chi_{-}}(x)+G_{\chi_{-}\chi_{+}}(x)-G_{\chi_{+}}(x)\le3x^{1/2+\varepsilon}.
+\]
+\end{statementK}
+
+For the hosts of Section~\ref{k:sec:construction}, $\chi_{-}^{*}=\chi_d$,
+$\chi_{+}^{*}=\chi_q$ and $(\chi_{-}\chi_{+})^{*}=\chi_q\chi_d$ are the
+quadratic characters of conductors $d$, $q$ and $qd$, and the last
+condition is an upper bound for one combination of their analogues of
+$E$, namely $G_{\chi_d}(x)+G_{\chi_q\chi_d}(x)-G_{\chi_q}(x)$. The
+construction provides it through the two-sided bounds
+$|G_\chi(x)|\le x^{1/2+\varepsilon}$ for the three characters; only the
+one-sided bound is used.
+
+\begin{theorem}\label{k:thm:KtoW}
+Statement~K implies the estimate \eqref{eq:W}, and hence
+Theorem~\ref{k:thm:fourth}.
+\end{theorem}
+
+\begin{proof}
+Let $\theta>\tfrac12$, take $C$ and $\varepsilon_1$ from Statement~K, and
+choose $\varepsilon$ with $0<\varepsilon<\varepsilon_1$ and
+$(C+1)\varepsilon\le\theta-\tfrac12$. Given $y$, Statement~K applied with
+$\max(y,10^{4},5^{1/\varepsilon})$ in place of $y$ gives $Y\ge y$ such that
+every $x\in[Y,Y^{3/2}]$ carries a host with
+$G_{\chi_{-}}(x)+G_{\chi_{-}\chi_{+}}(x)-G_{\chi_{+}}(x)\le3x^{1/2+\varepsilon}$. Since
+$x\ge10^{4}$, $x^{\varepsilon}\ge5$ and $C\ge1$,
+Theorem~\ref{k:thm:onehost} gives
+\[
+ E(x)\le3x^{1/2+\varepsilon}+2x^{1/2+C\varepsilon}\le5x^{1/2+C\varepsilon}\le x^{1/2+(C+1)\varepsilon}\le x^{\theta}.
+\]
+This is \eqref{eq:W}, and the proof of Proposition~\ref{prop:W-to-nodes}
+gives Theorem~\ref{k:thm:fourth}.
+\end{proof}
+
+Statement~K is proved in Section~\ref{k:sec:construction} from
+Statement~K$_2$, the form in which the formal proof provides the hosts:
+there the bound (H3) for the gap is replaced by comparison data for
+lattices, and Section~\ref{k:sec:gap} shows that such data give (H3).
+
+\section{The gap: divisibility against size}\label{k:sec:gap}
+
+Condition (H3) is not proved by estimating the asking sums directly. It
+is the outcome of the comparison of divisibility and size of
+Section~\ref{k:sec:principle}, made for lattices attached to the host. In
+this section we state the inequalities between their slopes which the
+construction provides, the comparison conditions (C1)--(C11), and deduce
+(H3) from them under the explicit size conditions (W1)--(W14)
+(Corollary~\ref{k:cor:H3}). Besides the inequality $\mu(N_\omega)\le\mu_{\max}(N_\omega)$, which is part
+of the data, the deduction uses only the ordering of $\R$ and
+elementary properties of the logarithm. The inequalities themselves are
+discussed in Section~\ref{k:sec:construction}.
+
+\subsection{Hermitian lattices}
+Let $\mathbb L$ be a totally complex number field of degree $n_{\mathbb L}$,
+with ring of integers $\mathcal O_{\mathbb L}$, discriminant $d_{\mathbb L}$
+and $n_\infty=n_{\mathbb L}/2$ archimedean places. A hermitian lattice over
+$\mathcal O_{\mathbb L}$ is a finitely generated projective
+$\mathcal O_{\mathbb L}$-module together with a hermitian norm at each
+archimedean place. Through the Minkowski embedding it is a lattice in a
+euclidean space, and its Arakelov slope $\hat\mu$ is minus the logarithm
+of the covolume of that lattice divided by its rank, as in
+Section~\ref{k:sec:principle}. We use the normalised slope
+$\mu=2\hat\mu+c_{\mathbb L}$, with
+$c_{\mathbb L}=-\log2+\log|d_{\mathbb L}|/n_{\mathbb L}$, and write
+$\mu_{\max}$ for the largest normalised slope of a nonzero sublattice and
+$\mu_{\min}$ for the smallest normalised slope of a nonzero quotient by a
+saturated sublattice, so that $\mu_{\min}\le\mu\le\mu_{\max}$. The height of
+a nonzero linear map $B$ between hermitian lattices is
+$h(B)=n_\infty^{-1}\sum_v\log\|B\|_v^{2}$, the sum over the archimedean
+places $v$, where $\|B\|_v$ is the operator norm at $v$.
+
+\subsection{Comparison data}\label{k:sec:data}
+Throughout this section we fix a point $x\ge3$, a number
+$\varepsilon>0$, and data $q,d,Q,H,r,m,T,T_2,b,X'$, $a(t)$ and $w_{u,j}$
+as in Definition~\ref{k:def:host} which satisfy (H1). Put
+\[
+ \mathcal A(u)=\sum_{t\in T}\sum_{j=1}^{m}\mathcal A_t\bigl(a(t);w_{u,j}\bigr),\qquad
+ \mathcal M(u)=\sum_{t\in T}\sum_{j=1}^{m}\mathcal M\bigl(a(t);w_{u,j}\bigr),\qquad
+ A=\sum_{t\in T}a(t),
+\]
+so that $\operatorname{gap}(u)=\mathcal A(u)-\mathcal M(u)$. By (H1),
+$a(t)\ge(x-1)b>0$ for every $t\in T$; in particular $A>0$.
+
+\emph{Comparison data} for these data consist of the following. First,
+real numbers $a$, $v$, $b'$, $k$, $L_V$, $L_a$, $B_0$, $N_c$, $X''$,
+$\lambda_*$, $\bar\delta$, $\bar\eta$ and $\bar\xi$, constants $c_D$,
+$c_E$, $c_h$, $c_V$, $c_M$, $c_Q$ and $c_L$, and exponents $e_D$, $e_L$
+and $e_H$. Second, for every $u\in H$: a nonempty finite set
+$\mathcal W_u$ of \emph{words}; for each word $\omega$ a weight $c_\omega>0$ and
+real numbers $V_\omega>0$, $h_\omega$, $\mathsf E_\omega$,
+$\mu(N_\omega)\le\mu_{\max}(N_\omega)$, $\mu(M_\omega)$ and
+$\mu_{\max}(M_\omega)$; and real numbers $\mu(R^{\vee})$, $\mathsf G_u$ (the
+\emph{gain}), $\mathsf F_u$, $\mathsf I_u$, $\mathsf H_u$, $\delta_u$,
+$\eta_u$ and $\xi_u$. The words and the numbers attached to them depend
+on $u$, which we suppress from the notation. In the construction the
+numbers $\mu(\cdot)$ and $\mu_{\max}(\cdot)$ are slopes of hermitian
+lattices $N_\omega$, $M_\omega$ and $R^{\vee}$, where $R$ does not depend
+on $\omega$, $h_\omega$ bounds the height of a linear map
+$B_\omega\colon N_\omega\to R^{\vee}$, and $2v$ is the root discriminant of
+the host field; the deduction below uses only the numbers, and the formal
+proof provides them in this form. The number $a$ is the size of the
+numbers $a(t)$, $L_V$ and $L_a$ are logarithmic sizes, $B_0$ and $N_c$
+are budgets for the error terms, $\mathsf I_u$ is a further loss, and
+$k$, $b'$ and $X''$ are further parameters of the construction.
+
+For $u\in H$ and real numbers $X_\omega$, $\omega\in\mathcal W_u$, let
+\[
+ \langle X_\omega\rangle_u=\frac{\sum_{\omega\in\mathcal W_u}c_\omega X_\omega}{\sum_{\omega\in\mathcal W_u}c_\omega}
+\]
+be the weighted mean; it is linear and monotone, and equal to $X$ when
+$X_\omega=X$ for every $\omega$. Put
+\[
+ s_u=\bigl\langle\mu(N_\omega)-h_\omega\bigr\rangle_u,\qquad
+ \Delta_u=\max_{\omega\in\mathcal W_u}\bigl(\mu_{\max}(N_\omega)-h_\omega\bigr)-s_u .
+\]
+Since $\mu(N_\omega)\le\mu_{\max}(N_\omega)$ for every word, the mean
+$s_u$ is at most the maximum, so that $\Delta_u\ge0$. If $\delta_u<1$,
+$\xi_u\ge0$ and $\mathsf H_u>0$, put
+\[
+ \mathsf D_u=\frac1{1-\delta_u}\Bigl(4\Delta_u\log\Bigl(1+\frac{\mathsf H_u}{\Delta_u}\Bigr)+\bigl(\eta_u+4\sqrt{\xi_u}\bigr)\mathsf H_u\Bigr),
+\]
+the term with $\Delta_u$ being read as $0$ when $\Delta_u=0$. Let
+\[
+ \log\Omega=\gE+\log\frac\pi v-\frac{L'}{L}(1,\chi_d),
+\]
+where $v$ is the number of the comparison data, and
+\[
+ \mathcal S=\sum_{t\in T}m\bigl(a(t)\log a(t)-a(t)-a(t)\log\Omega\bigr).
+\]
+Finally, the \emph{loss} is
+$\mathsf L=c_L\,|T|\,m\,b\,x^{e_L\varepsilon}$, and for a word $\omega$
+we put
+\[
+ \mathsf Q_\omega=c_Q\Bigl(\mathsf I_u+|T|\,m\Bigl(\frac ak+b'\Bigr)\log V_\omega+X''\Bigr)+1 .
+\]
+
+The comparison data satisfy the \emph{comparison conditions} if the
+following hold for every $u\in H$ and all words $\omega,\omega'\in\mathcal W_u$.
+\begin{enumerate}
+\item[(C1)] \emph{Signs.} $a\ge0$, $v>0$, $b'\ge0$, $k>0$, $c_Q\ge0$ and
+$\bar\delta<1$.
+\item[(C2)] \emph{Size.}
+\[
+ \mu(R^{\vee})+h_\omega-\mathsf F_u\le\mathcal S-A\log V_\omega+c_D|T|\,a\,L_a+c_D\,m\,(B_0+N_c)\,x^{e_D\varepsilon}.
+\]
+\item[(C3)] \emph{Exponents.} $|\mathsf E_\omega-mA\lambda_*|\le c_E\,m\,B_0$.
+\item[(C4)] \emph{Heights.}
+$\bigl|(h_\omega+A\log V_\omega)-(h_{\omega'}+A\log V_{\omega'})\bigr|\le c_h\bigl(|T|\,a\,L_a+m\,B_0\bigr)$.
+\item[(C5)] \emph{Counting.}
+\[
+ \log V_\omega\ge\sum_{j=1}^{m}\frac1f\sum_{g'\in G^{+}}\log\frac{v\,w_{u,j}(g')}\pi+m\lambda_*-c_V\,L_a\Bigl(1+\frac{m^{2}}k\Bigr),
+\]
+$\log V_\omega\le c_V\,m\,L_V$, and
+$|\log V_\omega-\log V_{\omega'}|\le c_V\log k$.
+\item[(C6)] \emph{Slopes of the lattices $M_\omega$.}
+$\mu(M_\omega)\ge-c_M|T|\,a\,L_a\,(1+m/k)$ and
+$\mu_{\max}(M_\omega)\le c_M|T|\,a\,L_a$.
+\item[(C7)] \emph{Quotients.}
+\[
+ \mu_{\max}(N_\omega)\le\mu_{\max}(M_\omega)+\mathsf G_u+\mathsf F_u-\mathsf E_\omega+c_Q\,m\,B_0,\qquad
+ \mu(N_\omega)\ge\mu(M_\omega)+\mathsf G_u+\mathsf F_u-\mathsf E_\omega-\mathsf Q_\omega .
+\]
+\item[(C8)] \emph{Divisibility.} $\mathcal A(u)\le\mathsf G_u+\mathsf L$ and
+$\mathsf I_u\le\mathsf L$.
+\item[(C9)] \emph{Slopes of the joint map.}
+$s_u\le\mu(R^{\vee})+\log|\mathcal W_u|+\mathsf D_u$.
+\item[(C10)] \emph{The bound $\mathsf H_u$.} $0<\mathsf H_u\le x^{e_H}b$.
+\item[(C11)] \emph{Parameters.} $0\le\delta_u\le\bar\delta$,
+$0\le\eta_u\le\bar\eta$ and $0\le\xi_u\le\bar\xi$.
+\end{enumerate}
+By (C1), (C10) and (C11) the number $\mathsf D_u$ in (C9) is defined.
+
+Condition (C8) is the divisibility at the inert primes: the gain is at
+least the asking sum, up to the loss. In (C2) the main term
+$\mathcal S$ is $\sum_tm\log\bigl(a(t)!/\Omega^{a(t)}\bigr)$ up to lower
+order terms;
+compare the derivatives $D^{a}\theta(0)/\Omega^{a}$ of
+Section~\ref{k:sec:principle}, and recall that
+$a!=\int_{\C}|z|^{2a}\pi^{-1}e^{-|z|^{2}}\,dz$. The first inequality of
+(C5) brings in the weights $w_{u,j}$, and with it the main term of (C2)
+becomes $\mathcal M(u)$ (Lemma~\ref{k:lem:match}); the term $mA\lambda_*$
+cancels against the exponents of (C3), which enter through the quotient
+bounds (C7) between the slopes of $N_\omega$ and those of $M_\omega$.
+Condition (C9) is a slope inequality for the joint map
+$\bigoplus_\omega B_\omega\colon\bigoplus_\omega N_\omega\to R^{\vee}$, and
+$\mathsf D_u$ is its error. The construction obtains it from a general
+inequality of this form, which holds when the weights $c_\omega$ are the
+ranks of the lattices $N_\omega$, so that $s_u$ is the rank-weighted mean
+of the numbers $\mu(N_\omega)-h_\omega$; when $\mathsf H_u\ge
+s_u-\mu_{\min}(R^{\vee})$; and when, at one archimedean place, the block
+matrices of the maps $B_\omega$ satisfy a frame-deviation condition with
+parameter $\xi_u\le\frac14$ and a frame-trace condition with parameter
+$\eta_u\ge0$, at most a proportion $\delta_u<1$ of their rows being extra
+rows. The error is small when the images of the maps are nearly
+orthogonal and each map is close to an isometry: $\eta_u$ and $\xi_u$
+measure the deviation from these properties, $\delta_u$ the proportion of
+rows lost to reducibility, and $\Delta_u$ the spread of the slopes over
+the words. The construction uses the ranks as weights, and the rank
+weights cannot be replaced by arbitrary ones: two hermitian lines of
+slopes $1$ and $-1$, embedded isometrically in their orthogonal sum and
+given the weights $1-\tau$ and $\tau$, have $s_u=1-2\tau$ and
+$\Delta_u=2\tau$, and (C9) with $\delta_u=\eta_u=\xi_u=0$ and
+$\mathsf H_u=2$ would read $1-2\tau\le\log2+8\tau\log(1+1/\tau)$, which
+fails for small $\tau$.
+
+\subsection{The pointwise bound}\label{k:sec:pointwise}
+
+\begin{lemma}[Matching of main terms]\label{k:lem:match}
+For every $u\in H$,
+\[
+ \mathcal S-A\sum_{j=1}^{m}\frac1f\sum_{g'\in G^{+}}\log\frac{v\,w_{u,j}(g')}\pi=\mathcal M(u).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $|G^{+}|=f$, the left side is
+$\sum_t\sum_ja(t)\bigl(\log a(t)-1-\log\Omega-\log(v/\pi)-\frac1f\sum_{g'}\log w_{u,j}(g')\bigr)$,
+and $\log\Omega+\log(v/\pi)=\gE-(L'/L)(1,\chi_d)$.
+\end{proof}
+
+This identity is the reason the method works: the size of the lifts and
+the divisibility expected from the inert primes agree through the term
+linear in $a$, and only error terms remain. We also need an elementary
+inequality.
+
+\begin{lemma}\label{k:lem:log}
+Let $b>0$, $X>0$, $0<y\le Xb$ and $0\le r\le r_1$. Then
+\[
+ r\log\Bigl(1+\frac yr\Bigr)\le(r_1+b)\log(1+X),
+\]
+the left side being read as $0$ when $r=0$.
+\end{lemma}
+
+\begin{proof}
+Put $t=1+X>1$. For $r=0$ the assertion holds because $r_1\ge0$, $b>0$ and
+$\log t>0$. Let $r>0$. The inequality $\log z\le z-1$, applied to
+$z=(1+y/r)/t$ and multiplied by $r$, gives
+\[
+ r\log\Bigl(1+\frac yr\Bigr)\le r\log t+\frac yt-r\Bigl(1-\frac1t\Bigr)\le r_1\log t+\frac yt .
+\]
+Finally $y/t\le Xb/(1+X)=b\,(1-1/t)\le b\log t$, by the same inequality
+applied to $z=1/t$.
+\end{proof}
+
+The error term is the following. Put
+\begin{gather*}
+ \mathcal K_0=c_V\,A\,L_a\Bigl(1+\frac{m^{2}}k\Bigr)+c_D|T|\,a\,L_a+c_D\,m\,(B_0+N_c)\,x^{e_D\varepsilon}+c_E\,m\,B_0+c_M|T|\,a\,L_a\Bigl(1+\frac mk\Bigr),\\
+ \mathcal K_1=c_M|T|\,a\,L_a\Bigl(2+\frac mk\Bigr)+c_h\bigl(|T|\,a\,L_a+m\,B_0\bigr)+(2c_E+c_Q)\,m\,B_0+c_V\,A\log k,\\
+ \mathcal Q=c_Q\,\mathsf L+c_Q\,c_V\,|T|\,m^{2}\Bigl(\frac ak+b'\Bigr)L_V+c_Q\,X''+1,
+\end{gather*}
+and, for $u\in H$,
+\begin{equation}\label{k:eq:err}
+ \operatorname{Err}(u)=\mathcal K_0+\log|\mathcal W_u|+\mathsf L+\mathcal Q
+ +\frac{4\log\bigl(1+x^{e_H}\bigr)\,(\mathcal K_1+\mathcal Q+b)+\bigl(\bar\eta+4\sqrt{\bar\xi}\bigr)\,x^{e_H}\,b}{1-\bar\delta}.
+\end{equation}
+Only the term $\log|\mathcal W_u|$ depends on $u$. The number
+$\mathcal K_0$ collects the errors of the size bound, the counting, the
+exponents and the slopes of the lattices $M_\omega$; $\mathcal Q$ bounds
+the errors $\mathsf Q_\omega$ of the quotient bound, and
+$\mathcal K_1+\mathcal Q$ bounds the spread $\Delta_u$.
+
+\begin{proposition}[Pointwise bound]\label{k:prop:gap}
+If the comparison data satisfy the comparison conditions, then
+$\operatorname{gap}(u)\le\operatorname{Err}(u)$ for every $u\in H$.
+\end{proposition}
+
+\begin{proof}
+Fix $u\in H$; recall that $A>0$ and that the number $\mathsf D_u$ is
+defined.
+
+\emph{Step 1: the errors of the quotient bound.} By (C1) the coefficient
+$c_Q|T|m(a/k+b')$ of $\log V_\omega$ in $\mathsf Q_\omega$ is
+nonnegative. Hence the second inequality of (C5), and the second
+inequality of (C8) multiplied by $c_Q\ge0$, give
+$\mathsf Q_\omega\le\mathcal Q$ for every word, so that
+$\langle\mathsf Q_\omega\rangle_u\le\mathcal Q$.
+
+\emph{Step 2: a lower bound for $s_u$.} Let $\omega$ be a word. By the
+first inequality of (C5), multiplied by $A>0$, and
+Lemma~\ref{k:lem:match},
+\[
+ \mathcal S-A\log V_\omega\le\mathcal M(u)-mA\lambda_*+c_V\,A\,L_a\Bigl(1+\frac{m^{2}}k\Bigr),
+\]
+so that (C2) gives
+\[
+ \mathsf F_u-h_\omega\ge\mu(R^{\vee})-\mathcal M(u)+mA\lambda_*-c_V\,A\,L_a\Bigl(1+\frac{m^{2}}k\Bigr)-c_D|T|\,a\,L_a-c_D\,m\,(B_0+N_c)\,x^{e_D\varepsilon}.
+\]
+By the second inequality of (C7), the first of (C6) and the upper bound
+$\mathsf E_\omega\le mA\lambda_*+c_Em B_0$ of (C3),
+\[
+ \mu(N_\omega)-\mathsf F_u\ge\mathsf G_u-mA\lambda_*-c_E\,m\,B_0-c_M|T|\,a\,L_a\Bigl(1+\frac mk\Bigr)-\mathsf Q_\omega .
+\]
+Adding the last two inequalities, the terms $mA\lambda_*$ cancel, and
+\[
+ \mu(N_\omega)-h_\omega\ge\mathsf G_u+\mu(R^{\vee})-\mathcal M(u)-\mathcal K_0-\mathsf Q_\omega .
+\]
+Taking the mean over the words and using Step~1,
+\begin{equation}\label{k:eq:lower}
+ s_u\ge\mathsf G_u+\mu(R^{\vee})-\mathcal M(u)-\mathcal K_0-\mathcal Q .
+\end{equation}
+
+\emph{Step 3: the spread.} Let $\omega,\omega'$ be words. The first
+inequality of (C7) at $\omega$ and the second at $\omega'$ give
+\begin{align*}
+ &\bigl(\mu_{\max}(N_\omega)-h_\omega\bigr)-\bigl(\mu(N_{\omega'})-h_{\omega'}\bigr)\\
+ &\qquad\le\mu_{\max}(M_\omega)-\mu(M_{\omega'})+(\mathsf E_{\omega'}-\mathsf E_\omega)+(h_{\omega'}-h_\omega)+c_Q\,m\,B_0+\mathsf Q_{\omega'} ;
+\end{align*}
+the terms $\mathsf G_u+\mathsf F_u$ have cancelled. By (C6),
+$\mu_{\max}(M_\omega)-\mu(M_{\omega'})\le c_M|T|\,a\,L_a(2+m/k)$. By (C3),
+$\mathsf E_{\omega'}-\mathsf E_\omega\le2c_E\,m\,B_0$. By (C4) and the
+last inequality of (C5), with $A>0$,
+\[
+ h_{\omega'}-h_\omega\le c_h\bigl(|T|\,a\,L_a+m\,B_0\bigr)+A\bigl(\log V_\omega-\log V_{\omega'}\bigr)\le c_h\bigl(|T|\,a\,L_a+m\,B_0\bigr)+c_V\,A\log k .
+\]
+Hence
+$\mu(N_{\omega'})-h_{\omega'}\ge\mu_{\max}(N_\omega)-h_\omega-\mathcal K_1-\mathsf Q_{\omega'}$
+for all words $\omega'$. Taking the mean over $\omega'$ and using Step~1,
+$s_u\ge\mu_{\max}(N_\omega)-h_\omega-\mathcal K_1-\mathcal Q$, and the
+maximum over $\omega$ gives
+\[
+ 0\le\Delta_u\le\mathcal K_1+\mathcal Q .
+\]
+
+\emph{Step 4: an upper bound for $s_u$.} By Step~3 and (C10),
+Lemma~\ref{k:lem:log}, applied with $r=\Delta_u$,
+$r_1=\mathcal K_1+\mathcal Q$, $y=\mathsf H_u$ and $X=x^{e_H}$, gives
+\[
+ \Delta_u\log\Bigl(1+\frac{\mathsf H_u}{\Delta_u}\Bigr)\le\log\bigl(1+x^{e_H}\bigr)\,(\mathcal K_1+\mathcal Q+b).
+\]
+By (C10) and (C11),
+$0\le(\eta_u+4\sqrt{\xi_u})\,\mathsf H_u\le(\bar\eta+4\sqrt{\bar\xi})\,x^{e_H}b$,
+and $1-\delta_u\ge1-\bar\delta>0$. Since the bracket in the definition of
+$\mathsf D_u$ is nonnegative, $\mathsf D_u$ is at most the fraction in
+\eqref{k:eq:err}, and (C9) gives
+\begin{equation}\label{k:eq:upper}
+ s_u\le\mu(R^{\vee})+\log|\mathcal W_u|+\frac{4\log\bigl(1+x^{e_H}\bigr)\,(\mathcal K_1+\mathcal Q+b)+\bigl(\bar\eta+4\sqrt{\bar\xi}\bigr)\,x^{e_H}\,b}{1-\bar\delta}.
+\end{equation}
+
+\emph{Step 5: conclusion.} In \eqref{k:eq:lower} and \eqref{k:eq:upper}
+the slope $\mu(R^{\vee})$ cancels, and we obtain
+$\mathsf G_u-\mathcal M(u)\le\operatorname{Err}(u)-\mathsf L$. By the first
+inequality of (C8), $\operatorname{gap}(u)=\mathcal A(u)-\mathcal M(u)\le
+\mathsf G_u+\mathsf L-\mathcal M(u)\le\operatorname{Err}(u)$.
+\end{proof}
+
+\subsection{Sizes and the exponent \texorpdfstring{$\tfrac12$}{1/2}}\label{k:sec:sizes}
+The error term is compared with the bracket
+\[
+ \mathcal B=|T|\,a\Bigl(1+\frac{m^{2}}k\Bigr)+m\,(B_0+N_c).
+\]
+
+\begin{lemma}[Sizes]\label{k:lem:sizes}
+Suppose that
+\[
+ a\le2xb,\qquad B_0\le2|H|\,m\,b\,x^{\varepsilon},\qquad N_c\le\frac{|T_2|\,k\,b\,x^{2\varepsilon}}{|H|^{2}},
+\]
+that $|T|\ge x^{-\varepsilon}|H|$ and $|T_2|\ge x^{-\varepsilon}|H|$, and
+that $x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon}$ and
+$xm\le k\le|H|^{2}x^{1/2}$. Then $\mathcal B\le14\,x^{1/2+4\varepsilon}P$.
+\end{lemma}
+
+\begin{proof}
+Since $m>0$ and $k>0$, the hypotheses give
+\[
+ \mathcal B\le2xb\,|T|\Bigl(1+\frac{m^{2}}k\Bigr)+2|H|\,m^{2}b\,x^{\varepsilon}+\frac{|T_2|\,k\,m\,b\,x^{2\varepsilon}}{|H|^{2}} .
+\]
+Divided by $P=|T|mb|T_2|/(2|H|)$, the three terms are
+\[
+ \frac{4x|H|}{|T_2|}\Bigl(\frac1m+\frac mk\Bigr)\le4x^{1+\varepsilon}\Bigl(\frac1m+\frac mk\Bigr),\qquad
+ \frac{4|H|^{2}m\,x^{\varepsilon}}{|T|\,|T_2|}\le4m\,x^{3\varepsilon},\qquad
+ \frac{2k\,x^{2\varepsilon}}{|H|\,|T|}\le\frac{2k\,x^{3\varepsilon}}{|H|^{2}} .
+\]
+Since $1/m\le x^{-1/2+\varepsilon}$, $m/k\le1/x$, $m\le x^{1/2+\varepsilon}$
+and $k/|H|^{2}\le x^{1/2}$, they are at most
+$4x^{1/2+2\varepsilon}+4x^{\varepsilon}\le8x^{1/2+2\varepsilon}$,
+$4x^{1/2+4\varepsilon}$ and $2x^{1/2+3\varepsilon}$, and their sum is at
+most $14x^{1/2+4\varepsilon}$.
+\end{proof}
+
+Here is where the exponent $\tfrac12$ comes from. Up to factors
+$x^{O(\varepsilon)}$ the three terms of $\mathcal B/P$ are of the orders
+\[
+ \frac xm+\frac{xm}k,\qquad m,\qquad\frac k{|H|^{2}} .
+\]
+The first two balance when $m$ is of the order of $\sqrt x$, the length
+of the chain of lifts in Section~\ref{k:sec:principle}, and $k$ and $|H|$
+are chosen so that the other terms are no larger. The first term comes
+from the error terms proportional to $|T|\,a$: those of the counting, the
+heights, the slopes of the lattices $M_\omega$, the quotients, the loss,
+the trace condition below and part of the size bound. The second comes
+from the budget $B_0$, which enters the size bound, the exponents, the
+heights and the quotients, and the third from the budget $N_c$, which
+enters only the size bound. Alp\"oge records that a precise computation
+of the cost of each lift shows that one would stop at the exponent
+$\tfrac23$ a priori, and that a step of ``division'' is needed
+\cite[p.~4, item~14]{Alpoge}; in the construction this step contains the
+size bound \textup{(C2)}.
+
+\subsection{The error terms}\label{k:sec:errors}
+We bound $\operatorname{Err}(u)$ by a power of $x^{\varepsilon}$ times
+$\mathcal B$, under size conditions on the comparison data.
+
+\begin{definition}[Size conditions]\label{k:def:sizecond}
+Let $e_K\ge0$ and $K$ be real numbers. The comparison data satisfy the
+\emph{size conditions} with parameters $(e_K,K)$ if the following hold.
+\begin{enumerate}
+\item[(W1)] $x\ge1$ and $0<\varepsilon\le1$.
+\item[(W2)] $b\ge1$ and $xb\le a$.
+\item[(W3)] $|T|\ge1$.
+\item[(W4)] $m\le x^{1/2+\varepsilon/2}$ and $xm\le k$.
+\item[(W5)] $1\le k\le x^{e_K}$ and $k\le a$.
+\item[(W6)] $0\le L_V\le2x^{\varepsilon}$ and $0\le L_a\le2x^{\varepsilon}$.
+\item[(W7)] $b'\ge0$ and $kb'\le a$.
+\item[(W8)] $0\le X''\le a$.
+\item[(W9)] $0\le a(t)\le2a$ for every $t\in T$.
+\item[(W10)] $B_0\ge0$ and $N_c\ge0$.
+\item[(W11)] $|\mathcal W_u|\le2^{k}$ for every $u\in H$.
+\item[(W12)] $\bar\delta\le\frac12$, $\bar\eta\ge0$ and $\bar\xi\ge0$.
+\item[(W13)] $c_D,c_E,c_h,c_V,c_M,c_Q,c_L\in[0,K]$, and $e_D,e_L,e_H\ge0$.
+\item[(W14)] \emph{Trace condition.}
+$\bigl(\bar\eta+4\sqrt{\bar\xi}\bigr)\,x^{e_H}\,b\le K\,x^{\varepsilon}\,|T|\,a$.
+\end{enumerate}
+We say that $x$ is \emph{large} if
+\begin{equation}\label{k:eq:large}
+ \log x\le x^{\varepsilon}\qquad\text{and}\qquad x^{\varepsilon}\ge6300\,(1+K)^{2}(1+e_H)(1+e_K).
+\end{equation}
+\end{definition}
+
+For the data fixed in Section~\ref{k:sec:data}, (W1) holds as soon as
+$\varepsilon\le1$, (W3) holds because $T$ is nonempty, and (W9) follows
+from (H1), (W1) and (W2), since $0<a(t)\le(x+1)b\le2xb\le2a$. For fixed
+$\varepsilon$, $K$, $e_H$ and $e_K$, both conditions in
+\eqref{k:eq:large} hold for all sufficiently large $x$.
+
+\begin{proposition}[The error under the size conditions]\label{k:prop:errors}
+Suppose that the comparison data satisfy the size conditions with
+parameters $(e_K,K)$ and that $\log x\le x^{\varepsilon}$, and put
+$y=x^{\varepsilon}$ and $M=(1+K)^{2}(1+e_H)(1+e_K)$. Then
+\[
+ \operatorname{Err}(u)\le150M\bigl(y^{2}+y^{e_D}+y^{1+e_L}\bigr)\mathcal B\qquad\text{for every }u\in H .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $u\in H$. All numbers below are nonnegative, by the size conditions.
+By (W1), (W2) and (W4), $b\le xb\le a$, $mb\le a$ and $m\le xm\le k$, so
+$m/k\le1$. By (W9), $A\le2|T|a$. By (W2), (W3) and (W10),
+\[
+ 1\le b\le a\le|T|\,a\le|T|\,a\Bigl(1+\frac{m^{2}}k\Bigr)\le\mathcal B,\qquad
+ m\,B_0\le m(B_0+N_c)\le\mathcal B,
+\]
+so that also $|T|\,m\,b\le\mathcal B$. By (W6), $L_V,L_a\le2y$. By (W11)
+and (W5), $\log|\mathcal W_u|\le k\le a\le\mathcal B$; by (W8),
+$X''\le\mathcal B$; by (W7), $|T|\,m^{2}(a/k+b')\le2|T|\,a\,m^{2}/k\le2\mathcal B$.
+By (W5), (W13) and $\log x\le y$, we have $\log k\le e_Ky$ and
+$\log(1+x^{e_H})\le\log2+e_H\log x\le(1+e_H)y$. By (W12),
+$(1-\bar\delta)^{-1}\le2$; by (W14) the trace term is at most
+$Ky|T|a\le Ky\mathcal B$; and the constants $c_D,\dots,c_L$ lie in $[0,K]$
+by (W13).
+
+Inserting these bounds term by term gives
+\begin{gather*}
+ \mathcal K_0\le K\bigl(10y+y^{e_D}+1\bigr)\mathcal B,\qquad
+ \mathsf L\le Ky^{e_L}\mathcal B,\qquad
+ \mathcal Q\le\bigl(K^{2}y^{e_L}+4K^{2}y+K+1\bigr)\mathcal B,\\
+ \mathcal K_1\le K\bigl((8+2e_K)y+4\bigr)\mathcal B ;
+\end{gather*}
+for instance, the first term of $\mathcal K_0$ is
+$c_VAL_a(1+m^{2}/k)\le K\cdot2|T|a\cdot2y\,(1+m^{2}/k)\le4Ky\mathcal B$, its
+third term is at most $Ky^{e_D}\mathcal B$, and the last term of
+$\mathcal K_1$ is $c_VA\log k\le K\cdot2|T|a\cdot e_Ky\le2Ke_Ky\mathcal B$.
+Since $y\ge1$ and $b\le\mathcal B$, it follows that
+\[
+ \mathcal K_0+\log|\mathcal W_u|+\mathsf L+\mathcal Q\le
+ \bigl(Ky^{e_D}+12(1+K)^{2}y+2(1+K)^{2}y^{e_L}\bigr)\mathcal B
+\]
+and
+$\mathcal K_1+\mathcal Q+b\le\bigl(15(1+K)^{2}(1+e_K)y+K^{2}y^{e_L}\bigr)\mathcal B$.
+Hence the fraction in \eqref{k:eq:err} is at most
+$2\bigl(4(1+e_H)y(\mathcal K_1+\mathcal Q+b)+Ky\mathcal B\bigr)\le
+(122My^{2}+8My^{1+e_L})\mathcal B$, and adding,
+$\operatorname{Err}(u)\le M(134y^{2}+y^{e_D}+10y^{1+e_L})\mathcal B$.
+\end{proof}
+
+\begin{remark}\label{k:rem:trace}
+Under (W1)--(W13), and if $\bar\delta\ge0$, every term of
+$\operatorname{Err}(u)$ is nonnegative, and the fraction in
+\eqref{k:eq:err} is at least the trace term
+$(\bar\eta+4\sqrt{\bar\xi})\,x^{e_H}b$. So
+Proposition~\ref{k:prop:errors} requires a bound for the trace term of
+the size of the bound there; since (W1)--(W13)
+do not restrict the exponent $e_H$, bounds for $\bar\eta$ and $\bar\xi$
+by constants would not suffice. The rate in (W14) comes
+from the near-orthogonality of the blocks
+(Section~\ref{k:sec:lattices}).
+\end{remark}
+
+\begin{corollary}\label{k:cor:H3}
+Suppose that the comparison data satisfy the comparison conditions and
+the size conditions with parameters $(e_K,K)$, that $x$ is large, and
+that
+\[
+ a\le2xb,\qquad B_0\le2|H|\,m\,b\,x^{\varepsilon},\qquad N_c\le\frac{|T_2|\,k\,b\,x^{2\varepsilon}}{|H|^{2}},
+\]
+$|T|\ge x^{-\varepsilon}|H|$, $|T_2|\ge x^{-\varepsilon}|H|$,
+$m\ge x^{1/2-\varepsilon}$ and $k\le|H|^{2}x^{1/2}$. Put
+$\nu=\max(2,e_D,1+e_L)$. Then
+\[
+ \operatorname{gap}(u)\le x^{1/2+(5+\nu)\varepsilon}P\qquad\text{for every }u\in H .
+\]
+In particular the data satisfy (H3) with $C=5+\nu$, and with $C=7$ if
+$e_D\le2$ and $e_L=0$.
+\end{corollary}
+
+\begin{proof}
+Let $u\in H$ and $y=x^{\varepsilon}$. The hypotheses of
+Lemma~\ref{k:lem:sizes} hold, those not assumed here being
+$m\le x^{1/2+\varepsilon/2}\le x^{1/2+\varepsilon}$ and $xm\le k$, by (W4).
+By Propositions~\ref{k:prop:gap} and~\ref{k:prop:errors} and that lemma,
+\[
+ \operatorname{gap}(u)\le150M\cdot3y^{\nu}\cdot14x^{1/2+4\varepsilon}P=6300M\,x^{1/2+(4+\nu)\varepsilon}P,
+\]
+and $6300M\le x^{\varepsilon}$ because $x$ is large. Condition (H3) asks
+only for the mean of $\operatorname{gap}(u)$ over $u\in H$, which is at
+most the bound just proved for every $u$.
+\end{proof}
+
+In the construction $b=\exp(x^{\varepsilon})$, and the comparison data
+satisfy the comparison conditions and the size conditions, with $e_D=2$
+and $e_L=0$. Moreover $xb\le a\le2xb$, $B_0\le2|H|\,m\,b\,x^{\varepsilon}$,
+$N_c\le|T_2|\,k\,b\,x^{2\varepsilon}/|H|^{2}$,
+$|T|\ge\frac12x^{-\varepsilon/8}|H|$, $|T_2|\ge x^{-\varepsilon}|H|$,
+$x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}$ and
+$xm\le k\le|H|^{2}x^{1/2-\varepsilon}$. Hence
+Corollary~\ref{k:cor:H3} applies when $x$ is large, since then
+$x^{7\varepsilon/8}\ge6300^{7/8}>2$ gives $|T|\ge x^{-\varepsilon}|H|$, and it
+gives (H3) with $C=7$. The
+exponents $e_D$ and $e_L$ are fixed before $\varepsilon$ is chosen, so
+that $C=7$ is a constant, as Statement~K requires.
+
+\section{Statement K from the formal proof}\label{k:sec:construction}
+
+Statement~K is deduced from a statement of the same kind, Statement~K$_2$,
+in which the bound (H3) for the gap is replaced by comparison data for
+lattices as in Section~\ref{k:sec:gap}. Statement~K$_2$ follows from
+theorems of the formal proof. In Section~\ref{k:sec:K2} we state it and prove that it
+implies Statement~K. The rest of the section describes how the formal
+proof establishes Statement~K$_2$. Its arithmetic part rests on two
+propositions, which we state exactly (Propositions~\ref{k:prop:pair}
+and~\ref{k:prop:window}); we prove that they can be used on a common
+window (Lemma~\ref{k:lem:common}) and that the hosts built from them
+satisfy the thin-scale condition (H2) (Proposition~\ref{k:prop:large}).
+The geometric part, the construction of the lattices and of their
+comparison data, is sketched.
+
+\subsection{Fields and Artin maps}\label{k:sec:fields}
+For an integer $e\ge2$ and primes $q\equiv3\pmod8$ and
+$d\equiv7\pmod{16}$, the field $\mathbb E$ of type $(e,q,d)$ is the
+compositum of the maximal real subfield of $\mathbb Q(\zeta_{2^{e+2}})$
+with $\mathbb Q(\sqrt{-q})$ and $\mathbb Q(\sqrt{-d})$. It has complex
+multiplication, is abelian over $\mathbb Q$ and is contained in
+$\mathbb Q(\zeta_N)$ with $N=Qqd$ and $Q=2^{e+2}$, and its Galois group is
+$\{\pm1\}^{2}\times H$ with $H$ cyclic of order $2^{e}$: an element is
+given by its actions on $\sqrt{-q}$ and on $\sqrt{-d}$ and by its image in
+$(\Z/2^{e+2})^{\times}/\{\pm1\}\cong H$. On the classes
+$u\in(\Z/N)^{\times}$ the Artin map gives the signs $\chi_q(u)=(u/q)$ and
+$\chi_d(u)=(u/d)$, the Legendre symbols, and the image of $u$ in
+$(\Z/2^{e+2})^{\times}/\{\pm1\}$. Exchanging the two signs gives a
+homomorphism $r$ which satisfies \eqref{k:eq:r}; with $Q=2^{e+2}$ the data
+$q,d,Q,H,r$ are as in Section~\ref{k:sec:hosts} as soon as $(-d/q)=1$, and
+the characters $\chi^{*}$,
+$\chi\in\Psi^{*}$, are $\chi_q$, $\chi_d$ and $\chi_q\chi_d$. The real
+characters of $H$ correspond to the trivial character and to the even
+quadratic character $\chi_8$ of conductor $8$, given by
+$\chi_8(n)=(-1)^{(n^{2}-1)/8}$ for odd $n$, so the real characters
+$\chi^{*}$ of $G$ are the products of $1$, $\chi_q$, $\chi_d$,
+$\chi_q\chi_d$ with $1$ and $\chi_8$. At the scale $x$ one takes
+$e=e(x)=\lceil(2+8\varepsilon)\log_2x\rceil$, so that
+$x^{2+8\varepsilon}\le|H|\le2x^{2+8\varepsilon}$.
+
+\subsection{Statement K\texorpdfstring{$_2$}{2}}\label{k:sec:K2}
+
+\begin{statementKtwo}
+There are $e_D,e_L\ge0$ and $\varepsilon_1>0$ such that for every
+$\varepsilon$ with $0<\varepsilon<\varepsilon_1$ there are constants
+$K,e_H,e_K\ge0$ with the following property. For every real $y$ there is
+$Y\ge\max(y,3)$ such that for every $x$ with $Y\le x\le Y^{3/2}$ there
+are the data of a host at $x$ satisfying \textup{(H1)} and \textup{(H2)},
+together with comparison data for them which satisfy
+the comparison conditions with exponents at most $e_D$, $e_L$ and
+$e_H$, the size conditions with parameters $(e_K,K)$, and the bounds for
+$a$, $B_0$, $N_c$, $|T|$, $|T_2|$, $m$ and $k$ in
+Corollary~\ref{k:cor:H3}, for which
+\[
+ G_{\chi_{-}}(x)+G_{\chi_{-}\chi_{+}}(x)-G_{\chi_{+}}(x)\le3x^{1/2+\varepsilon}.
+\]
+\end{statementKtwo}
+
+\begin{theorem}\label{k:thm:K2toK}
+Statement~K$_2$ implies Statement~K, with $C=5+\max(2,e_D,1+e_L)$.
+\end{theorem}
+
+\begin{proof}
+Let $0<\varepsilon<\varepsilon_1$, take $K,e_H,e_K$ from
+Statement~K$_2$, and let $x_*$ be such that every $x\ge x_*$ is large in
+the sense of \eqref{k:eq:large} for these constants. Comparison data as
+in Statement~K$_2$ have exponents $e_D'\le e_D$, $e_L'\le e_L$ and
+$e_H'\le e_H$; since \eqref{k:eq:large} only becomes weaker when $e_H$
+decreases, every $x\ge x_*$ is large for $e_H'$ as well, and
+Corollary~\ref{k:cor:H3} gives (H3) with $5+\max(2,e_D',1+e_L')$ in place
+of $C$, hence, as $x\ge1$, with $C=5+\max(2,e_D,1+e_L)$. Given $y$,
+apply Statement~K$_2$ with $\max(y,x_*)$ in place of $y$. For every
+$x\in[Y,Y^{3/2}]$ the data it provides satisfy (H1), (H2) and (H3), so
+they form a host at $x$ with constants $(C,\varepsilon)$, and the
+condition on the three characters is the one of Statement~K. Finally
+$C\ge7\ge1$.
+\end{proof}
+
+Statement~K$_2$ follows from theorems of the formal proof \cite{Lean},
+with $e_D=2$ and $e_L=0$, so that $C=7$ in Theorem~\ref{k:thm:K2toK}. More precisely, the formal proof provides, at the
+points $x$ of intervals $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, hosts
+with the following properties. They satisfy $|a(t)-xb|\le b$; their
+weights lie between $b$ and $b+\eta_0$ on the thick sets, with
+$6f(x+1)\eta_0\le b/x$, and are at most $2b'$ elsewhere, with
+$b'X'\le xb$; and $|G_\chi(y)|\le\lambda y$ for $y\ge X'/3$, with
+$2f(x+1)\lambda\le1/x$. This gives (H1) and (H2). Their comparison data
+satisfy the comparison and size conditions of Section~\ref{k:sec:gap} and
+the bounds listed at the end of Section~\ref{k:sec:errors}. In the formal
+proof these data are indexed by a finite set of rows which maps onto $H$;
+for each $u\in H$ we choose one row above $u$, and the identification of
+the data along this map gives the asking sum $\mathcal A(u)$ for that row,
+so that the data are indexed by $H$ as in Section~\ref{k:sec:gap}. Their
+three characters satisfy
+$|G_\chi(x)|\le x^{1/2+\varepsilon}$, which gives the last condition. A
+deduction of \eqref{eq:W} from these theorems, by an earlier form of the
+argument of Sections~\ref{k:sec:onehost}--\ref{k:sec:gap} which uses the
+bound $|(L'/L)(1,\chi^{*})|\le4\log x$ in place of
+Lemma~\ref{k:lem:lip}(b), has been checked in Lean.
+
+\subsection{The auxiliary primes}
+
+\begin{proposition}[Alp\"oge]\label{k:prop:pair}
+Let $0<\varepsilon<\frac1{52}$ and $J\ge1$. For every sufficiently large
+$U$ there are primes $q$ and $d$ with the following properties, where
+$z=U^{\varepsilon/5}$.
+\begin{enumerate}
+\item[(a)] $q\equiv3\pmod8$, $d\equiv7\pmod{16}$, $q\mid d+1$, and $p\mid
+d+1$ for every odd prime $p\le z$; moreover $\frac12z<\log q\le z$ and
+$\frac12z\log^{2}U<\log d\le z\log^{2}U$.
+\item[(b)] For $\chi=\chi_q,\chi_d,\chi_q\chi_d$ and every
+$y\in[U,U^{J}]$, $|G_\chi(y)|\le y^{1/2+\varepsilon/2}$.
+\item[(c)] For $\chi=\chi_q,\chi_d,\chi_q\chi_d$ and every real primitive
+character $\phi$ of conductor dividing $8$, $L(s,\phi\chi)$ has no zero
+with $\re s>1-\frac1{400}$ and $|\im s|\le8\exp\bigl(z+jz\log^{2}U\bigr)$,
+where $j=1$ if $d$ divides the conductor of $\chi$ and $j=0$ otherwise.
+\end{enumerate}
+\end{proposition}
+
+Here $G_\chi$ is defined for the primitive character $\chi$ as in
+Section~\ref{k:sec:hosts}. The formal statement also gives
+$|(L'/L)(1,\chi)|\le4\log y$ for these $y$; this follows from (b), since
+$(L'/L)(1,\chi)=G_\chi(y)/y-\sum_{n\le y}\Lambda(n)\chi(n)(1/n-1/y)$ and
+$\sum_{n\le y}\Lambda(n)/n=\log y+O(1)$. The moduli are astronomically larger than $y$,
+so (b) is not a statement about a fixed character as $y\to\infty$; it is
+a statement about well chosen moduli. The primes are selected in two
+stages, first $q$ and then $d$. At each stage the candidates are the
+primes of a range in a prescribed residue class: $q\equiv3\pmod8$ at the
+first stage, and at the second the class of $d$ given by (a), modulo
+$16q\prod_{3\le p\le z}p$. The candidates are counted with a smooth weight
+$w(p/U)\log p$, and a mean-square estimate over the modulus, together
+with an estimate for the zeros of Dirichlet $L$-functions near the line
+$\re s=1$, shows that the exclusions leave positive weight in each
+prescribed class; so suitable primes remain. By (a),
+$(-d/q)=1$ and every odd prime $p\le z$ splits in $\mathbb Q(\sqrt{-d})$,
+as does $2$; so no prime below $z$ is inert.
+
+\subsection{The cohomological window}
+For a number field $\mathbb E$, a prime $l$ and an integer $i\ge1$, let
+$\operatorname{len}_l(\mathbb E,i)$ be the length of the group of classes
+in $H^{1}(\operatorname{Gal}(\overline{\mathbb Q}/\mathbb E),\mathbb Q_l/\Z_l(-i))$
+which are unramified outside $l$ and locally trivial at the places above
+$l$. We say that $\mathbb E$ satisfies the \emph{cohomological bound}
+with cutoff $t$ and bound $B$ if
+\begin{equation}\label{k:eq:V}
+ \sum_{l\in S}\log l\sum_{1\le i<t}\operatorname{len}_l(\mathbb E,i)\le B
+\end{equation}
+for every finite set $S$ of primes.
+
+\begin{proposition}[Alp\"oge]\label{k:prop:window}
+Let $0<\varepsilon<\frac1{52}$. There are $J\ge1$ and $X_0$ such that for
+every $A\ge X_0$ and every pair $q,d$ which satisfies \textup{(a)} of
+Proposition~\ref{k:prop:pair} at the scale $U=A^{1/J}$ there is $W$ with
+$U\le W$ and $W^{2}\le A$ such that, for every $x\in[W,W^{2}]$, the field
+of type $(e(x),q,d)$ satisfies the cohomological bound with cutoff
+$\lfloor x^{401}\rfloor$ and bound $\exp(\frac12x^{\varepsilon})$.
+\end{proposition}
+
+These classes measure the denominators of the lattice maps of
+Section~\ref{k:sec:gap}: they are the classes which cannot be removed by
+twisting, and Alp\"oge describes the bound as a significant weakening of
+Vandiver's conjecture \cite[p.~4, item~17]{Alpoge}. The proof has three
+parts. The $2$-primary parts are bounded along the dyadic tower of
+fields. At an odd prime $l$ the group splits into the parts on which
+complex conjugation acts by $(-1)^{i+1}$ and by $(-1)^{i}$. The first is
+bounded through the $l$-adic valuations of the generalized Bernoulli
+numbers $B_{i+1,\psi}$, which are nonzero exactly for the characters
+$\psi$ of $\operatorname{Gal}(\mathbb E/\mathbb Q)$ with
+$\psi(-1)=(-1)^{i+1}$, and the product formula turns these bounds into a
+bound for the sum over $l$. The second is the deepest part of the
+argument. It is bounded by means of the Galois representations attached
+to automorphic representations (Section~\ref{k:sec:inputs}), separately
+in the range $l-1\nmid2i$, in the resonant range $l-1\mid2i$ with $i\ge2$,
+and in the remaining resonant case $l=3$, $i=1$.
+
+\subsection{Common windows}
+
+\begin{lemma}\label{k:lem:common}
+Let $0<\varepsilon<\frac1{52}$, and let $J$ be as in
+Proposition~\ref{k:prop:window}. For every $y_0$ there are $W\ge y_0$, a
+scale $U$ and primes $q,d$ satisfying \textup{(a)}--\textup{(c)} of
+Proposition~\ref{k:prop:pair} at $U$, such that every $x\in[W,W^{3/2}]$
+satisfies $x^{1/J}\le U\le x$ and $|G_\chi(x)|\le x^{1/2+\varepsilon}$ for
+$\chi=\chi_q,\chi_d,\chi_q\chi_d$, and the field of type $(e(x),q,d)$
+satisfies the cohomological bound with cutoff $\lfloor x^{400}\rfloor$
+and bound $\exp(\frac12x^{\varepsilon})$.
+\end{lemma}
+
+\begin{proof}
+Take $J$ and $X_0$ from Proposition~\ref{k:prop:window}. Given $y_0$,
+choose $A\ge X_0$ so large that $U=A^{1/J}$ exceeds $y_0$ and the
+threshold of Proposition~\ref{k:prop:pair} for this $J$, and choose $q,d$
+at $U$ by Proposition~\ref{k:prop:pair}. Proposition~\ref{k:prop:window},
+applied to this pair, gives $W\ge U$ with $W^{2}\le A$. For
+$x\in[W,W^{3/2}]$ we have $U\le x\le W^{2}\le A=U^{J}$, so $x^{1/J}\le U$,
+and (b) of Proposition~\ref{k:prop:pair} applies at $y=x$. Since
+$x\in[W,W^{2}]$, Proposition~\ref{k:prop:window} gives the cohomological
+bound with cutoff $\lfloor x^{401}\rfloor$, and the left side of
+\eqref{k:eq:V} does not decrease with the cutoff.
+\end{proof}
+
+The point of the lemma is that both estimates hold for the fields made
+from the same pair $q,d$, throughout one interval $[W,W^{3/2}]$; two
+separate statements about arbitrarily late intervals would not suffice.
+The lemma supplies the arithmetic data on which the geometric
+construction of Section~\ref{k:sec:params} is run; that construction
+returns hosts of its own, and the estimates of Statement~K$_2$ are taken
+at those hosts.
+
+\subsection{The large scale}\label{k:sec:large}
+The thin-scale condition (H2) is classical once the conductors are small
+and exceptional zeros are excluded, and we prove it for the hosts built
+from a pair as in Proposition~\ref{k:prop:pair}.
+
+\begin{proposition}\label{k:prop:large}
+Let $0<\varepsilon<\frac1{52}$ and $J\ge1$, let $x$ be large in terms of
+$\varepsilon$ and $J$, let $q,d$ satisfy \textup{(a)} and \textup{(c)} of
+Proposition~\ref{k:prop:pair} at a scale $U$ with $x^{1/J}\le U\le x$, and
+let $G$ and $r$ be attached to the field of type $(e(x),q,d)$ as in
+Section~\ref{k:sec:fields}. Then every character $\chi$ of $G$ satisfies
+\[
+ |G_\chi(y)|\le y\exp\bigl(-x^{\varepsilon/8}\bigr)\qquad
+ \Bigl(y\ge\tfrac13\exp\bigl(x^{\varepsilon/3}\bigr)\Bigr).
+\]
+In particular \textup{(H2)} holds with $X'=\exp(x^{\varepsilon/3})$.
+\end{proposition}
+
+\begin{proof}
+For a primitive Dirichlet character $\chi'$ put
+$\psi(u,\chi')=\sum_{n\le u}\Lambda(n)\chi'(n)$, and let $\delta(\chi')$
+be $1$ if $\chi'$ is trivial and $0$ otherwise. Throughout, $c_0,c_1,C_1$
+denote positive absolute constants.
+
+\emph{The zeros.} The conductor of every $\chi^{*}$ divides
+$N=2^{e+2}qd$, and by (a) and $U\le x$,
+\[
+ \log N\le(e+2)\log2+z+z\log^{2}U\le2x^{\varepsilon/5}(\log x)^{2}
+\]
+for large $x$. By the classical zero-free region
+\cite[Chapter~11]{MV} there is $c_0>0$ such that for every primitive
+character $\chi'$ of conductor dividing $N$ the function $L(s,\chi')$ has
+no zero with $\re s\ge1-c_0/\log(N(|\im s|+2))$, except possibly one
+simple real zero if $\chi'$ is real; decreasing $c_0$, we may assume that
+$\zeta(s)$ and $L(s,\chi_8)$ have no zero in this region. The real
+characters $\chi^{*}$ of $G$ other than $1$ and $\chi_8$ have conductor
+divisible by $q$ or by $d$, and they are the characters $\phi\chi$ of (c)
+with $\phi\in\{1,\chi_8\}$. An exceptional zero of such a character would
+lie in $[1-c_0/\log(2N),1)$, which is contained in $(1-\frac1{400},1)$
+because $\log N\ge\log d\to\infty$; by (c) there is none. So no $L(s,\chi^{*})$ has an exceptional
+zero.
+
+\emph{The prime sums.} In the absence of exceptional zeros the explicit
+formula and the zero-free region give, for every character $\chi$ of $G$,
+with $\chi'=\chi^{*}$, and every $u\ge2$,
+\begin{equation}\label{k:eq:psibound}
+ \bigl|\psi(u,\chi')-\delta(\chi')u\bigr|\le C_1u\,\log^{2}(Nu)\,
+ \exp\Bigl(-\frac{c_1\log u}{\log N+\sqrt{\log u}}\Bigr);
+\end{equation}
+see \cite[Chapters~11 and~12]{MV}. For $u\ge e$ one truncates the
+explicit formula at height $T_0=\exp(\sqrt{\log u})$, with an error
+$O(u\log^{2}(uN)/T_0)$; every zero $\rho$ of height at most $T_0$ satisfies
+\[
+ |u^{\rho}|\le u\exp\Bigl(-\frac{c_0\log u}{\log(N(T_0+2))}\Bigr),
+\]
+and the sum of $1/|\rho|$ over these zeros is $O(\log^{2}(NT_0))$. For
+$2\le u<e$ the bound is trivial.
+
+\emph{An integral formula for $G_\chi$.} By \eqref{k:eq:psibound},
+$\psi(u,\chi^{*})-\delta(\chi^{*})u=O(u\exp(-c_1\sqrt{\log u}/4))$ as
+$u\to\infty$, so the integrals below converge absolutely. Partial
+summation gives
+$\sum_{n\le y}\Lambda(n)\chi^{*}(n)(y/n-1)=y\int_1^y\psi(u,\chi^{*})u^{-2}\,du$.
+For $\chi\ne\one$ the same bound and $L(1,\chi^{*})\ne0$ give
+$\ell(\chi)=-\int_1^\infty\psi(u,\chi^{*})u^{-2}\,du$, the limit as $s\to1^{+}$
+of $-L'(s,\chi^{*})/(sL(s,\chi^{*}))=\int_1^\infty\psi(u,\chi^{*})u^{-s-1}\,du$.
+For $\chi=\one$, similarly, $\int_1^\infty(\psi(u)-u)u^{-2}\,du$ is the
+limit as $s\to1^{+}$ of $-\zeta'(s)/(s\zeta(s))-1/(s-1)$, which is
+$-1-\gE$ because $-\zeta'(s)/\zeta(s)=1/(s-1)-\gE+O(s-1)$. In both cases,
+by \eqref{eq:E} and the definition of $G_\chi$,
+\begin{equation}\label{k:eq:Gint}
+ G_\chi(y)=-y\int_y^\infty\bigl(\psi(u,\chi^{*})-\delta(\chi^{*})u\bigr)\frac{du}{u^{2}}\qquad(y\ge1).
+\end{equation}
+
+\emph{The estimate.} Let $y\ge\frac13\exp(x^{\varepsilon/3})$, so that
+$\log u\ge t_0=\frac12x^{\varepsilon/3}$ for $u\ge y$ and large $x$. Since
+$\log u/(\log N+\sqrt{\log u})\ge\min(\log u/(2\log N),\sqrt{\log u}/2)$,
+\eqref{k:eq:Gint} and \eqref{k:eq:psibound} give, with $t=\log u$,
+\[
+ \frac{|G_\chi(y)|}{y}\le C_1\int_{t_0}^\infty(\log N+t)^{2}
+ \Bigl(e^{-c_1t/(2\log N)}+e^{-c_1\sqrt t/2}\Bigr)\,dt .
+\]
+The integrand is at most $e^{-c_1t/(4\log N)}+e^{-c_1\sqrt t/4}$ for
+$t\ge t_0$ and large $x$, because $\log N$, which is at most
+$2x^{\varepsilon/5}(\log x)^2$, is small compared with $t_0$. Hence the right side is at most
+$C_1(4\log N/c_1)e^{-c_1t_0/(4\log N)}+C_2t_0e^{-c_1\sqrt{t_0}/4}$, with an
+absolute constant $C_2$. Since
+$t_0/\log N\ge x^{2\varepsilon/15}/(4\log^{2}x)$ and
+$\sqrt{t_0}\ge\frac12x^{\varepsilon/6}$, and $\frac{2}{15}$ and
+$\frac16$ exceed $\frac18$, the right side is at most
+$\exp(-x^{\varepsilon/8})$ for large $x$.
+
+Finally $f=2|H|\le4x^{2+8\varepsilon}$, so
+$y\exp(-x^{\varepsilon/8})\le y/(fx^{2})$ for large $x$, which is (H2)
+with $X'=\exp(x^{\varepsilon/3})$.
+\end{proof}
+
+\subsection{The sets \texorpdfstring{$T_2$}{T2} and \texorpdfstring{$T$}{T}}
+The set $T_2$, from which the thick sets $\Theta(u)$ are formed, is
+constructed as in Behrend's theorem on sets of integers without
+three-term arithmetic progressions \cite{Behrend}, from points on a
+sphere written in a large base; Alp\"oge mentions Behrend's construction
+in connection with the precise choice of the Iwasawa tower \cite[p.~4,
+item~19]{Alpoge}. The set $T$ is chosen by a first-moment argument over
+random subsets of $H$. Their sizes are $|T_2|\ge x^{-\varepsilon}|H|$ and
+$|T|\ge\frac12x^{-\varepsilon/8}|H|$.
+
+\subsection{The lattices}\label{k:sec:lattices}
+The lattices of Section~\ref{k:sec:gap} are integral structures on spaces
+of automorphic forms on totally definite unitary groups attached to
+$\mathbb E$, and the maps $B_\omega$ are built from the iterated theta
+lifts $U(X_0)\to U(X_1)\to\dots\to U(X_m)$ of
+Section~\ref{k:sec:principle}; the words index blocks of the composite
+map. The comparison conditions of Section~\ref{k:sec:gap} are obtained as follows.
+
+\emph{Divisibility} (C8). At a prime $p$ inert in $\mathbb Q(\sqrt{-d})$
+a derivative of order $a$ of a theta series at the origin, divided by
+the $a$-th power of the period, is divisible by
+$p^{a/p+a/p^{3}+\dots-O(\log a)}$ \cite[p.~3, item~2]{Alpoge}, and a lower
+bound for the divisibility of the $m$-fold iterated lift
+\cite[p.~4, item~10]{Alpoge} gives inclusions between the lattices, prime
+by prime. Their total is the gain $\mathsf G_u$, which is at least the
+asking sum up to the loss.
+
+\emph{Division} (C2), (C3). The norms of the lifts are computed with the
+formula of Chowla and Selberg \cite{CS}, a formula of Weyl and the Siegel
+mass formula, and the terms of order $m$ cancel against the divisibility
+\cite[p.~4, item~9]{Alpoge}; by a seesaw argument the period of the
+iterated lift is a Bessel period, independent of the Hecke characters
+\cite[p.~4, item~12]{Alpoge}. This step also gives the integrality of
+the maps $B_\omega$, the bounds for their heights and the comparison of
+the words with one another, (C4) and the last inequality of (C5).
+
+\emph{Denominators.} The lifts need not preserve the natural integral
+structures. These are glued across the twists by Hecke characters
+\cite[p.~4, item~15]{Alpoge}, and the local corrections at the twisted
+places are bounded by a main term plus the left side of \eqref{k:eq:V} for the
+field of the host and its rank cutoff. That this is small is one of the
+requirements the construction imposes on its hosts; for the hosts built
+from the pair of Lemma~\ref{k:lem:common} it is given by that lemma.
+
+\emph{General position} (C9). The images of the blocks are nearly
+orthogonal: in Hilbert--Schmidt norm, the Gram kernel between two distinct
+blocks is as small as for independent subspaces of the same dimensions,
+each block is close to an isometry, and the total dimension is close to
+its expected value. These estimates give $\eta_u$ and $\xi_u$, with the
+rate required by the trace condition (W14). They
+come from bounds for the geometric expansion of a kernel, a decay
+estimate for the coefficient functions of automorphic forms, a condition
+on the primes dividing the level and a count of multiplicities of
+discrete series; in Alp\"oge's description this is a relative trace
+formula giving approximate orthogonality of the columns of the integral
+structure \cite[p.~4, item~16]{Alpoge}.
+
+\emph{Irreducibility.} The proportion $\delta_u$ of rows lost to
+reducibility is at most $\exp(-x^{\varepsilon/(7J')})$, where $J'\ge1$ is
+an integer fixed in the construction. The proof uses Green's
+parametrisation of the cuspidal characters of
+$\mathrm{GL}_s(\mathbb F_p)$ by irreducible polynomials \cite{Green} and a
+combinatorial estimate.
+
+\subsection{The geometric construction}\label{k:sec:params}
+Each estimate of the geometric construction holds once finitely many of
+its parameters are large enough, the threshold for one parameter
+depending on those chosen before it. The construction is carried out for
+families of hosts indexed by the scale. Its input is a supply of hosts at
+the points of intervals $[W,W^{3/2}]$ whose fields satisfy the
+cohomological bound and whose three characters satisfy the twist bounds.
+Lemma~\ref{k:lem:common} provides the arithmetic data from which it is
+built, further steps of the formal proof build the hosts, and
+Proposition~\ref{k:prop:large} shows that hosts built from a pair as in
+that lemma satisfy the thin-scale condition. A geometric theorem, proved
+by a threshold argument which uses a size condition on the primes
+dividing the level, a class number formula, three classical statements on
+the zeros of Dirichlet $L$-functions and Minkowski's theorem on the
+finite subgroups of $\mathrm{GL}_n(\mathbb Q)$, then returns the
+exponents $e_D=2$ and $e_L=0$, a bound $\varepsilon_1$ and, for every
+$0<\varepsilon<\varepsilon_1$, a family of hosts whose windows contain
+intervals $[Y,Y^{3/2}]$ with $Y$ arbitrarily large. This conclusion is
+existential: the hosts of the family need not be built on the pair of
+Lemma~\ref{k:lem:common}. At every large scale $x$ of its windows the
+family has a distinguished host, with its own primes $q_x$ and $d_x$,
+which meets the requirements of the input: its three characters, of
+conductors $q_x$, $d_x$ and $q_xd_x$, satisfy the twist bounds at $x$,
+and the same host satisfies (H1) and (H2) and carries the comparison data
+of Section~\ref{k:sec:gap}, all as part of the output. Since Statement~K$_2$ allows the host to depend
+on $x$, this is Statement~K$_2$.
+
+\subsection{The automorphic inputs}\label{k:sec:inputs}
+The facts about automorphic forms which these steps use follow from six
+inputs: a collection of about sixty published results on unitary groups,
+their local and global representation theory, the theta correspondence
+and Galois representations; local statements on the theta
+correspondence; the agreement of two families of theta integrals; the
+existence of matching local quotients of two Weil representations; a
+bound for the covolumes of the lattices, obtained from arithmetic
+intersection theory; and local reciprocity maps for $\mathrm{GL}_n$ over
+the completions of a number field. The published theorems enter through
+two statements: the existence of local reciprocity maps for
+$\mathrm{GL}_n$, and the existence of Galois representations attached to
+regular algebraic polarized cuspidal automorphic representations, with
+local--global compatibility. In the form in which they are used, both are
+proved in the formal proof.
+
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge}
+L. Alp\"oge, \emph{Remark on the Riemann hypothesis}, announcement
+and links to the formal proof, November 20, 2026,
+\href{https://alpo.ge/remark.pdf}{author's release}.
+\bibitem{Lean}
+L. Alp\"oge, \emph{Formal proof of the Riemann hypothesis and of the
+generalized Riemann hypothesis for Dirichlet $L$-functions},
+November 20, 2026,
+\url{https://github.com/leanprover-community/riemann-hypothesis}.
+\bibitem{Behrend} F. A. Behrend, \emph{On sets of integers which contain
+no three terms in arithmetical progression}, Proc. Nat. Acad. Sci. U.S.A.
+\textbf{32} (1946), 331--332.
+\bibitem{Bost} J.-B. Bost, \emph{P\'eriodes et isog\'enies des vari\'et\'es
+ab\'eliennes sur les corps de nombres (d'apr\`es D. Masser et
+G. W\"ustholz)}, S\'eminaire Bourbaki, Exp.~795, Ast\'erisque \textbf{237}
+(1996), 115--161.
+\bibitem{CS} S. Chowla and A. Selberg, \emph{On Epstein's zeta-function},
+J. reine angew. Math. \textbf{227} (1967), 86--110.
+\bibitem{Conrey} J. B. Conrey, \emph{More than two fifths of the zeros
+of the Riemann zeta function are on the critical line}, J. reine
+angew. Math. \textbf{399} (1989), 1--26.
+\bibitem{Green} J. A. Green, \emph{The characters of the finite general
+linear groups}, Trans. Amer. Math. Soc. \textbf{80} (1955), 402--447.
+\bibitem{Hadamard} J. Hadamard, \emph{Sur la distribution des z\'eros de
+la fonction $\zeta(s)$ et ses cons\'equences arithm\'etiques}, Bull.
+Soc. Math. France \textbf{24} (1896), 199--220.
+\bibitem{Hardy} G. H. Hardy, \emph{Sur les z\'eros de la fonction
+$\zeta(s)$ de Riemann}, C. R. Acad. Sci. Paris \textbf{158} (1914),
+1012--1014.
+\bibitem{Ingham} A. E. Ingham, \emph{The Distribution of Prime
+Numbers}, Cambridge Tracts in Mathematics and Mathematical Physics
+\textbf{30}, Cambridge University Press, 1932.
+\bibitem{IR} K. Ireland and M. Rosen, \emph{A Classical Introduction to
+Modern Number Theory}, 2nd ed., Graduate Texts in Mathematics \textbf{84},
+Springer, 1990.
+\bibitem{KP} J. Kaczorowski and J. Pintz, \emph{Oscillatory properties
+of arithmetical functions. II}, Acta Math. Hungar. \textbf{49} (1987),
+441--453.
+\bibitem{vonKoch} H. von Koch, \emph{Sur la distribution des nombres
+premiers}, Acta Math. \textbf{24} (1901), 159--182.
+\bibitem{Landau} E. Landau, \emph{\"Uber einen Satz von Tschebyschef},
+Math. Ann. \textbf{61} (1905), 527--550.
+\bibitem{Levinson} N. Levinson, \emph{More than one third of zeros of
+Riemann's zeta-function are on $\sigma=1/2$}, Adv. Math. \textbf{13}
+(1974), 383--436.
+\bibitem{Littlewood} J. E. Littlewood, \emph{Sur la distribution des
+nombres premiers}, C. R. Acad. Sci. Paris \textbf{158} (1914),
+1869--1872.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative
+Number Theory I. Classical Theory}, Cambridge University Press, 2007.
+\bibitem{PT} D. Platt and T. Trudgian, \emph{The Riemann hypothesis is
+true up to $3\cdot10^{12}$}, Bull. London Math. Soc. \textbf{53}
+(2021), 792--797.
+\bibitem{Riemann} B. Riemann, \emph{Ueber die Anzahl der Primzahlen
+unter einer gegebenen Gr\"osse}, Monatsberichte der Berliner Akademie,
+November 1859, 671--680.
+\bibitem{Schmidt} E. Schmidt, \emph{\"Uber die Anzahl der Primzahlen
+unter gegebener Grenze}, Math. Ann. \textbf{57} (1903), 195--204.
+\bibitem{Selberg} A. Selberg, \emph{On the zeros of Riemann's
+zeta-function}, Skr. Norske Vid. Akad. Oslo I (1942), no.~10.
+\bibitem{Sutherland}
+A. V. Sutherland, \emph{Verification files for the Lean proof of the
+Riemann Hypothesis}, November 21, 2026,
+\url{https://math.mit.edu/~drew/grh/}.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann
+Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford
+University Press, 1986.
+\bibitem{VP} C.-J. de la Vall\'ee Poussin, \emph{Recherches analytiques
+sur la th\'eorie des nombres premiers}, Ann. Soc. Sci. Bruxelles
+\textbf{20} (1896), 183--256.
+\bibitem{WW} E. T. Whittaker and G. N. Watson, \emph{A Course of Modern
+Analysis}, 4th ed., Cambridge University Press, 1927.
+\end{thebibliography}
+\end{document}

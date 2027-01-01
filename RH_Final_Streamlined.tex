@@ -1,0 +1,1177 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newcommand{\gE}{\gamma_{\mathrm E}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+
+\title[The Riemann hypothesis is True]{The Riemann Hypothesis is True}
+\author{(REM2)$^{1 + \epsilon}$}
+\thanks{The author wishes to acknowledge OpenAI and Anthropic ($\epsilon > 0$) for use of their commercial tools to complete this work, which was conceived in the Department of Physics at Harvard University in 2010.}
+
+\date{November 21, 2026}
+\subjclass[2020]{Primary 11M26; Secondary 11N05}
+\keywords{Riemann Hypothesis, von Mangoldt function, explicit formula}
+
+\begin{document}
+\begin{abstract}
+Let $E(X)$ be the smoothed error term
+$\sum_{n\le X}\Lambda(n)(X/n-1)-X\log X+(1+\gE)X$. Fix $\delta>0$. We show that if a zero
+of the zeta function has real part greater than $\beta\ge\tfrac12$, then
+every sufficiently late interval $[Y,Y^{1+\delta}]$ contains a point $X$
+with $E(X)>X^{\beta}$. Hence a bound $E(X)\le C_\theta X^{\theta}$ from
+above, for each $\theta>\tfrac12$, on arbitrarily late intervals of this
+kind implies the Riemann Hypothesis (RH). We then show that such a
+bound is needed only at the fourth powers $X=m^{4}$ with
+$M\le m\le\lceil M^{5/4}\rceil$, for arbitrarily large $M$, where it is
+an inequality for a finite sum over prime powers, and that it may fail
+for some $m$ provided the deficits are small on average. As consequences we obtain
+$|E(X)-\log 2\pi|\le(2+\gE-\log4\pi)\sqrt X+X^{-2}/4$ for $X\ge2$, with
+the best possible coefficient of $\sqrt X$, and a weighted count of the primes in
+$(x,2x]$ with error $O(\sqrt x)$.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+
+\section{Introduction}
+
+Let $\Lambda$ be the von Mangoldt function and $\gE$ Euler's constant.
+For $X\ge1$ put
+\begin{equation}\label{eq:E}
+ E(X)=\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)-X\log X+(1+\gE)X .
+\end{equation}
+With $\psi(t)=\sum_{n\le t}\Lambda(n)$ we have
+$E(X)/X=\int_1^{X}(\psi(t)-t)\,t^{-2}\,dt+1+\gE$, so $E$ is a smoothed
+form of the error term in the prime number theorem. The function $E$ is
+continuous, and the zeros of the Riemann
+zeta function govern it through the formula
+\[
+ E(X)=\log 2\pi+\sum_{\rho}\frac{X^{\rho}}{\rho(1-\rho)}
+       -\sum_{k\ge1}\frac{X^{-2k}}{2k(2k+1)}\qquad(X\ge1),
+\]
+in which $\rho$ runs over the nontrivial zeros, counted with
+multiplicity, and the series converge absolutely
+(Lemma~\ref{lem:explicit}).
+
+\begin{theorem}[RH]\label{thm:RH}
+Every nontrivial zero of the Riemann zeta function has real part
+$\tfrac12$.
+\end{theorem}
+
+The proof rests on an oscillation theorem for $E$, whose proof uses
+only the Mellin transform of $E$ and the elementary bound
+$|E(X)|\le C_0X^{2}$.
+
+\begin{theorem}\label{thm:intro-excursion}
+Let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that the zeta
+function has a zero with real part greater than $\beta$. Then there is
+$Y_0$ such that for every $Y\ge Y_0$ the interval $[Y,Y^{1+\delta}]$
+contains a point $X$ with $E(X)>X^{\beta}$.
+\end{theorem}
+
+Consequently the Riemann hypothesis (RH) holds if and only if, for every
+$\theta>\tfrac12$, there are $C_\theta$ and arbitrarily large $Y$ with
+\begin{equation}\label{eq:window}
+ E(X)\le C_\theta X^{\theta}\qquad(Y\le X\le Y^{1+\delta}),
+\end{equation}
+where $\delta>0$ is fixed (Corollary~\ref{cor:criterion}). The condition
+asks for a bound from above only, on a sequence of intervals only, and
+with an exponent that need not be $\tfrac12$. Kaczorowski and Pintz
+\cite{KP} proved a general oscillation theorem for functions whose
+Mellin transforms have nonreal singularities, and their theorem also
+shows that \eqref{eq:window} implies RH; see
+Remark~\ref{rem:KP}. Our proof of Theorem~\ref{thm:intro-excursion} is
+short and self-contained. It integrates $E(e^{t})$ against the
+nonnegative weight $e^{-\sigma t}t^{N}\bigl(1+\cos(\omega t-\phi)\bigr)/N!$.
+For large $N$ this weight is concentrated where $t$ is close to a fixed
+multiple of $N$, and the integral is a combination of two Taylor
+coefficients of order $N$ of the Mellin transform of $E$. A zero to the
+right of the line $\re s=\beta$ makes one of these coefficients large,
+and $\omega$ and $\phi$ are chosen so that its contribution is positive.
+A bound for $E$ from above on the interval where the weight is
+concentrated then gives a contradiction.
+
+The condition \eqref{eq:window} can be reduced further: the continuous
+variable may be replaced by integers and the smoothed sum by a finite
+sum over prime powers. Let $\{v\}$ denote the
+fractional part of $v$ and put, for an integer $N\ge1$,
+\begin{equation}\label{eq:Phi}
+ \Phi(N)=\sum_{n\le N}\Lambda(n)\bigl(1-\{N/n\}\bigr).
+\end{equation}
+At an integer the function $E$ and the sum $\Phi$ determine each other:
+$E(N)=\gE N-\Phi(N)+s_N$ with $1\le s_N\le1+\log N$
+(Lemma~\ref{lem:ramp-integer}). Between two points $E$ cannot exceed
+its values at these points by much, because the sum in \eqref{eq:E} is
+a convex function of $X$ (Lemma~\ref{lem:interp}). Applied between
+consecutive fourth powers, these two facts and
+Theorem~\ref{thm:intro-excursion} give the following.
+
+\begin{theorem}\label{thm:intro-nodes}
+Suppose that for every $\eta>0$ there are $C_\eta>0$ and arbitrarily
+large integers $M$ such that
+\begin{equation}\label{eq:intro-nodes}
+ \Phi(m^{4})\ge\gE\,m^{4}-C_\eta\,m^{2+4\eta}
+ \qquad\text{for all integers }M\le m\le\lceil M^{5/4}\rceil .
+\end{equation}
+Then RH holds.
+\end{theorem}
+
+The hypothesis is a lower bound for a finite sum over the prime powers
+up to $m^{4}$. Section~\ref{sec:nodes} gives three further forms of
+it. The inequality may fail for some $m$: it is enough that for every
+$\epsilon>0$ there are arbitrarily large $M$ for which the sum of the
+deficits $[\gE m^{4}-\Phi(m^{4})]_+/m^{3}$ over the range is at most
+$M^{\epsilon}$, where $[v]_+=\max(v,0)$ (Theorem~\ref{thm:nodes-avg});
+indeed a count of the $m$ with $\gE m^{4}-\Phi(m^{4})>m^{2+a}$, with a
+power saving, confines the zeros to $\re s\le\tfrac12+\tfrac a4$
+(Corollary~\ref{cor:density}). Only the
+primes between $m^{2}$ and $m^{4}$ matter, and for them the inequality
+compares the sum of $(\log p)(1-\{m^{4}/p\})$ with the integral of
+$1-\{m^{4}/u\}$ over the same interval
+(Corollary~\ref{cor:large-primes}). Finally, with
+$\vartheta(t)=\sum_{p\le t}\log p$, the hypothesis is equivalent to the
+bounds
+$\int_{m^{4}}^{\infty}(t-\vartheta(t))\,t^{-2}\,dt\le C_\eta\,m^{-2+4\eta}$
+for the same $m$ (Corollary~\ref{cor:psi-form}).
+
+For $\delta=\tfrac12$ the bound \eqref{eq:window} is supplied by an
+estimate of Alp\"oge \cite{Alpoge,Lean}: for every $\theta>\tfrac12$ there are arbitrarily
+large $Y$ such that
+\begin{equation}\label{eq:W}
+ E(X)\le X^{\theta}\qquad\text{for all }Y\le X\le Y^{3/2}.
+\end{equation}
+It is a consequence of the formal proof \cite{Lean}, whose release has
+been checked independently \cite{Sutherland}, and it is the only result
+of that work used here. The statement in exactly the form \eqref{eq:W}
+is verified in the Lean file \texttt{PrincipalWindow.lean} which
+accompanies this paper; the file compiles against revision
+\texttt{8f558a884} of \cite{Lean} with Lean~4.33.1. Since \eqref{eq:W} is the condition
+\eqref{eq:window} with $\delta=\tfrac12$ and $C_\theta=1$,
+Theorem~\ref{thm:RH} follows from it and
+Theorem~\ref{thm:intro-excursion}. Theorem~\ref{thm:intro-nodes} gives a second deduction, which uses
+\eqref{eq:W} only at fourth powers, in the form \eqref{eq:intro-nodes}. Section~\ref{sec:proof} gives the proof and states
+precisely which part of \eqref{eq:W} is needed.
+
+With RH the formula for $E$ displayed above gives
+sharp information. Section~\ref{sec:consequences} proves that
+\[
+ |E(X)-\log 2\pi|\le\bigl(2+\gE-\log4\pi\bigr)\sqrt X+\tfrac14X^{-2}
+ \qquad(X\ge2),
+\]
+that the constant $2+\gE-\log 4\pi=0.0461\ldots$ cannot be reduced, and
+that a certain weighted sum of $\log p$ over the primes in $(x,2x]$
+equals $(1-\tfrac1{\sqrt2})(\log2)\,x+O(\sqrt x)$.
+
+ 
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Classical facts}
+We use the following standard properties of the zeta function, with
+references to Titchmarsh \cite{T}. The function $\zeta$ is regular in
+the plane except for a simple pole at $s=1$ \cite[Theorem~2.1]{T}, and
+\begin{equation}\label{eq:laurent}
+ \zeta(s)=\frac1{s-1}+\gE+O(|s-1|)\qquad(s\to1)
+\end{equation}
+\cite[(2.1.16)]{T}. For $\re s>1$ it is given by the Euler product, so
+it has no zeros there, and
+$-\zeta'(s)/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}$
+\cite[(1.1.2), (1.1.8)]{T}. Its zeros in $\re s<0$ are simple zeros at
+$-2,-4,\ldots$. The remaining zeros, the \emph{nontrivial zeros}, lie in
+the strip $0\le\re s\le1$; there are infinitely many of them, and the
+set of nontrivial zeros, with multiplicities, is invariant under complex
+conjugation and, by the functional equation, under $\rho\mapsto1-\rho$
+\cite[Section~2.12]{T}. None of them lies on the line $\re s=1$
+\cite[Sections~3.1--3.2]{T}. Throughout, sums over $\rho$ run over the
+nontrivial zeros counted with multiplicity. We have
+$\sum_\rho|\rho|^{-2}<\infty$ \cite[Section~2.12]{T}, and
+\begin{equation}\label{eq:hadamard}
+ \frac{\zeta'(s)}{\zeta(s)}=\log2\pi-1-\frac{\gE}2-\frac1{s-1}
+   -\frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac s2+1\Bigr)
+   +\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr)
+\end{equation}
+\cite[(2.12.7), (2.12.8)]{T}, where the series converges absolutely for
+every $s$ that is not a zero. We write
+\[
+ B=\sup_\rho\re\rho .
+\]
+By the symmetry $\rho\mapsto1-\rho$ we have $\tfrac12\le B\le1$, and the
+RH is the statement $B=\tfrac12$.
+
+\begin{lemma}\label{lem:no-real}
+The zeta function has no zero on the real interval $(0,1)$.
+\end{lemma}
+\begin{proof}
+For $\re s>1$ we have
+$(1-2^{1-s})\zeta(s)=\sum_{k\ge1}\bigl((2k-1)^{-s}-(2k)^{-s}\bigr)$. The
+$k$th term equals $s\int_{2k-1}^{2k}x^{-s-1}\,dx$, which is
+$O(|s|\,k^{-\re s-1})$, so the series converges locally uniformly in
+$\re s>0$ and the identity persists there. For real $0<s<1$ every term
+is positive and $1-2^{1-s}<0$. Hence $\zeta(s)<0$.
+\end{proof}
+
+We also use the series
+\begin{equation}\label{eq:digamma}
+ \frac{\Gamma'}{\Gamma}(z+1)=-\gE+\sum_{k\ge1}\Bigl(\frac1k-\frac1{k+z}\Bigr),
+\end{equation}
+which follows by logarithmic differentiation from the product
+$1/\Gamma(z)=z\,e^{\gE z}\prod_{k\ge1}(1+z/k)e^{-z/k}$
+\cite[Section~12.1]{WW} and the relation $\Gamma(z+1)=z\,\Gamma(z)$, and
+Chebyshev's bound in the following form.
+
+\begin{lemma}\label{lem:cheb}
+For $u\ge1$ we have $\vartheta(u)\le3u$ and
+$0\le\psi(u)-\vartheta(u)\le c_1\sqrt u$, with an absolute constant
+$c_1$.
+\end{lemma}
+\begin{proof}
+For an integer $v\ge1$ every prime in $(v,2v]$ divides
+$\binom{2v}{v}\le4^{v}$, so $\vartheta(2v)-\vartheta(v)\le2v\log2$.
+Summing over $v=1,2,4,\ldots,2^{k-1}$ gives
+$\vartheta(2^{k})\le2^{k+1}\log2$. If $2^{k-1}\le u<2^{k}$ then
+$\vartheta(u)\le2^{k+1}\log2\le4u\log2<3u$. Next
+$\psi(u)-\vartheta(u)=\sum_{j\ge2}\vartheta(u^{1/j})$, and the terms with
+$u^{1/j}<2$ vanish, so there are at most $\log u/\log2$ nonzero terms
+and the sum is at most $3\sqrt u+3u^{1/3}\log u/\log2$.
+\end{proof}
+
+\subsection{The Mellin transform of \texorpdfstring{$E$}{E}}
+For $n\le X$ we have $0\le X/n-1\le X/n$ and
+$\Lambda(n)\le\log n\le\log X$, so
+\[
+ 0\le\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)
+   \le X\log X\sum_{n\le X}\frac1n\le X\log X\,(1+\log X).
+\]
+Hence there is an absolute constant $C_0$ with
+\begin{equation}\label{eq:trivial}
+ |E(X)|\le2X(1+\log X)^{2}\le C_0X^{2}\qquad(X\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:mellin}
+For $\re s>1$ put $M_E(s)=\int_1^\infty E(X)X^{-s-1}\,dX$; the
+integral converges absolutely by \eqref{eq:trivial}. Then
+\begin{equation}\label{eq:mellin}
+ s(s-1)\,M_E(s)=-\frac{\zeta'}{\zeta}(s)-\frac{s}{s-1}+(1+\gE)s .
+\end{equation}
+Consequently $M_E$ extends to a meromorphic function in the plane. In
+the half-plane $\re s>0$ its only singularities are simple poles at the
+zeros of $\zeta$; at a zero $\rho$ of multiplicity $m$ the residue is
+$m/(\rho(1-\rho))\ne0$. None of these poles is real, and all of them have
+real part at most $1$.
+\end{lemma}
+\begin{proof}
+Let $\re s>1$. For $n\ge1$,
+\[
+ \int_n^\infty\Bigl(\frac Xn-1\Bigr)X^{-s-1}\,dX
+   =n^{-s}\Bigl(\frac1{s-1}-\frac1s\Bigr)=\frac{n^{-s}}{s(s-1)} .
+\]
+The terms $\Lambda(n)(X/n-1)$ are nonnegative and
+$\sum_n\Lambda(n)n^{-\re s}<\infty$, so the sum over $n$ may be
+integrated term by term, and it contributes
+$-\zeta'(s)/\bigl(\zeta(s)s(s-1)\bigr)$. Also
+$\int_1^\infty X\log X\cdot X^{-s-1}\,dX=(s-1)^{-2}$ and
+$\int_1^\infty X\cdot X^{-s-1}\,dX=(s-1)^{-1}$. Multiplying by $s(s-1)$
+gives \eqref{eq:mellin}.
+
+The right side of \eqref{eq:mellin} is meromorphic in the plane, with
+simple poles at the zeros of $\zeta$ and possibly at $s=1$. By
+\eqref{eq:laurent}, $-\zeta'(s)/\zeta(s)=(s-1)^{-1}-\gE+O(|s-1|)$, so
+near $s=1$ the right side equals
+\[
+ \frac1{s-1}-\gE-1-\frac1{s-1}+(1+\gE)+O(|s-1|)=O(|s-1|).
+\]
+Thus the right side vanishes at $s=1$ and $M_E$ is regular there. Let
+$\re s>0$ and $s\ne1$. Then $s(s-1)\ne0$, so $M_E$ is regular at $s$
+unless $s$ is a zero of $\zeta$. At a zero $\rho$ of multiplicity $m$ in
+this half-plane the function $-\zeta'/\zeta$ has a simple pole with
+residue $-m$, so $M_E$ has a simple pole with residue
+$-m/(\rho(\rho-1))$. The zeros have real part at most $1$. None is real:
+there is no zero on $(0,1)$ by Lemma~\ref{lem:no-real}, the point $1$ is
+a pole of $\zeta$, and there is no zero with real part greater than $1$.
+\end{proof}
+
+With $X=e^{t}$ the definition reads
+\begin{equation}\label{eq:laplace}
+ M_E(s)=\int_0^\infty E(e^{t})\,e^{-st}\,dt ,
+\end{equation}
+and by \eqref{eq:trivial} this integral converges absolutely for
+$\re s>1$.
+
+\subsection{The explicit formula}
+Theorem~\ref{thm:excursion} and the implication from the window
+condition to RH in Corollary~\ref{cor:criterion} do
+not use the results of this subsection.
+
+\begin{lemma}[Explicit formula]\label{lem:explicit}
+For every $X\ge1$,
+\begin{equation}\label{eq:explicit}
+ E(X)=\log 2\pi+\sum_{\rho}\frac{X^{\rho}}{\rho(1-\rho)}
+       -\sum_{k\ge1}\frac{X^{-2k}}{2k(2k+1)} ,
+\end{equation}
+where $\sum_\rho|\rho(1-\rho)|^{-1}<\infty$. Moreover
+\begin{equation}\label{eq:sum-rho}
+ \sum_\rho\frac1{\rho(1-\rho)}=2+\gE-\log4\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $1-\rho$ runs over the nontrivial zeros when $\rho$ does, the
+Cauchy--Schwarz inequality gives
+$\sum_\rho|\rho(1-\rho)|^{-1}\le\sum_\rho|\rho|^{-2}<\infty$.
+
+By \eqref{eq:digamma} with $z=s/2$,
+\[
+ \frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac s2+1\Bigr)
+  =-\frac{\gE}2+\sum_{k\ge1}\Bigl(\frac1{2k}-\frac1{s+2k}\Bigr)
+  =-\frac{\gE}2+\sum_{k\ge1}\frac{s}{2k(s+2k)} .
+\]
+Insert this in \eqref{eq:hadamard} and use
+$1/(s-\rho)+1/\rho=s/(\rho(s-\rho))$:
+\[
+ -\frac{\zeta'}{\zeta}(s)=1-\log2\pi+\frac1{s-1}
+   +\sum_{k\ge1}\frac{s}{2k(s+2k)}-\sum_\rho\frac{s}{\rho(s-\rho)} .
+\]
+Since $s/(s-1)=1+1/(s-1)$, the right side of \eqref{eq:mellin} is
+\[
+ -\log2\pi+(1+\gE)s+\sum_{k\ge1}\frac{s}{2k(s+2k)}
+   -\sum_\rho\frac{s}{\rho(s-\rho)} .
+\]
+Divide by $s(s-1)$ and use the partial fractions
+\[
+ \frac{-\log2\pi+(1+\gE)s}{s(s-1)}=\frac{\log2\pi}{s}+\frac{1+\gE-\log2\pi}{s-1},
+\]
+\[
+ \frac1{(s+2k)(s-1)}=\frac1{2k+1}\Bigl(\frac1{s-1}-\frac1{s+2k}\Bigr),
+ \qquad
+ \frac{-1}{(s-\rho)(s-1)}=\frac1{1-\rho}\Bigl(\frac1{s-\rho}-\frac1{s-1}\Bigr).
+\]
+The series $\sum_k1/(2k(2k+1))$ and $\sum_\rho1/(\rho(1-\rho))$ converge
+absolutely, so the terms in $1/(s-1)$ may be collected, and
+\begin{equation}\label{eq:ME-pf}
+ M_E(s)=\frac{\log2\pi}{s}+\sum_\rho\frac1{\rho(1-\rho)}\,\frac1{s-\rho}
+   -\sum_{k\ge1}\frac1{2k(2k+1)}\,\frac1{s+2k}+\frac{c}{s-1},
+\end{equation}
+\[
+ c=1+\gE-\log2\pi+\sum_{k\ge1}\frac1{2k(2k+1)}-\sum_\rho\frac1{\rho(1-\rho)} .
+\]
+By Lemma~\ref{lem:mellin} the function $M_E$ is regular at $s=1$, and so
+are the two series in \eqref{eq:ME-pf}, because no zero equals $1$.
+Hence $c=0$. Since
+$\sum_{k\ge1}1/(2k(2k+1))=\sum_{k\ge1}\bigl(1/(2k)-1/(2k+1)\bigr)=1-\log2$,
+this is \eqref{eq:sum-rho}.
+
+Let $G(t)$ denote the right side of \eqref{eq:explicit} with
+$X=e^{t}$, $t\ge0$. Both series converge absolutely and uniformly on
+bounded sets, because $|e^{\rho t}|\le e^{t}$, so $G$ is continuous and
+$|G(t)|\le C e^{t}$. For $\re s>2$ the Laplace transform of $G$ may be
+computed term by term, and by \eqref{eq:ME-pf} with $c=0$ it equals
+$M_E(s)$. By \eqref{eq:laplace} the function $h(t)=E(e^{t})-G(t)$ therefore
+satisfies $\int_0^\infty h(t)e^{-st}\,dt=0$ for $\re s>2$. It is
+continuous, and $|h(t)|\le C'e^{2t}$ by \eqref{eq:trivial}. Put
+$\varphi(u)=u^{3}h(-\log u)$ for $0<u\le1$ and $\varphi(0)=0$. Then
+$\varphi$ is continuous on $[0,1]$, because $|\varphi(u)|\le C'u$, and
+the substitution $u=e^{-t}$ gives
+\[
+ \int_0^{1}\varphi(u)\,u^{n}\,du=\int_0^\infty h(t)\,e^{-(n+4)t}\,dt=0
+ \qquad(n=0,1,2,\ldots).
+\]
+By the Weierstrass approximation theorem there are polynomials $p_j$
+with $p_j\to\varphi$ uniformly on $[0,1]$, so
+$\int_0^{1}\varphi^{2}=\lim_j\int_0^{1}\varphi\,p_j=0$. Hence
+$\varphi=0$, that is, $E(e^{t})=G(t)$ for all $t\ge0$.
+\end{proof}
+
+\begin{corollary}\label{cor:explicit-bounds}
+There is a constant $C_1$ such that $|E(X)|\le C_1X^{B}$ for all
+$X\ge1$. In particular, if RH holds then
+$|E(X)|\le C_1\sqrt X$. Moreover $E(X)/X\to0$ as $X\to\infty$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:explicit} we have $|X^{\rho}|\le X^{B}$, the second series
+is at most $\sum_k1/(2k(2k+1))<1$, and $X^{B}\ge1$. This gives the
+bound. For the limit, each term $X^{\rho-1}/(\rho(1-\rho))$ tends to $0$
+because $\re\rho<1$, and it is at most $|\rho(1-\rho)|^{-1}$ in absolute
+value, so the sum over $\rho$ of these terms tends to $0$ by dominated
+convergence.
+\end{proof}
+
+\section{Excursions of \texorpdfstring{$E$}{E} above \texorpdfstring{$X^{\beta}$}{X\textasciicircum beta}}\label{sec:criterion}
+
+Lemmas~\ref{lem:pole} and~\ref{lem:local} and
+Theorem~\ref{thm:excursion} use Lemma~\ref{lem:mellin} and the bound
+\eqref{eq:trivial}, and nothing else about $E$. Throughout,
+$\sigma>2$ is a real number; it will be chosen in the proof of
+Theorem~\ref{thm:excursion}. For an integer $N\ge0$ put
+\[
+ K_N(t)=\frac{e^{-\sigma t}\,t^{N}}{N!}\qquad(t\ge0).
+\]
+For real $b<\sigma$,
+\begin{equation}\label{eq:mass}
+ \int_0^\infty e^{bt}K_N(t)\,dt=(\sigma-b)^{-N-1}.
+\end{equation}
+For a complex number $w$ with $\re w=\sigma$ put
+\[
+ D_N(w)=\int_0^\infty E(e^{t})\,e^{-wt}\,\frac{t^{N}}{N!}\,dt .
+\]
+By \eqref{eq:trivial} and \eqref{eq:mass} the integral converges
+absolutely. Differentiating \eqref{eq:laplace} $N$ times under the
+integral sign gives
+\begin{equation}\label{eq:taylor}
+ D_N(w)=\frac{(-1)^{N}}{N!}\,M_E^{(N)}(w).
+\end{equation}
+
+\begin{lemma}\label{lem:pole}
+Let $\tfrac12\le\beta<1$ and suppose that $\zeta$ has a zero with real
+part greater than $\beta$. Put $Q=\sigma-\beta$. There are a real number
+$\omega$, numbers $0<d<Q$ and $c>0$, an integer $N_0$, and for each $N$ a
+real number $\phi_N$, such that
+\[
+ J_N:=\int_0^\infty E(e^{t})\,K_N(t)\bigl(1+\cos(\omega t-\phi_N)\bigr)\,dt
+ \ \ge\ c\,d^{-N-1}\qquad(N\ge N_0).
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal P$ be the set of zeros of $\zeta$ with real part greater
+than $\beta$. It is nonempty, every bounded set contains only finitely
+many of its points, and its points have real part at most $1<\sigma$ and
+are not real (Lemma~\ref{lem:mellin}). By the same lemma every
+singularity of $M_E$ outside $\mathcal P$ has real part at most $\beta$,
+so its distance from any point of the line $\re s=\sigma$ is at
+least $Q$.
+
+Let $D_0$ be the distance from $\sigma$ to $\mathcal P$, attained at a
+point $\rho_0\in\mathcal P$. Since $\rho_0$ is not real,
+$d_1:=\sigma-\re\rho_0<|\sigma-\rho_0|=D_0$, and $d_1<Q$ because
+$\re\rho_0>\beta$. The point $\sigma+i\im\rho_0$ is at distance $d_1$
+from $\rho_0$. The function
+$y\mapsto\operatorname{dist}(\sigma+iy,\mathcal P)$ is continuous, so
+there is a bounded open interval $I$ containing $\im\rho_0$ on which it
+is less than $\min(D_0,Q)$. Only finitely many points of $\mathcal P$ lie within
+distance $Q$ of the segment $\{\sigma+iy:y\in I\}$. For two distinct
+such points $\rho=b+ig$ and $\rho'=b'+ig'$, the equation
+$|\sigma+iy-\rho|=|\sigma+iy-\rho'|$ reads
+\[
+ 2(g'-g)\,y=(\sigma-b')^{2}-(\sigma-b)^{2}+g'^{2}-g^{2}.
+\]
+If $g\ne g'$ it has one solution $y$. If $g=g'$ then $b\ne b'$, and
+since $b,b'<\sigma$ the right side is not zero, so there is no solution.
+Thus only finitely many $y\in I$ are equidistant from two of these
+points. For every $y\in I$ the points of $\mathcal P$ nearest to
+$\sigma+iy$ are among them, since their distance is less than $Q$. Hence
+we can choose $y_0\in I$ such that exactly one point
+$\rho_1\in\mathcal P$ is nearest to $z:=\sigma+iy_0$. Put
+$d=|z-\rho_1|$; then $0<d<\min(D_0,Q)$. Every singularity of $M_E$ other
+than $\rho_1$ has distance greater than $d$ from $z$, and only finitely
+many have distance less than $Q$, so there is $R_1>d$ such that
+\[
+ g(s)=M_E(s)-\frac{a}{s-\rho_1}
+\]
+is holomorphic in the disc $|s-z|<R_1$, where $a\ne0$ is the residue of
+$M_E$ at $\rho_1$. Also $M_E$ is holomorphic in the disc
+$|s-\sigma|<\min(D_0,Q)$. Fix $R$ with $d<R<\min(R_1,D_0,Q)$.
+
+By Cauchy's inequalities there is a constant $C$ with
+$|g^{(N)}(z)|/N!\le CR^{-N}$ and $|M_E^{(N)}(\sigma)|/N!\le CR^{-N}$ for
+all $N$. Since the $N$th derivative of $a/(s-\rho_1)$ at $z$ is
+$(-1)^{N}N!\,a/(z-\rho_1)^{N+1}$, the identity \eqref{eq:taylor} gives
+\[
+ D_N(z)=\frac{a}{(z-\rho_1)^{N+1}}+\theta_N,\qquad
+ |\theta_N|\le CR^{-N},\qquad |D_N(\sigma)|\le CR^{-N}.
+\]
+Put $\omega=y_0$ and choose $\phi_N$ real with
+$e^{i\phi_N}a/(z-\rho_1)^{N+1}=|a|\,d^{-N-1}$. Since $E$ and $K_N$ are
+real and $e^{-zt}=e^{-\sigma t}e^{-i\omega t}$,
+\[
+ \re\bigl(e^{i\phi_N}D_N(z)\bigr)
+   =\int_0^\infty E(e^{t})K_N(t)\cos(\omega t-\phi_N)\,dt ,
+\]
+and therefore
+\[
+ J_N=D_N(\sigma)+\re\bigl(e^{i\phi_N}D_N(z)\bigr)
+    \ge|a|\,d^{-N-1}-2CR^{-N}.
+\]
+Because $R>d$, the right side is at least $\tfrac12|a|\,d^{-N-1}$ for all
+large $N$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $0<\delta\le1$ and $\tfrac12\le\beta\le1$, and suppose that
+$Q=\sigma-\beta$ satisfies $(2-\beta)/Q\le\delta^{2}/512$. Let $T\ge1$
+and $N=\lfloor(1+\delta/2)QT\rfloor$. Then
+\[
+ \int_{[0,\infty)\setminus[T,(1+\delta)T]}e^{2t}K_N(t)\,dt
+   \le4\,Q^{-N-1}e^{-\delta^{2}QT/32}.
+\]
+\end{lemma}
+\begin{proof}
+Put $a=(2-\beta)/Q$, $c=\delta/8$, $v=cQ$ and $\lambda=1+\delta/2$, so
+that $\sigma-2=Q(1-a)$, $0<a\le c$, $\lambda\le\tfrac32$ and
+$\lambda QT\le N+1\le\lambda QT+1$. On $[0,T]$ we have
+$1\le e^{v(T-t)}$, and on $[(1+\delta)T,\infty)$ we have
+$1\le e^{v(t-(1+\delta)T)}$. By \eqref{eq:mass} the integral in question
+is at most
+\[
+ e^{vT}\bigl(Q(1-a+c)\bigr)^{-N-1}
+   +e^{-(1+\delta)vT}\bigl(Q(1-a-c)\bigr)^{-N-1}.
+\]
+For the first term, $\log(1+y)\ge y-y^{2}/2$ with $y=c-a\in[0,c]$ gives
+\[
+ cQT-(N+1)\log(1+c-a)\le QT\bigl(c-\lambda(c-a)+\tfrac12\lambda c^{2}\bigr)
+   =QT\bigl(-\tfrac{\delta^{2}}{16}+\lambda\bigl(a+\tfrac{\delta^{2}}{128}\bigr)\bigr),
+\]
+and $\lambda(a+\delta^{2}/128)\le\tfrac32\cdot\tfrac{5\delta^{2}}{512}
+<\tfrac{\delta^{2}}{32}$. For the second term put $b=a+c$, so that
+$b\le65\delta/512<\tfrac12$. Since $-\log(1-b)\le b+b^{2}$ for
+$0\le b\le\tfrac12$ and $b+b^{2}\le1$,
+\[
+ -(1+\delta)cQT-(N+1)\log(1-b)
+   \le1+QT\bigl(-(1+\delta)c+\lambda(b+b^{2})\bigr)
+   =1+QT\bigl(-\tfrac{\delta^{2}}{16}+\lambda(a+b^{2})\bigr),
+\]
+and
+$\lambda(a+b^{2})\le\tfrac32\bigl(\tfrac1{512}+\tfrac{65^{2}}{512^{2}}\bigr)\delta^{2}
+<\tfrac{\delta^{2}}{32}$. So the two terms are at most
+$Q^{-N-1}e^{-\delta^{2}QT/32}$ and $e\,Q^{-N-1}e^{-\delta^{2}QT/32}$.
+\end{proof}
+
+\begin{theorem}\label{thm:excursion}
+Let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that $\zeta$ has a
+zero with real part greater than $\beta$. Then there is $T_0$ such that
+for every $T\ge T_0$ there is $t\in[T,(1+\delta)T]$ with
+$E(e^{t})>e^{\beta t}$.
+\end{theorem}
+\begin{proof}
+We may assume $\delta\le1$. Choose $\sigma>2$ so large that
+$Q=\sigma-\beta$ satisfies $(2-\beta)/Q\le\delta^{2}/512$, and let
+$\omega$, $d$, $c$, $N_0$ and $\phi_N$ be as in Lemma~\ref{lem:pole}.
+Let $T\ge1$, put $N=\lfloor(1+\delta/2)QT\rfloor$, and suppose that
+$E(e^{t})\le e^{\beta t}$ for all $t\in[T,(1+\delta)T]$. The factor
+$1+\cos(\omega t-\phi_N)$ lies between $0$ and $2$. On the interval
+$[T,(1+\delta)T]$ the integrand of $J_N$ is therefore at most
+$2e^{\beta t}K_N(t)$, and by \eqref{eq:mass} this part of $J_N$ is at
+most $2Q^{-N-1}$. Outside the interval the integrand is at most
+$2C_0e^{2t}K_N(t)$ in absolute value by \eqref{eq:trivial}, and by
+Lemma~\ref{lem:local} this part is at most $8C_0Q^{-N-1}$. Hence
+$J_N\le(2+8C_0)\,Q^{-N-1}$. If $N\ge N_0$, Lemma~\ref{lem:pole} gives
+\[
+ c\,(Q/d)^{N+1}\le2+8C_0 .
+\]
+Since $Q>d$ and $N\to\infty$ as $T\to\infty$, this fails for all large
+$T$.
+\end{proof}
+
+Theorem~\ref{thm:intro-excursion} is Theorem~\ref{thm:excursion} with
+$Y=e^{T}$.
+
+\begin{corollary}[Criterion]\label{cor:criterion}
+Fix $\delta>0$. RH holds if and only if for every
+$\theta>\tfrac12$ there are $C_\theta$ and arbitrarily large $Y$ such
+that $E(X)\le C_\theta X^{\theta}$ for all $Y\le X\le Y^{1+\delta}$.
+\end{corollary}
+\begin{proof}
+Suppose the condition holds and some zero $\rho$ has real part greater
+than $\tfrac12$. Choose $\theta$ and $\beta$ with
+$\tfrac12<\theta<\beta<\re\rho$; then $\beta<1$. For the numbers $Y$ given by the
+condition and $T=\log Y$ we have
+$E(e^{t})\le C_\theta e^{\theta t}\le e^{\beta t}$ on $[T,(1+\delta)T]$
+as soon as $e^{(\beta-\theta)T}\ge C_\theta$. This contradicts
+Theorem~\ref{thm:excursion} when $Y$ is large. Hence no zero has real
+part greater than $\tfrac12$, and by the symmetry $\rho\mapsto1-\rho$
+none has real part less than $\tfrac12$.
+Conversely, if RH holds then $E(X)\le C_1\sqrt X$
+for all $X\ge1$ by Corollary~\ref{cor:explicit-bounds}.
+\end{proof}
+
+The implication from the window condition to RH in
+Corollary~\ref{cor:criterion} does not use the explicit formula. With
+the explicit formula, Theorem~\ref{thm:excursion} determines $B$ from
+the positive part of $E(e^{t})$ for $T\le t\le(1+\delta)T$ alone. Recall that
+$[v]_+=\max(v,0)$.
+
+\begin{corollary}\label{cor:limit}
+For every fixed $\delta>0$,
+\[
+ \lim_{T\to\infty}\ \max_{T\le t\le(1+\delta)T}
+   \frac1t\log\bigl(1+e^{-t/2}[E(e^{t})]_+\bigr)=B-\tfrac12 .
+\]
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{cor:explicit-bounds} the quantity under the maximum is
+at most $t^{-1}\log\bigl(1+C_1e^{(B-1/2)t}\bigr)$, which tends to
+$B-\tfrac12$. It is nonnegative, which settles the case $B=\tfrac12$. If
+$B>\tfrac12$ and $\tfrac12\le\beta<B$, Theorem~\ref{thm:excursion} gives,
+for all large $T$, a point $t$ of the interval at which the quantity is
+at least $t^{-1}\log\bigl(1+e^{(\beta-1/2)t}\bigr)\ge\beta-\tfrac12$.
+\end{proof}
+
+\begin{remark}\label{rem:KP}
+The theorem of Kaczorowski and Pintz \cite[pp.~441--442]{KP} applies in
+particular to a real function $f$ on $(0,\infty)$ whose Mellin transform
+$F(s)=\int_0^\infty f(x)x^{-s-1}\,dx$ converges absolutely in some
+half-plane and continues to a meromorphic function in a half-plane
+$\re s>\Theta-c_0$, $c_0>0$, which is regular for $\re s>\Theta$ but in
+no larger half-plane and whose poles in $\re s>\Theta-c_0$ are nonreal;
+their hypotheses allow more general singularities. It asserts that for
+every $\varepsilon>0$ and every $Y>Y_0(\varepsilon)$ the interval
+$[Y^{1-\varepsilon},Y]$ contains a change of sign of $f$, combined with
+an oscillation of size $x^{\Theta-\varepsilon}$. Suppose $B>\tfrac12$,
+and let $f=E$ on $[1,\infty)$ and $f=0$ on $(0,1)$, so that $F=M_E$. By
+Lemma~\ref{lem:mellin} the hypotheses hold with $\Theta=B$ and
+$c_0=B-\tfrac12$. Their theorem therefore gives a point $X$ with
+$E(X)\ge X^{B-\varepsilon}$ in every sufficiently late interval
+$[Y^{1-\varepsilon},Y]$. Since $[Y^{(1+\delta)(1-\varepsilon)},Y^{1+\delta}]$
+is contained in $[Y,Y^{1+\delta}]$ when
+$\varepsilon\le\delta/(1+\delta)$, this also gives the
+implication from the window condition to RH in
+Corollary~\ref{cor:criterion}.
+\end{remark}
+
+\section{Reduction to an inequality for prime powers}\label{sec:nodes}
+
+Recall the sum $\Phi(N)$ defined in \eqref{eq:Phi}. Its terms are
+$\Lambda(n)$ times weights in $(0,1]$.
+
+\begin{lemma}\label{lem:ramp-integer}
+For every integer $N\ge1$,
+\[
+ E(N)=\gE N-\Phi(N)+s_N,\qquad s_N=\log N!-N\log N+N,\qquad
+ 1\le s_N\le1+\log N .
+\]
+\end{lemma}
+\begin{proof}
+The exponent of a prime $p$ in $N!$ is $\sum_{i\ge1}\lfloor N/p^{i}\rfloor$,
+so $\log N!=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$. Since
+$N/n-1=\lfloor N/n\rfloor-(1-\{N/n\})$,
+\[
+ \sum_{n\le N}\Lambda(n)\Bigl(\frac Nn-1\Bigr)=\log N!-\Phi(N),
+\]
+and \eqref{eq:E} gives the identity. Because the logarithm is increasing
+and $\int_1^{N}\log t\,dt=N\log N-N+1$,
+\[
+ \log N!-\log N=\sum_{k=1}^{N-1}\log k\le\int_1^{N}\log t\,dt
+   \le\sum_{k=2}^{N}\log k=\log N! ,
+\]
+which is $1\le s_N\le1+\log N$.
+\end{proof}
+
+\begin{lemma}\label{lem:interp}
+Let $1\le u<v$. For every $x\in[u,v]$,
+\[
+ E(x)\le\max\bigl(E(u),E(v)\bigr)+\frac{(v-u)^{2}}{8u}.
+\]
+\end{lemma}
+\begin{proof}
+For $x\ge1$ write $E(x)=S(x)-h(x)$ with
+$S(x)=\sum_{n\ge1}\Lambda(n)\max(x/n-1,0)$ and
+$h(x)=x\log x-(1+\gE)x$. The function $S$ is a sum of convex functions
+with nonnegative coefficients, finitely many of which are nonzero on
+$[u,v]$, so it is convex. For a function $f$ on $[u,v]$ let $Lf$ be the
+affine function that agrees with $f$ at $u$ and at $v$. Then $S\le LS$
+on $[u,v]$. Since $h''(x)=1/x$, for each $x\in[u,v]$ there is
+$\xi\in[u,v]$ with
+\[
+ (Lh-h)(x)=\tfrac12h''(\xi)(x-u)(v-x)\le\frac{(v-u)^{2}}{8u}.
+\]
+Hence $E=S-h\le LS-h=LE+(Lh-h)$, and $LE\le\max(E(u),E(v))$ on $[u,v]$.
+\end{proof}
+
+\begin{theorem}\label{thm:nodes}
+Suppose that for every $\eta>0$ there are $C_\eta>0$ and arbitrarily
+large integers $M$ such that
+\begin{equation}\label{eq:nodes}
+ \Phi(m^{4})\ge\gE\,m^{4}-C_\eta\,m^{2+4\eta}
+ \qquad\text{for all integers }M\le m\le\lceil M^{5/4}\rceil .
+\end{equation}
+Then RH holds.
+\end{theorem}
+\begin{proof}
+Let $0<\eta\le\tfrac12$, let $M\ge2$ be as in the hypothesis, and put
+$K=\lceil M^{5/4}\rceil$. By Lemma~\ref{lem:ramp-integer},
+\[
+ E(m^{4})\le C_\eta\,m^{2+4\eta}+1+4\log m\qquad(M\le m\le K).
+\]
+Let $M\le m<K$ and $x\in[m^{4},(m+1)^{4}]$, and apply
+Lemma~\ref{lem:interp} with $u=m^{4}$ and $v=(m+1)^{4}$. We have
+$v-u\le15m^{3}$, so $(v-u)^{2}/(8u)\le\tfrac{225}8m^{2}$, and
+$m+1\le2m\le2x^{1/4}$. Therefore
+\[
+ E(x)\le C_\eta\,(2x^{1/4})^{2+4\eta}+1+4\log(2x^{1/4})+\tfrac{225}8\sqrt x
+     \le C'_\eta\,x^{1/2+\eta},
+\]
+where $C'_\eta$ depends only on $\eta$ and $C_\eta$. The intervals
+$[m^{4},(m+1)^{4}]$ with $M\le m<K$ cover $[M^{4},M^{5}]$. Thus, with
+$Y=M^{4}$, we have $E(x)\le C'_\eta x^{1/2+\eta}$ on $[Y,Y^{5/4}]$, and
+$Y$ is arbitrarily large. This is the condition of
+Corollary~\ref{cor:criterion} with $\delta=\tfrac14$ and
+$\theta=\tfrac12+\eta$; for $\theta>1$ the condition follows from the
+case $\theta=1$. Hence RH holds.
+\end{proof}
+
+The proof uses Lemmas~\ref{lem:ramp-integer} and~\ref{lem:interp} and
+the implication from the window condition to RH in
+Corollary~\ref{cor:criterion}. Conversely,
+if RH holds, Lemma~\ref{lem:ramp-integer} and
+Corollary~\ref{cor:explicit-bounds} give
+$\Phi(N)\ge\gE N-E(N)\ge\gE N-C_1\sqrt N$ for every integer $N\ge1$, so
+\eqref{eq:nodes} holds for every $m\ge1$ and every $\eta>0$, with
+$C_\eta=C_1$.
+
+\subsection{Exceptional values of \texorpdfstring{$m$}{m}}
+The next results allow exceptions to \eqref{eq:nodes} within the
+range. Put
+\[
+ a_m=\frac{\bigl[\gE m^{4}-\Phi(m^{4})\bigr]_+}{m^{3}}\qquad(m\ge1).
+\]
+By Lemma~\ref{lem:ramp-integer} and
+Corollary~\ref{cor:explicit-bounds},
+\begin{equation}\label{eq:am-upper}
+ a_m\le\frac{[E(m^{4})]_+}{m^{3}}\le C_1\,m^{4B-3}.
+\end{equation}
+
+\begin{proposition}\label{prop:nodes-lower}
+Suppose $B>\tfrac12$, and let $\tfrac12<\beta<B$ and $0<\delta\le1$.
+For every sufficiently large integer $M$,
+\[
+ \sum_{M\le m\le\lceil M^{1+\delta}\rceil}a_m\ \ge\ M^{4\beta-2}.
+\]
+\end{proposition}
+\begin{proof}
+Choose $\sigma>2$ so that $Q=\sigma-\beta$ satisfies
+$(2-\beta)/Q\le\delta^{2}/512$, and let $\omega$, $d$, $c$, $N_0$ and
+$\phi_N$ be as in Lemma~\ref{lem:pole}. Let $M\ge2$ be an integer, and
+put $K=\lceil M^{1+\delta}\rceil$, $T=4\log M$ and
+$N=\lfloor(1+\delta/2)QT\rfloor$. Since $0\le1+\cos\le2$, the bound
+\eqref{eq:trivial} and Lemma~\ref{lem:local} give
+\begin{equation}\label{eq:JN-upper}
+ J_N\le2\int_{T}^{(1+\delta)T}[E(e^{t})]_+\,K_N(t)\,dt+8C_0\,Q^{-N-1}.
+\end{equation}
+The intervals $[m^{4},(m+1)^{4}]$ with $M\le m<K$ cover
+$[M^{4},M^{4(1+\delta)}]$. By Lemma~\ref{lem:ramp-integer}, for $n\ge2$,
+\[
+ [E(n^{4})]_+\le a_nn^{3}+1+4\log n\le a_nn^{3}+n^{2}.
+\]
+Let $M\le m<K$ and $x\in[m^{4},(m+1)^{4}]$. By Lemma~\ref{lem:interp},
+as in the proof of Theorem~\ref{thm:nodes}, and since
+$(m+1)^{3}\le8m^{3}$ and $(m+1)^{2}\le4m^{2}$,
+\[
+ [E(x)]_+\le[E(m^{4})]_++[E((m+1)^{4})]_++\tfrac{225}8m^{2}
+   \le(a_m+8a_{m+1})\,m^{3}+34\,m^{2}.
+\]
+The corresponding values of $t=\log x$ fill the interval
+$I_m=[4\log m,4\log(m+1)]$, whose length is at most $4/m$. For
+$t\in I_m$ we have $m^{4\beta}\le e^{\beta t}$, hence
+\[
+ m^{4\beta}K_N(t)\le e^{-Qt}\frac{t^{N}}{N!}
+   \le\Bigl(\frac N{eQ}\Bigr)^{N}\frac1{N!}\le Q^{-N},
+\]
+because $e^{-Qt}t^{N}$ is largest at $t=N/Q$ and $N!\ge(N/e)^{N}$. Since
+$m\ge M$ and $4\beta>2$, it follows that
+\[
+ \int_{I_m}(a_m+8a_{m+1})\,m^{3}K_N(t)\,dt
+   \le4(a_m+8a_{m+1})\,m^{2-4\beta}Q^{-N}
+   \le4(a_m+8a_{m+1})\,M^{2-4\beta}Q^{-N}.
+\]
+For $t\in I_m$ we also have $m^{2}\le e^{t/2}\le M^{2-4\beta}e^{\beta t}$,
+because $t\ge T=4\log M$ and $\beta>\tfrac12$. Summing over $m$ and
+using \eqref{eq:mass},
+\[
+ \int_{T}^{(1+\delta)T}[E(e^{t})]_+\,K_N(t)\,dt
+  \le M^{2-4\beta}Q^{-N-1}\Bigl(36\,Q\sum_{M\le m\le K}a_m+34\Bigr).
+\]
+With \eqref{eq:JN-upper} and Lemma~\ref{lem:pole}, for $N\ge N_0$,
+\[
+ c\,d^{-N-1}\le J_N\le Q^{-N-1}\Bigl(M^{2-4\beta}
+   \Bigl(72\,Q\sum_{M\le m\le K}a_m+68\Bigr)+8C_0\Bigr),
+\]
+that is,
+\[
+ 72\,Q\sum_{M\le m\le K}a_m\ \ge\ M^{4\beta-2}\bigl(c\,(Q/d)^{N+1}-8C_0\bigr)-68 .
+\]
+Since $Q>d$ and $N\to\infty$ as $M\to\infty$, the right side exceeds
+$72\,Q\,M^{4\beta-2}$ for all large $M$.
+\end{proof}
+
+\begin{theorem}\label{thm:nodes-avg}
+RH holds if and only if for every $\epsilon>0$
+there are arbitrarily large integers $M$ with
+\begin{equation}\label{eq:nodes-avg}
+ \sum_{M\le m\le\lceil M^{5/4}\rceil}
+   \frac{\bigl[\gE m^{4}-\Phi(m^{4})\bigr]_+}{m^{3}}\le M^{\epsilon}.
+\end{equation}
+The hypothesis of Theorem~\ref{thm:nodes} implies this condition.
+\end{theorem}
+\begin{proof}
+Put $K=\lceil M^{5/4}\rceil$. If \eqref{eq:nodes} holds with some
+$\eta>0$, then $a_m\le C_\eta m^{4\eta-1}\le C_\eta K^{4\eta}/m$
+in the range and the sum in \eqref{eq:nodes-avg} is at most
+$C_\eta K^{4\eta}(1+\log K)$. For $6\eta<\epsilon$ this is at most
+$M^{\epsilon}$ when $M$ is large. So the hypothesis of
+Theorem~\ref{thm:nodes} implies the condition, and by the remark after
+that theorem so does RH. If $B>\tfrac12$, take
+$\tfrac12<\beta<B$ and $\delta=\tfrac14$ in
+Proposition~\ref{prop:nodes-lower}: the sum in \eqref{eq:nodes-avg} is
+at least $M^{4\beta-2}$ for every large $M$, and the condition fails for
+$\epsilon<4\beta-2$.
+\end{proof}
+
+A count of the exceptional $m$ at a single threshold, with a power
+saving, already bounds the real parts of the zeros.
+
+\begin{corollary}\label{cor:density}
+Let $a>0$. Suppose there are $c>0$, $C$ and arbitrarily large integers
+$M$ such that, with $K=\lceil M^{5/4}\rceil$,
+\begin{equation}\label{eq:density}
+ \#\bigl\{M\le m\le K:\ \gE m^{4}-\Phi(m^{4})>m^{2+a}\bigr\}\le C\,K^{1-c}.
+\end{equation}
+Then $B\le\tfrac12+\tfrac a4$. Conversely, if $B<\tfrac12+\tfrac a4$
+then the set in \eqref{eq:density} is empty for all large $M$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:am-upper}, $\gE m^{4}-\Phi(m^{4})\le C_1m^{4B}$. If
+$4B<2+a$ this is less than $m^{2+a}$ for large $m$, which proves the
+converse.
+
+Suppose \eqref{eq:density} holds, and suppose that $b:=B-\tfrac12$
+satisfies $4b>a$. We may assume $c\le\tfrac12$. We bound the sum of
+$a_m$ over $M\le m\le K$ from above. The $m$ not counted in
+\eqref{eq:density} have $a_m\le m^{a-1}$ and contribute at most
+$K^{a}(1+\log K)$. By \eqref{eq:am-upper}, the counted $m$ with
+$m\le K^{1-c/2}$ contribute at most $C_1K^{4b(1-c/2)}(1+\log K)$. Each
+counted $m>K^{1-c/2}$ has $a_m\le C_1m^{4b-1}\le C_1K^{4b-1+c/2}$, and
+there are at most $CK^{1-c}$ of them, so they contribute at most
+$C_1CK^{4b-c/2}$. Hence
+\[
+ \sum_{M\le m\le K}a_m\le C'K^{e}(1+\log K),\qquad
+ e=\max\bigl(a,\ 4b-2bc,\ 4b-\tfrac c2\bigr)<4b .
+\]
+Choose $\tfrac12<\beta<B$ and $0<\delta\le\tfrac18$ with
+$(4\beta-2)/(1+\delta)>e$, and put
+$M_1=\lfloor(K-1)^{1/(1+\delta)}\rfloor$. For large $M$ we have
+$M\le M_1$, $\lceil M_1^{1+\delta}\rceil\le K$ and
+$M_1\ge\tfrac12K^{1/(1+\delta)}$. Since $a_m\ge0$,
+Proposition~\ref{prop:nodes-lower} gives
+\[
+ \sum_{M\le m\le K}a_m\ \ge\sum_{M_1\le m\le\lceil M_1^{1+\delta}\rceil}a_m
+   \ \ge\ M_1^{4\beta-2}\ \ge\ \tfrac14K^{(4\beta-2)/(1+\delta)} .
+\]
+For large $M$ this contradicts the upper bound. Hence $4b\le a$.
+\end{proof}
+
+In particular RH follows if for every $a>0$ there
+are $c>0$ and $C$ such that \eqref{eq:density} holds for arbitrarily
+large $M$. For a single $a<2$ such a bound gives the zero-free
+half-plane $\re s>\tfrac12+\tfrac a4$.
+
+\subsection{The inequality in terms of primes}
+The inequality \eqref{eq:nodes} can be stated for the function
+$\vartheta$ alone, and for the primes above $m^{2}$ alone.
+
+\begin{lemma}\label{lem:ramp-psi}
+For every $x\ge1$,
+\[
+ E(x)=x\int_x^{\infty}\frac{t-\psi(t)}{t^{2}}\,dt ,
+\]
+where the integral converges as an improper integral.
+\end{lemma}
+\begin{proof}
+For $n\le x$ we have $x/n-1=x\int_n^{x}t^{-2}\,dt$. Summing over $n$
+with the weights $\Lambda(n)$ gives
+$\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^{x}\psi(t)\,t^{-2}\,dt$, and
+$x\log x=x\int_1^{x}t\cdot t^{-2}\,dt$. Hence
+\[
+ \frac{E(x)}x=\int_1^{x}\frac{\psi(t)-t}{t^{2}}\,dt+1+\gE .
+\]
+Subtracting this from the same identity at $U>x$ gives
+$E(U)/U-E(x)/x=\int_x^{U}(\psi(t)-t)\,t^{-2}\,dt$, and $E(U)/U\to0$ as
+$U\to\infty$ by Corollary~\ref{cor:explicit-bounds}.
+\end{proof}
+
+\begin{corollary}\label{cor:psi-form}
+Put $I(x)=\int_x^{\infty}(t-\vartheta(t))\,t^{-2}\,dt$. Then
+$0\le x\,I(x)-E(x)\le2c_1\sqrt x$ for $x\ge1$. Consequently the
+hypothesis of Theorem~\ref{thm:nodes} holds if and only if for every
+$\eta>0$ there are $C_\eta>0$ and arbitrarily large integers $M$ with
+\[
+ I(m^{4})\le C_\eta\,m^{-2+4\eta}\qquad(M\le m\le\lceil M^{5/4}\rceil),
+\]
+and the condition of Theorem~\ref{thm:nodes-avg} holds if and only if
+for every $\epsilon>0$ there are arbitrarily large integers $M$ with
+$\sum_{M\le m\le\lceil M^{5/4}\rceil}m\,[I(m^{4})]_+\le M^{\epsilon}$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:cheb}, $0\le\psi(t)-\vartheta(t)\le c_1\sqrt t$, so
+Lemma~\ref{lem:ramp-psi} gives
+$0\le xI(x)-E(x)\le x\int_x^{\infty}c_1t^{-3/2}\,dt=2c_1\sqrt x$. By
+Lemma~\ref{lem:ramp-integer}, $\gE m^{4}-\Phi(m^{4})=E(m^{4})-s_{m^{4}}$.
+Hence $\gE m^{4}-\Phi(m^{4})$ and $m^{4}I(m^{4})$ differ by at most
+$c_2m^{2}$, with an absolute constant $c_2$. This gives the first
+equivalence, with a change of $C_\eta$. In the second the two sums
+differ by at most $c_2\sum_{M\le m\le\lceil M^{5/4}\rceil}1/m\le
+c_2(1+\log M)$, and $\epsilon$ is arbitrary.
+\end{proof}
+
+Thus what is required is a bound from above for the integral of
+$t-\vartheta(t)$ against $t^{-2}\,dt$ from $m^{4}$ to infinity. A bound
+for $|\vartheta(t)-t|$ is not required.
+
+For an integer $N\ge2$ put
+\[
+ \Phi^{\sharp}(N)=\sum_{\sqrt N<p\le N}(\log p)\bigl(1-\{N/p\}\bigr),
+ \qquad
+ I^{\sharp}(N)=\int_{\sqrt N}^{N}\bigl(1-\{N/u\}\bigr)\,du .
+\]
+
+\begin{corollary}\label{cor:large-primes}
+There is an absolute constant $c_3$ such that for every integer $N\ge2$
+\[
+ \bigl|\bigl(\gE N-\Phi(N)\bigr)
+       -\bigl(I^{\sharp}(N)-\Phi^{\sharp}(N)\bigr)\bigr|\le c_3\sqrt N .
+\]
+Consequently Theorems~\ref{thm:nodes} and~\ref{thm:nodes-avg} remain
+true with $I^{\sharp}(m^{4})-\Phi^{\sharp}(m^{4})$ in place of
+$\gE m^{4}-\Phi(m^{4})$. In particular RH holds if
+for every $\eta>0$ there are $C_\eta>0$ and arbitrarily large integers
+$M$ with
+\[
+ \sum_{m^{2}<p\le m^{4}}(\log p)\bigl(1-\{m^{4}/p\}\bigr)
+ \ \ge\ \int_{m^{2}}^{m^{4}}\bigl(1-\{m^{4}/u\}\bigr)\,du-C_\eta\,m^{2+4\eta}
+ \qquad(M\le m\le\lceil M^{5/4}\rceil).
+\]
+\end{corollary}
+\begin{proof}
+The weights $1-\{N/n\}$ lie in $(0,1]$. The terms of $\Phi(N)$ with
+$n\le\sqrt N$ have total at most $\psi(\sqrt N)$, and the terms with
+$n=p^{j}$, $j\ge2$, have total at most $\psi(N)-\vartheta(N)$. By
+Lemma~\ref{lem:cheb} both are $O(\sqrt N)$, so
+$0\le\Phi(N)-\Phi^{\sharp}(N)\le c\sqrt N$. For the integral, substitute
+$v=N/u$:
+\[
+ \int_0^{N}\bigl(1-\{N/u\}\bigr)\,du
+ =N\sum_{j\ge1}\int_j^{j+1}\frac{j+1-v}{v^{2}}\,dv
+ =N\sum_{j\ge1}\Bigl(\frac1j-\log\Bigl(1+\frac1j\Bigr)\Bigr)
+ =\gE N ,
+\]
+and the part of the integral with $u<\sqrt N$ lies between $0$ and
+$\sqrt N$. So $0\le\gE N-I^{\sharp}(N)\le\sqrt N$. This proves the
+inequality. In \eqref{eq:nodes} the replacement changes $C_\eta$ by at
+most $c_3$, and in \eqref{eq:nodes-avg} it changes the sum by at most
+$c_3(1+\log M)$.
+\end{proof}
+
+In this form the hypothesis compares, for the single function
+$u\mapsto1-\{m^{4}/u\}$, the primes in $(m^{2},m^{4}]$ weighted by
+$\log p$ with Lebesgue measure on the same interval, and only a bound
+from below for the prime sum is needed.
+
+\section{Proof of RH}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:RH}]
+The estimate \eqref{eq:W} is the condition of
+Corollary~\ref{cor:criterion} with $\delta=\tfrac12$ and $C_\theta=1$,
+and that corollary gives RH.
+\end{proof}
+
+This proof uses the bound \eqref{eq:trivial}, the identities
+\eqref{eq:mass} and \eqref{eq:taylor},
+Lemmas~\ref{lem:no-real} and~\ref{lem:mellin},
+Lemmas~\ref{lem:pole} and~\ref{lem:local}, Theorem~\ref{thm:excursion},
+the implication from the window condition to RH in
+Corollary~\ref{cor:criterion}, and the estimate \eqref{eq:W}. Of the classical facts in
+Section~\ref{sec:prelim} it uses that $\zeta$ is regular except for a
+simple pole at $s=1$, the expansion \eqref{eq:laurent}, the Euler
+product, and the symmetry of the zeros about the line
+$\re s=\tfrac12$. It does not use
+the explicit formula, the partial-fraction formula \eqref{eq:hadamard},
+or the absence of zeros on the line $\re s=1$.
+
+\subsection{How much of the estimate is needed}
+By the results of Section~\ref{sec:nodes} it is enough to know
+\eqref{eq:W} at fourth powers.
+
+\begin{proposition}\label{prop:W-to-nodes}
+The estimate \eqref{eq:W} implies the hypothesis of
+Theorem~\ref{thm:nodes}, with $C_\eta=1$.
+\end{proposition}
+\begin{proof}
+Let $0<\eta\le\tfrac12$, and let $Y$ be one of the numbers for which
+\eqref{eq:W} holds with $\theta=\tfrac12+\eta$. Put
+$M=\lceil Y^{1/4}\rceil$. Then $M^{4}\ge Y$. Since $M\le2Y^{1/4}$,
+\[
+ \lceil M^{5/4}\rceil^{4}\le\bigl(2^{5/4}Y^{5/16}+1\bigr)^{4}
+   \le\bigl(2^{5/4}+1\bigr)^{4}\,Y^{5/4}\le Y^{3/2}
+\]
+when $Y$ is large. So $m^{4}\in[Y,Y^{3/2}]$ for every integer $m$ with
+$M\le m\le\lceil M^{5/4}\rceil$, and \eqref{eq:W} gives
+$E(m^{4})\le m^{2+4\eta}$. By Lemma~\ref{lem:ramp-integer},
+\[
+ \Phi(m^{4})=\gE m^{4}-E(m^{4})+s_{m^{4}}\ge\gE m^{4}-m^{2+4\eta}.
+\]
+Since $Y$ is arbitrarily large, so is $M$. For $\eta>\tfrac12$ the
+inequality \eqref{eq:nodes} follows from the case $\eta=\tfrac12$.
+\end{proof}
+
+Proposition~\ref{prop:W-to-nodes} and Theorem~\ref{thm:nodes} give a
+second proof of Theorem~\ref{thm:RH}, which adds
+Lemmas~\ref{lem:ramp-integer} and~\ref{lem:interp} to the list above and
+uses \eqref{eq:W} as follows. The estimate bounds $E(X)$ at every real
+$X$ of an interval $[Y,Y^{3/2}]$; the second proof uses it at the fourth
+powers $m^{4}$ with $M\le m\le\lceil M^{5/4}\rceil$. The estimate holds
+at each point; by Theorem~\ref{thm:nodes-avg} it is enough that for
+every $\epsilon>0$ there are arbitrarily large $M$ for which the
+deficits $[\gE m^{4}-\Phi(m^{4})]_+/m^{3}$ have sum at most
+$M^{\epsilon}$ over the range, and for fixed $a>0$ the power saving in
+\eqref{eq:density} gives $B\le\tfrac12+\tfrac a4$ by
+Corollary~\ref{cor:density}. The estimate has the constant $1$; any constant
+$C_\theta$ independent of $Y$ would do. By
+Corollary~\ref{cor:large-primes} the inequality needed is a lower bound
+for a weighted sum over the primes in $(m^{2},m^{4}]$ relative to the
+corresponding integral. Both proofs use \eqref{eq:W} only as a bound from above, and in the
+argument of Section~\ref{sec:criterion} the contribution from outside
+the interval is controlled by the elementary bound \eqref{eq:trivial}
+alone.
+
+ 
+\section{Consequences}\label{sec:consequences}
+
+Throughout this section we use Theorem~\ref{thm:RH}: every nontrivial
+zero has the form
+$\rho=\tfrac12+i\gamma$ with $\gamma$ real, and then
+$\rho(1-\rho)=\tfrac14+\gamma^{2}>0$.
+
+\begin{proposition}\label{prop:global}
+For $X\ge2$,
+\[
+ |E(X)-\log2\pi|\le\bigl(2+\gE-\log4\pi\bigr)\sqrt X+\tfrac14X^{-2}.
+\]
+The coefficient of $\sqrt X$ is best possible:
+\[
+ \limsup_{X\to\infty}\frac{E(X)-\log2\pi}{\sqrt X}=2+\gE-\log4\pi .
+\]
+\end{proposition}
+\begin{proof}
+In the explicit formula \eqref{eq:explicit} we have $|X^{\rho}|=\sqrt X$
+and $\rho(1-\rho)>0$, so by \eqref{eq:sum-rho} the sum over $\rho$ is at
+most $(2+\gE-\log4\pi)\sqrt X$ in absolute value. The last series in
+\eqref{eq:explicit} is positive and at most
+$\tfrac16\sum_{k\ge1}X^{-2k}=X^{-2}/(6(1-X^{-2}))\le\tfrac29X^{-2}
+\le\tfrac14X^{-2}$ for $X\ge2$. This proves the inequality.
+
+For the second assertion write $X=e^{t}$ and
+$c_\gamma=(\tfrac14+\gamma^{2})^{-1}$, where $\gamma$ runs over the
+ordinates of the zeros, with multiplicity. Then
+$\sum_\gamma c_\gamma=2+\gE-\log4\pi$ and
+\[
+ \frac{E(e^{t})-\log2\pi}{e^{t/2}}=\sum_\gamma c_\gamma e^{i\gamma t}+O(e^{-5t/2}).
+\]
+The sum is real, and it is at most $\sum_\gamma c_\gamma$, so the upper
+limit is at most $\sum_\gamma c_\gamma$. Let $0<\varepsilon<1$ and
+choose a finite set $\Gamma$ of ordinates with
+$\sum_{\gamma\notin\Gamma}c_\gamma<\varepsilon$. Let $k$ be the number of elements of $\Gamma$. For every integer
+$q\ge1$ there is an integer $n\ge1$ such that $n\gamma/(2\pi)$ is within
+$1/q$ of an integer for every $\gamma\in\Gamma$: among the $q^{k}+1$
+points of $[0,1)^{k}$ whose coordinates are the fractional parts of
+$j\gamma/(2\pi)$, $\gamma\in\Gamma$, for $j=0,1,\ldots,q^{k}$, two lie in
+the same one of the $q^{k}$ cubes of side $1/q$ into which $[0,1)^{k}$
+is divided, and $n$ may be taken to be the difference of the
+corresponding values of $j$. Such $n$ can be taken arbitrarily large:
+if the integers $n$ obtained for $q=1,2,\ldots$ were bounded, one of
+them would make every $n\gamma/(2\pi)$, $\gamma\in\Gamma$, an integer,
+and then all its multiples would do so as well. For $q\ge1/\varepsilon$
+and $t=n$ we get $|e^{i\gamma t}-1|\le2\pi\varepsilon$ for
+$\gamma\in\Gamma$, and hence
+\[
+ \sum_\gamma c_\gamma e^{i\gamma t}
+   \ge(1-2\pi\varepsilon)\sum_{\gamma\in\Gamma}c_\gamma-\varepsilon
+   \ge\sum_\gamma c_\gamma-(2\pi+2)\varepsilon ,
+\]
+because $\sum_\gamma c_\gamma<1$. Since $t$ is arbitrarily large and
+$\varepsilon$ is arbitrary, the upper limit is at least
+$\sum_\gamma c_\gamma$.
+\end{proof}
+
+Taking the second difference of $E$ at $x$, $\sqrt2\,x$ and $2x$ gives a
+weighted count of the primes in $(x,2x]$.
+
+\begin{proposition}\label{prop:dyadic}
+Let $\alpha=\sqrt2$, and let $w(u)=\alpha(1-1/u)$ for $1<u\le\alpha$,
+$w(u)=2/u-1$ for $\alpha<u\le2$. Then for $x\ge2$
+\[
+ \sum_{x<p\le2x}(\log p)\,w(p/x)
+   =\Bigl(1-\frac1{\sqrt2}\Bigr)(\log2)\,x+O(\sqrt x).
+\]
+\end{proposition}
+\begin{proof}
+Put $H(x)=E(\alpha^{2}x)-(\alpha+1)E(\alpha x)+\alpha E(x)$. We compute
+$H$ in two ways.
+
+First, from the definition \eqref{eq:E}. The term of $E(y)$ belonging to
+an integer $n$ is $\Lambda(n)\max(y/n-1,0)$. If $n\le x$ it equals
+$\Lambda(n)(y/n-1)$ at the three arguments
+$y=\alpha^{2}x,\alpha x,x$, and its contribution to $H$ vanishes because
+$\alpha^{2}-(\alpha+1)\alpha+\alpha=0$ and $1-(\alpha+1)+\alpha=0$. If
+$x<n\le\alpha x$ then, with $u=n/x$, it contributes
+$\Lambda(n)\bigl((\alpha^{2}/u-1)-(\alpha+1)(\alpha/u-1)\bigr)
+=\Lambda(n)\,\alpha(1-1/u)$. If $\alpha x<n\le2x$ it contributes
+$\Lambda(n)(2/u-1)$. The terms $(1+\gE)y$ cancel for the same reason as
+before, and
+\[
+ -\alpha^{2}x\log(\alpha^{2}x)+(\alpha+1)\alpha x\log(\alpha x)-\alpha x\log x
+   =-\alpha(\alpha-1)(\log\alpha)\,x .
+\]
+Since $\alpha(\alpha-1)\log\alpha=(1-\tfrac1{\sqrt2})\log2$,
+\[
+ H(x)=\sum_{x<n\le2x}\Lambda(n)\,w(n/x)-\Bigl(1-\frac1{\sqrt2}\Bigr)(\log2)\,x .
+\]
+Here $0\le w\le1$, and the prime powers $p^{j}\le2x$ with $j\ge2$
+contribute at most $\psi(2x)-\vartheta(2x)\le c_1\sqrt{2x}$ by
+Lemma~\ref{lem:cheb}.
+
+Second, from the explicit formula \eqref{eq:explicit}. The constant
+$\log2\pi$ cancels, and
+\[
+ H(x)=\sum_\rho\frac{(\alpha^{\rho}-1)(\alpha^{\rho}-\alpha)}{\rho(1-\rho)}\,x^{\rho}
+   -\sum_{k\ge1}\frac{(\alpha^{-2k}-1)(\alpha^{-2k}-\alpha)}{2k(2k+1)}\,x^{-2k}.
+\]
+By Theorem~\ref{thm:RH}, $|x^{\rho}|=\sqrt x$ and
+$|\alpha^{\rho}|=2^{1/4}$, so by \eqref{eq:sum-rho} the first sum is at
+most $(2^{1/4}+1)(2^{1/4}+\sqrt2)(2+\gE-\log4\pi)\sqrt x$ in absolute
+value, and the second is $O(x^{-2})$. Comparing the two expressions
+for $H$ proves the proposition.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{Alpoge}
+L. Alp\"oge, \emph{Remark on the Riemann hypothesis}, announcement
+and links to the formal proof, November 20, 2026,
+\href{https://alpo.ge/remark.pdf}{author's release}.
+\bibitem{Lean}
+L. Alp\"oge, \emph{Formal proof of the Riemann hypothesis and of the
+generalized Riemann hypothesis for Dirichlet $L$-functions},
+November 20, 2026,
+\url{https://github.com/leanprover-community/riemann-hypothesis}.
+\bibitem{KP} J. Kaczorowski and J. Pintz, \emph{Oscillatory properties
+of arithmetical functions. II}, Acta Math. Hungar. \textbf{49} (1987),
+441--453.
+\bibitem{Sutherland}
+A. V. Sutherland, \emph{Verification files for the Lean proof of the
+Riemann Hypothesis}, November 21, 2026,
+\url{https://math.mit.edu/~drew/grh/}.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann
+Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford
+University Press, 1986.
+\bibitem{WW} E. T. Whittaker and G. N. Watson, \emph{A Course of Modern
+Analysis}, 4th ed., Cambridge University Press, 1927.
+\end{thebibliography}
+\end{document}
