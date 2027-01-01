@@ -2,11 +2,9 @@
 
 Robert Martinez (REM2) · Preprint
 
-**Latest edition · December 19, 2026** · [View the full paper (PDF, 738 pages)](GRH_v4.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.pdf)
+**Latest edition · December 19, 2026** · [View PDF (738 pages)](GRH_v4.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.pdf) · [View LaTeX source](GRH_v4.tex) · [Download LaTeX source](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.tex) · [Release notes](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v4)
 
-[Complete v4 package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/release-v4.zip) · [Lean package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_Lean.zip) · [Lean alignment table](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/LEAN-ALIGNMENT.tsv) · [SHA-256 checksums](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/SHA256SUMS) · [Release notes](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v4)
-
-[TeX source](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.tex) · [AUX file](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.aux) · [Dependency graph](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_DAG.tsv)
+[Complete v4 package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/release-v4.zip) · [Lean package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_Lean.zip) · [Lean alignment table](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/LEAN-ALIGNMENT.tsv) · [AUX file](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.aux) · [Dependency graph](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_DAG.tsv) · [SHA-256 checksums](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/SHA256SUMS)
 
 The paper presents a complete proof in prose of the Riemann hypothesis and of the generalized Riemann hypothesis for all Dirichlet L-functions.
 
@@ -20,13 +18,15 @@ In version 4, the alignment table covers all 1,011 numbered results. The compani
 
 SHA-256 of the PDF: `86318b757b38050f22fb43ea30d45b7ba2af560edfd4b5ca5749c52c9bcb5389`.
 
+SHA-256 of the LaTeX source: `09b418913cb6fe19f34e40f02cdbe16a3974f9e20f74dcdc9dd15e138f214268`.
+
 ## Earlier versions
 
-- [v3c release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3c) · December 8, 2026 (EST) · [Read the v3c PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3c/GRH_v3c.pdf)
-- [v3b release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3b) · December 6, 2026 (EST) · [Read the v3b PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3b/GRH_v3b.pdf)
-- [v3 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3) · December 1, 2026 (EST) · [Read the v3 PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3/GRH_v3.pdf)
-- [v2 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v2) · November 30, 2026 (EST) · [Read the v2 PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v2/GRHDLF_v2.pdf)
-- [v1 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v1) · November 26, 2026 (EST) · [Read the v1 PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v1/GRHDLF.pdf)
+- [v3c release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3c) · Paper dated December 8, 2026 · [View PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3c/GRH_v3c.pdf) · [View LaTeX source](https://github.com/rmrhproof-sudo/grhdlf/blob/main/GRH_v3c.tex)
+- [v3b release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3b) · Paper dated December 6, 2026 · [View PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3b/GRH_v3b.pdf) · [View LaTeX source](https://github.com/rmrhproof-sudo/grhdlf/blob/main/GRH_v3b.tex)
+- [v3 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v3) · Paper dated December 1, 2026 · [View PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v3/GRH_v3.pdf)
+- [v2 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v2) · Paper dated November 28, 2026 · [View PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v2/GRHDLF_v2.pdf)
+- [v1 release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v1) · Paper dated November 26, 2026 · [View PDF](https://github.com/rmrhproof-sudo/grhdlf/blob/v1/GRHDLF.pdf)
 
 ## Google Drive releases
 
