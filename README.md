@@ -1,14 +1,14 @@
 # On the Generalized Riemann Hypothesis for Dirichlet L-Functions and Abelian Number Fields
 
-Robert Martinez (REM2) · Preprint
+**Robert Martinez (REM2) · Preprint**
 
-**Latest edition · December 19, 2026** · [View PDF (738 pages)](GRH_v4.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.pdf) · [View LaTeX source](GRH_v4.tex) · [Download LaTeX source](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.tex) · [GitHub release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v4)
+**Version 4 · December 19, 2026 · 738 pages**
 
-[Complete v4 package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/release-v4.zip) · [Lean package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_Lean.zip) · [Lean alignment table](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/LEAN-ALIGNMENT.tsv) · [AUX file](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.aux) · [Dependency graph](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_DAG.tsv) · [Release checksums](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/SHA256SUMS)
+[View PDF](GRH_v4.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.pdf) · [View LaTeX](GRH_v4.tex) · [Download LaTeX](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.tex)
 
-[Release notes](release-notes.md) · [Repository checksums](SHA256SUMS) · [Citation](CITATION.cff)
+[Release notes](release-notes.md) · [Supporting materials](#supporting-materials) · [Checksums](SHA256SUMS) · [Citation](CITATION.cff) · [BibTeX](#bibtex)
 
-The paper presents a complete proof in prose of the Riemann hypothesis and of the generalized Riemann hypothesis for all Dirichlet L-functions.
+The paper presents a complete proof in prose of the Riemann hypothesis and of the generalized Riemann hypothesis for all Dirichlet $L$-functions.
 
 Part I shows by classical means that the Riemann hypothesis is equivalent to an inequality for a smoothed prime-power sum at the fourth powers of integers. An oscillation argument for Mellin transforms then shows that a one-sided bound for quadratically twisted sums in arithmetic progressions implies the generalized Riemann hypothesis for every Dirichlet character.
 
@@ -17,6 +17,12 @@ Part II proves the twisted bound. A nonzero lattice vector built from a chain of
 Section 7.3 proves the Riemann hypothesis for the Dedekind zeta function of every abelian number field, including all quadratic and cyclotomic fields and their subfields, and for its twists by Dirichlet characters composed with the norm.
 
 In version 4, the alignment table covers all 1,011 numbered results. The companion Lean package proves a formal statement corresponding to each of the 955 results in the argument leading to GRH.
+
+## Supporting materials
+
+[GitHub release](https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v4) · [Release checksums](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/SHA256SUMS)
+
+[Complete v4 package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/release-v4.zip) · [Lean package](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_Lean.zip) · [Lean alignment table](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/LEAN-ALIGNMENT.tsv) · [AUX file](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4.aux) · [Dependency graph](https://github.com/rmrhproof-sudo/grhdlf/releases/download/v4/GRH_v4_DAG.tsv)
 
 SHA-256 of the PDF: `86318b757b38050f22fb43ea30d45b7ba2af560edfd4b5ca5749c52c9bcb5389`.
 
@@ -54,3 +60,16 @@ Dates record the first uploads to Google Drive.
 ### Guides and check logs
 
 - [Versions.txt](https://drive.google.com/file/d/1knKf-ueOr5BombNXLR-1E_Iy6qcZFvNb/view) · [Lean_Files.txt](https://drive.google.com/file/d/1Q2CT_-hrb0PHFJwF_irMILAV5qox1wdr/view) · [Lean archive and check logs](https://drive.google.com/drive/folders/1s9J01f1aScdYVTmhFt80pBiGHgeVBsAM)
+
+## BibTeX
+
+```bibtex
+@misc{Martinez2026GRHDLF,
+  author       = {Martinez, Robert},
+  title        = {{On the Generalized Riemann Hypothesis for Dirichlet L-Functions and Abelian Number Fields}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Preprint, version 4},
+  url          = {https://github.com/rmrhproof-sudo/grhdlf/releases/tag/v4}
+}
+```
